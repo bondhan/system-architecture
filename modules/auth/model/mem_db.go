@@ -1,6 +1,6 @@
 package model
 
-type UserAuth struct {
+type Auth struct {
 	ID          int64   `json:"id"`
 	UserID      int64   `json:"user_id"`
 	Password    string  `json:"password"`
@@ -10,4 +10,4 @@ type UserAuth struct {
 	DeletedAt   *string `json:"deleted_at"`
 }
 
-var AuthData []UserAuth
+var AuthData []Auth

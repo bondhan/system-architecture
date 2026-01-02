@@ -25,8 +25,8 @@ func main() {
 	})
 
 	//Auth
-	authHndlrs := http_presenter.NewHandler()
-	http_presenter.NewRouter(r, authHndlrs)
+	authHandlers := http_presenter.NewHandler()
+	http_presenter.NewRouter(r, authHandlers)
 
 	RunHttpServer(logrus.New(), "30000", r)
 }

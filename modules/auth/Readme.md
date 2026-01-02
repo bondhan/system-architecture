@@ -13,6 +13,7 @@ model is the representation of table or databse.
 
 ### Pros
 - This is very straight forward
+- The flow of data coming from top to down
 
 ### Cons
 - Changing the underlying technology, for example database needs refactoring in the query layer

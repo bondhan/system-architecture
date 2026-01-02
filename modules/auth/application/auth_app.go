@@ -20,13 +20,13 @@ func NewAuthApp(iauthq query.IAuthQuery) *authApp {
 
 type IAuthApp interface {
 	Create(userID int64, password string) error
-	Get(ID int64) *model.UserAuth
+	Get(ID int64) *model.Auth
 	Login() error
 	Logout() error
 }
 
 func (a *authApp) Create(userID int64, password string) error {
-	auth := model.UserAuth{
+	auth := model.Auth{
 		UserID:    userID,
 		Password:  password,
 		CreatedAt: time.Now().String(),
@@ -42,7 +42,7 @@ func (a *authApp) Create(userID int64, password string) error {
 	return nil
 }
 
-func (a *authApp) Get(userID int64) *model.UserAuth {
+func (a *authApp) Get(userID int64) *model.Auth {
 	authData := a.iAuthQ.Get(userID)
 
 	return authData

@@ -9,8 +9,8 @@ import (
 type authQuery struct{}
 
 type IAuthQuery interface {
-	Save(authentication model.UserAuth) error
-	Get(userID int64) *model.UserAuth
+	Save(authentication model.Auth) error
+	Get(userID int64) *model.Auth
 	UpdatePassword(userID int64, password string) error
 	Login(userID int64, password string) error
 	Logout(userID int64) error
@@ -20,7 +20,7 @@ func NewAuthQuery() IAuthQuery {
 	return &authQuery{}
 }
 
-func (authQuery authQuery) Save(authentication model.UserAuth) error {
+func (authQuery authQuery) Save(authentication model.Auth) error {
 
 	if authQuery.Get(authentication.UserID) != nil {
 		return fmt.Errorf("data already exists")
@@ -32,7 +32,7 @@ func (authQuery authQuery) Save(authentication model.UserAuth) error {
 	return nil
 }
 
-func (authQuery authQuery) Get(userID int64) *model.UserAuth {
+func (authQuery authQuery) Get(userID int64) *model.Auth {
 	for _, v := range model.AuthData {
 		if v.UserID == userID {
 			return &v
