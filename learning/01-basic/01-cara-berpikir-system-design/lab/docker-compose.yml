@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    image: sd-b01-lab:1
+    environment:
+      MODE: ${MODE:-single}
+      WORK_MS: ${WORK_MS:-50}
+    ports:
+      - "127.0.0.1:8080:8080"   # hanya lokal; jangan ekspos ke internet (BL-20)
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  loadtest:
+    image: sd-b01-lab:1
+    profiles: ["tools"]
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      TARGET_URL: http://app:8080
