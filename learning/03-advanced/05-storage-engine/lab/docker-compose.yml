@@ -1,0 +1,10 @@
+# Lab A05: satu container, data di volume Docker (disk, bukan memori).
+services:
+  alat:
+    build: .
+    volumes:
+      - data:/data
+    profiles: ["tools"]
+
+volumes:
+  data:

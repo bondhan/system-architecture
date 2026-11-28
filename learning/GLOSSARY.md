@@ -16,9 +16,11 @@
 | autoscaling | Menambah/mengurangi instance otomatis berdasarkan beban. | B09 |
 | availability | Seberapa besar bagian waktu sistem bisa melayani; mis. "tersedia 99,9%". | B01 |
 | availability seri / paralel | Seri: A1 × A2 × …; paralel: 1 − (1 − A1)(1 − A2)…, dengan asumsi kegagalan independen. | B09 |
+| B-Tree / B+Tree | pohon halaman berukuran tetap; data diubah di tempat; baca cepat | A05 |
 | backoff | Jeda yang makin panjang di antara percobaan ulang. | B11 |
 | BASE | Basically Available, Soft state, Eventual consistency. | I04 |
 | block storage | Disk mentah berisi blok bernomor yang diformat OS; untuk database dan disk sistem. | I10 |
+| Bloom filter | struktur probabilistik yang menjawab 'pasti tidak ada' atau 'mungkin ada' | A05 |
 | BM25 | Algoritma relevansi bawaan Lucene/Elasticsearch/OpenSearch; perbaikan TF-IDF. | I11 |
 | BOLA (Broken Object Level Authorization) | Celah saat server tidak memeriksa hak pemanggil atas objek yang diminta lewat ID. | B04 |
 | bottleneck | Bagian sistem dengan kapasitas paling kecil terhadap beban; menentukan batas seluruh sistem. | B01 |
@@ -120,6 +122,7 @@
 | keep-alive | Membiarkan koneksi tetap terbuka agar request berikutnya tidak perlu jabat tangan ulang. | B02 |
 | key-value store | Penyimpanan kunci → nilai, dicari hanya dengan kunci (mis. Redis). | B06 |
 | kind | Alat untuk menjalankan cluster Kubernetes lokal di dalam container Docker. | I12 |
+| Kompaksi | menggabungkan SSTable, menyimpan versi terbaru, membuang versi lama dan tombstone | A05 |
 | Kompensasi | aksi bisnis yang membatalkan efek langkah saga sebelumnya | A04 |
 | Konsensus | membuat node sepakat tentang satu nilai atau urutan nilai meski sebagian gagal | A03 |
 | Koreografi | service bereaksi terhadap event satu sama lain tanpa pengatur pusat | A04 |
@@ -140,7 +143,9 @@
 | log terstruktur | Catatan kejadian dalam format yang bisa dibaca mesin (mis. JSON). | B12 |
 | Long polling | klien bertanya dan server menahan jawaban sampai ada data atau batas waktu | I13 |
 | lost update | Dua transaksi baca-ubah-tulis; tulisan salah satunya hilang. | I04 |
+| LSM-Tree | struktur log-structured: WAL + memtable + SSTable + kompaksi; tulis cepat | A05 |
 | Lua (skrip Redis) | Skrip yang dijalankan Redis secara atomik, tanpa perintah lain yang menyelip. | I09 |
+| Memtable | struktur terurut di memori yang menampung tulisan terbaru LSM | A05 |
 | message queue (antrean pesan) | Perantara yang menyimpan pesan dari producer sampai diproses consumer. | B11 |
 | metrik | Angka agregat dari waktu ke waktu (counter, gauge, histogram). | B12 |
 | microservices | Fungsi dijalankan sebagai service terpisah yang di-deploy sendiri dan berkomunikasi lewat jaringan. | I06 |
@@ -190,6 +195,7 @@
 | range sharding / hash sharding | Shard ditentukan rentang nilai kunci / hash kunci. | I02 |
 | rasio baca:tulis | Perbandingan jumlah operasi baca dan tulis; sangat menentukan desain. | B10 |
 | rate limiting | Membatasi jumlah request dari satu klien dalam periode tertentu; kelebihan ditolak 429. | I09 |
+| Read amplification | jumlah pembacaan disk per kueri | A05 |
 | read-your-writes | Jaminan pengguna selalu melihat tulisannya sendiri. | I01 |
 | rebalancing | Pembagian ulang partisi saat konsumen bergabung, keluar, atau mati. | I05 |
 | rendezvous hashing | Untuk setiap kunci, pilih node dengan skor hash(kunci+node) tertinggi. | I03 |
@@ -232,9 +238,11 @@
 | sliding window | Menghitung request dalam N detik terakhir yang bergeser terus; tanpa celah pergantian jendela. | I09 |
 | snapshot isolation | Setiap transaksi melihat potret database saat ia mulai (REPEATABLE READ di PostgreSQL). | I04 |
 | Snowflake ID | ID 64-bit terurut waktu: stempel waktu + nomor mesin + urutan, dibuat tanpa koordinasi. | B10 |
+| Space amplification | ukuran file di disk dibagi ukuran data | A05 |
 | span | Potongan kerja dengan waktu mulai/selesai dalam sebuah trace. | I08 |
 | split-brain | Dua server sama-sama bertindak sebagai primary dan menerima tulisan. | I01 |
 | SQL injection | Serangan dengan menyisipkan SQL lewat input yang dirangkai langsung ke query. Dicegah dengan parameter query. | B05 |
+| SSTable | file berisi pasangan kunci-nilai terurut yang tidak diubah setelah ditulis | A05 |
 | state | Data yang harus diingat di antara dua request (login, isi keranjang, langkah formulir). | B03 |
 | stateful / stateless | Server stateful menyimpan state di dirinya sendiri; server stateless tidak, sehingga request boleh dilayani instance mana pun. | B03 |
 | status code | Angka tiga digit di jawaban HTTP: 2xx berhasil, 4xx kesalahan klien, 5xx kesalahan server. | B04 |
@@ -248,6 +256,7 @@
 | TLS termination | Mengakhiri TLS di load balancer; sertifikat dipasang di sana. | B08 |
 | token bucket | Ember token yang diisi ulang dengan laju tetap; setiap request mengambil satu token. | I09 |
 | tokenisasi / stemming | Memecah teks menjadi kata / memotong kata ke bentuk dasarnya. | I11 |
+| Tombstone | penanda hapus di LSM | A05 |
 | topic | Nama aliran event di Kafka. | I05 |
 | Toxiproxy | proxy TCP untuk menyuntikkan gangguan jaringan (putus, lambat) dalam pengujian | A01 |
 | trace (distributed tracing) | Rekaman perjalanan satu request melewati banyak service. | B12 |
