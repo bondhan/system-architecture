@@ -12,6 +12,7 @@
 | API gateway | Satu pintu masuk untuk klien: routing, autentikasi, rate limit, request ID. | I06 |
 | asinkron | Pekerjaan yang dikerjakan belakangan tanpa ditunggu oleh pengirimnya. | B11 |
 | at-least-once / at-most-once | Jaminan pesan diproses paling tidak sekali (bisa ganda) / paling banyak sekali (bisa hilang). | B11 |
+| Autentikasi (AuthN) | membuktikan identitas pemanggil | I13 |
 | autoscaling | Menambah/mengurangi instance otomatis berdasarkan beban. | B09 |
 | availability | Seberapa besar bagian waktu sistem bisa melayani; mis. "tersedia 99,9%". | B01 |
 | availability seri / paralel | Seri: A1 × A2 × …; paralel: 1 − (1 − A1)(1 − A2)…, dengan asumsi kegagalan independen. | B09 |
@@ -74,6 +75,7 @@
 | fsync | Perintah memaksa data benar-benar tertulis ke disk; dasar durability. | B10 |
 | full-text search | Pencarian berdasarkan kata di dalam teks dengan hasil diurutkan berdasarkan relevansi. | I11 |
 | fuzzy matching | Mencocokkan kata yang berbeda sedikit huruf (jarak edit); menaikkan recall dan hasil salah. | I11 |
+| Geohash | kode string untuk kotak wilayah; awalan sama berarti wilayah berdekatan | I13 |
 | GIN index | Jenis index PostgreSQL untuk nilai bertumpuk seperti tsvector (inverted index). | I11 |
 | golden signals | Empat sinyal utama: latency, traffic, errors, saturation. | B12 |
 | graph database | Database simpul dan sisi untuk menelusuri hubungan banyak langkah (mis. Neo4j). | B06 |
@@ -100,6 +102,7 @@
 | isolation level | Tingkat perlindungan antar-transaksi serentak (READ COMMITTED, REPEATABLE READ, SERIALIZABLE). | I04 |
 | jitter | Sedikit nilai acak yang ditambahkan (mis. pada TTL atau jeda retry) agar kejadian tidak serempak. | B07 |
 | JSONB | Tipe kolom PostgreSQL untuk menyimpan dan meng-index dokumen JSON. | B06 |
+| JWT (JSON Web Token) | token berisi klaim yang ditandatangani; isinya bisa dibaca siapa pun | I13 |
 | Kafka | Platform event streaming yang menyimpan event dalam log append-only yang dibaca banyak pembaca. | I05 |
 | keep-alive | Membiarkan koneksi tetap terbuka agar request berikutnya tidak perlu jabat tangan ulang. | B02 |
 | key-value store | Penyimpanan kunci → nilai, dicari hanya dengan kunci (mis. Redis). | B06 |
@@ -115,6 +118,7 @@
 | load balancer | Komponen yang membagi request ke beberapa server dan menjauhi server yang tidak sehat. | B08 |
 | load shedding / backpressure | Menolak request baru dengan cepat saat kapasitas penuh daripada mengantre tanpa batas. | I08 |
 | log terstruktur | Catatan kejadian dalam format yang bisa dibaca mesin (mis. JSON). | B12 |
+| Long polling | klien bertanya dan server menahan jawaban sampai ada data atau batas waktu | I13 |
 | lost update | Dua transaksi baca-ubah-tulis; tulisan salah satunya hilang. | I04 |
 | Lua (skrip Redis) | Skrip yang dijalankan Redis secara atomik, tanpa perintah lain yang menyelip. | I09 |
 | message queue (antrean pesan) | Perantara yang menyimpan pesan dari producer sampai diproses consumer. | B11 |
@@ -128,15 +132,18 @@
 | nines | Cara menyebut availability: 99,9% = tiga nines (±8,8 jam downtime/tahun). | B09 |
 | normalisasi / denormalisasi | Menyimpan setiap fakta di satu tempat vs sengaja menyalin data demi kecepatan baca atau catatan historis. | B05 |
 | NoSQL | Keluarga database non-relasional: key-value, document, wide-column, graph. | B06 |
+| OAuth 2.0 | protokol otorisasi terdelegasi yang menghasilkan access token bercakupan terbatas | I13 |
 | object storage | Penyimpanan objek utuh dalam bucket lewat HTTP API (S3); murah, awet, skala besar. | I10 |
 | observability | Kemampuan memahami isi sistem dari data yang dikeluarkannya: log, metrik, trace. | B12 |
 | offset | Nomor urut event di dalam satu partisi. | I05 |
 | OpenAPI | Format standar untuk menuliskan kontrak API (endpoint, parameter, bentuk data). | B04 |
+| OpenID Connect (OIDC) | lapisan autentikasi di atas OAuth 2.0 ("masuk dengan Google") | I13 |
 | OpenTelemetry | Standar terbuka untuk mengumpulkan trace, metrik, dan log. | I08 |
 | optimistic concurrency | Ubah hanya jika versi baris belum berubah; jika berubah, baca ulang dan coba lagi. | I04 |
 | orde besaran | Tingkat besarnya angka dalam pangkat sepuluh (puluhan, ribuan, jutaan). | B10 |
 | orkestrasi / koreografi | Satu pengatur memanggil langkah berurutan / setiap service bereaksi terhadap event. | I06 |
 | orkestrasi container | Mengelola banyak container di banyak mesin secara otomatis (penempatan, pemulihan, scaling, update). | I12 |
+| Otorisasi (AuthZ) | memutuskan apakah identitas boleh melakukan aksi tertentu pada sumber daya tertentu | I13 |
 | over-fetching | Klien menerima lebih banyak data daripada yang dibutuhkan. | I07 |
 | p50 / p95 / p99 | Persentil latency: 95% request lebih cepat dari p95. Lebih jujur daripada rata-rata. | B01 |
 | PACELC | Saat Partisi: A atau C; Else (normal): Latency atau Consistency. | I04 |
@@ -146,12 +153,14 @@
 | partisi vertikal / federation | Memecah tabel atau fungsi ke database berbeda. | I02 |
 | partition (Kafka) | Potongan topik; log terurut tersendiri. Event berkunci sama masuk partisi yang sama. | I05 |
 | pengguna aktif harian (DAU) | Jumlah pengguna unik yang memakai sistem dalam sehari. | B10 |
+| PKCE | pelengkap alur Authorization Code agar kode yang dicegat tidak bisa ditukar penyerang | I13 |
 | Pod | Unit terkecil Kubernetes: satu/lebih container yang berbagi jaringan; bisa diganti kapan saja. | I12 |
 | presigned URL | URL bertanda tangan untuk satu objek, satu operasi, dan waktu terbatas. | I10 |
 | producer / consumer | Pengirim pesan ke antrean / pemroses pesan dari antrean (worker). | B11 |
 | Protocol Buffers (Protobuf) | Format pesan biner berbasis nomor field, didefinisikan dalam berkas .proto. | I07 |
 | publish/subscribe (pub/sub) | Pola di mana setiap subscriber menerima salinan pesan. | B11 |
 | publisher confirms | Konfirmasi dari broker bahwa pesan dari producer sudah diterima. | B11 |
+| Quadtree | pembagian peta menjadi empat kotak secara berulang sesuai kepadatan titik | I13 |
 | RAID | Penggabungan beberapa disk untuk kecepatan dan/atau toleransi disk rusak; bukan backup. | I10 |
 | range sharding / hash sharding | Shard ditentukan rentang nilai kunci / hash kunci. | I02 |
 | rasio baca:tulis | Perbandingan jumlah operasi baca dan tulis; sangat menentukan desain. | B10 |
@@ -185,6 +194,7 @@
 | schema validation | Aturan bentuk data yang ditegakkan database, mis. $jsonSchema di MongoDB. | B06 |
 | semi-sinkron | COMMIT menunggu paling tidak satu dari beberapa replika, biasanya dengan batas waktu. | I01 |
 | Seq Scan / Index Scan | Membaca seluruh tabel vs melompat lewat index ke baris yang dicari. | B05 |
+| Server-Sent Events (SSE) | aliran event satu arah dari server ke klien lewat satu koneksi HTTP | I13 |
 | Service (Kubernetes) | Alamat stabil di depan pod; membagi trafik ke pod yang ready. | I12 |
 | service boundary | Batas tanggung jawab dan data sebuah service, idealnya mengikuti kemampuan bisnis. | I06 |
 | session ID (ID sesi) | Penanda acak di cookie yang merujuk ke data sesi pengguna. Siapa pun yang memegangnya bisa menyamar sebagai pengguna itu. | B03 |
@@ -221,6 +231,7 @@
 | virtual node (vnode) | Satu node fisik ditempatkan di banyak titik ring agar beban rata. | I03 |
 | waktu layanan (service time, S) | Lama satu worker mengerjakan satu request. Kapasitas ≈ 1 / S. | B01 |
 | WAL (write-ahead log) | Log perubahan yang ditulis ke disk sebelum diterapkan; dasar durability dan replikasi PostgreSQL. | I01 |
+| WebSocket | koneksi dua arah yang panjang, dibuka lewat upgrade dari HTTP | I13 |
 | wide-column | Database dengan kunci partisi dan kolom terurut; cocok untuk tulis masif dan baca rentang (mis. Cassandra). | B06 |
 | worker | Satu jalur kerja yang memproses request (thread, proses, atau kasir dalam analogi). | B01 |
 | write amplification | Satu perubahan logis memicu banyak penulisan fisik (mis. ke setiap index). | B05 |
