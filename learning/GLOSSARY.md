@@ -42,10 +42,13 @@
 | consumer lag | Offset akhir partisi dikurangi offset yang sudah di-commit grup. | I05 |
 | cookie | Data kecil (±4 KB) yang disimpan browser dan dikirim ulang di setiap request ke domain yang sama. | B03 |
 | CQRS | Memisahkan model tulis (perintah) dari model baca (dioptimalkan untuk query). | I05 |
+| CrashLoopBackOff | Status pod yang terus crash dan di-restart dengan jeda yang makin panjang. | I12 |
 | credential stuffing | Mencoba pasangan email/kata sandi curian dari kebocoran lain secara massal. | I09 |
 | database-per-service | Setiap service memiliki dan menjadi satu-satunya pengakses datanya. | I06 |
 | dead-letter queue (DLQ) | Antrean penampung pesan yang menyerah setelah batas percobaan. | B11 |
 | deadline (gRPC) | Batas waktu yang ikut diteruskan ke panggilan-panggilan berikutnya. | I07 |
+| Deployment (Kubernetes) | Objek yang menjaga jumlah replika pod dan mengatur rolling update. | I12 |
+| desired state / reconciliation loop | Keadaan yang diinginkan ditulis di YAML; controller terus menyamakan kenyataan dengannya. | I12 |
 | distributed monolith | Service terpisah yang tetap harus di-deploy bersama atau berbagi database. | I06 |
 | DNS (Domain Name System) | Sistem yang menerjemahkan nama domain (mis. `toko.id`) menjadi alamat IP. Jawabannya di-cache selama TTL. | B02 |
 | document database | Database yang menyimpan objek JSON/BSON bersarang (mis. MongoDB). | B06 |
@@ -85,6 +88,7 @@
 | horizontal scaling (scale out) | Menambah kapasitas dengan menambah mesin dan membagi beban. | B09 |
 | hot key | Satu kunci yang menerima porsi request sangat besar. | I03 |
 | hot shard | Shard yang menanggung beban jauh di atas rata-rata. | I02 |
+| HPA (HorizontalPodAutoscaler) | Mengubah jumlah replika berdasarkan metrik seperti CPU. | I12 |
 | HTTP/2, HTTP/3 | Versi HTTP yang menjalankan banyak request di satu koneksi (HTTP/2) dan berjalan di atas QUIC/UDP dengan jabat tangan gabungan (HTTP/3). | B02 |
 | hukum Amdahl | Percepatan = 1 / ((1 − p) + p / n); bagian yang tidak bisa dibagi menentukan batas. | B09 |
 | Idempotency-Key | Header berisi nilai unik per niat, agar server mengenali dan tidak menggandakan request yang diulang. | B04 |
@@ -99,6 +103,8 @@
 | Kafka | Platform event streaming yang menyimpan event dalam log append-only yang dibaca banyak pembaca. | I05 |
 | keep-alive | Membiarkan koneksi tetap terbuka agar request berikutnya tidak perlu jabat tangan ulang. | B02 |
 | key-value store | Penyimpanan kunci → nilai, dicari hanya dengan kunci (mis. Redis). | B06 |
+| kind | Alat untuk menjalankan cluster Kubernetes lokal di dalam container Docker. | I12 |
+| Kubernetes | Sistem orkestrasi container open source berbasis desired state. | I12 |
 | L4 / L7 | Lapisan transport (IP, port, per koneksi) vs lapisan aplikasi (HTTP, per request). | B08 |
 | latency | Waktu dari request dikirim sampai jawaban diterima. | B01 |
 | leader-follower (primary-replica) | Semua tulis ke primary; replika menerima perubahan dan melayani baca. | I01 |
@@ -130,6 +136,7 @@
 | optimistic concurrency | Ubah hanya jika versi baris belum berubah; jika berubah, baca ulang dan coba lagi. | I04 |
 | orde besaran | Tingkat besarnya angka dalam pangkat sepuluh (puluhan, ribuan, jutaan). | B10 |
 | orkestrasi / koreografi | Satu pengatur memanggil langkah berurutan / setiap service bereaksi terhadap event. | I06 |
+| orkestrasi container | Mengelola banyak container di banyak mesin secara otomatis (penempatan, pemulihan, scaling, update). | I12 |
 | over-fetching | Klien menerima lebih banyak data daripada yang dibutuhkan. | I07 |
 | p50 / p95 / p99 | Persentil latency: 95% request lebih cepat dari p95. Lebih jujur daripada rata-rata. | B01 |
 | PACELC | Saat Partisi: A atau C; Else (normal): Latency atau Consistency. | I04 |
@@ -139,6 +146,7 @@
 | partisi vertikal / federation | Memecah tabel atau fungsi ke database berbeda. | I02 |
 | partition (Kafka) | Potongan topik; log terurut tersendiri. Event berkunci sama masuk partisi yang sama. | I05 |
 | pengguna aktif harian (DAU) | Jumlah pengguna unik yang memakai sistem dalam sehari. | B10 |
+| Pod | Unit terkecil Kubernetes: satu/lebih container yang berbagi jaringan; bisa diganti kapan saja. | I12 |
 | presigned URL | URL bertanda tangan untuk satu objek, satu operasi, dan waktu terbatas. | I10 |
 | producer / consumer | Pengirim pesan ke antrean / pemroses pesan dari antrean (worker). | B11 |
 | Protocol Buffers (Protobuf) | Format pesan biner berbasis nomor field, didefinisikan dalam berkas .proto. | I07 |
@@ -155,6 +163,7 @@
 | replikasi | Menyimpan salinan data yang sama di beberapa server. | I01 |
 | replikasi sinkron / asinkron | COMMIT menunggu replika / tidak menunggu replika. | I01 |
 | request ID | Penanda unik satu request yang dibawa ke semua log agar bisa dicocokkan. | B12 |
+| requests / limits | Sumber daya yang dijamin untuk penjadwalan / batas atas pemakaian container. | I12 |
 | requirement fungsional | *Apa* yang dilakukan sistem (fitur). | B01 |
 | requirement non-fungsional | *Seberapa baik* sistem melakukannya (latency, availability, dsb.). | B01 |
 | resharding | Mengubah jumlah atau tata letak shard dan memindahkan data. | I02 |
@@ -164,6 +173,7 @@
 | retry budget | Batas porsi request tambahan yang boleh berasal dari retry. | I08 |
 | retry storm | Retry dari banyak klien atau lapisan yang melipatgandakan beban ke service yang sedang sakit. | I08 |
 | reverse proxy | Server di depan server aplikasi yang menerima request atas nama mereka (TLS, cache, routing). | B08 |
+| rolling update | Mengganti pod lama dengan versi baru secara bertahap. | I12 |
 | round-robin | Algoritma bergiliran: 1, 2, 3, 1, 2, 3. | B08 |
 | RPC (remote procedure call) | Memanggil fungsi di proses lain lewat jaringan seolah fungsi lokal. | I07 |
 | RPO / RTO | Berapa banyak data boleh hilang / berapa lama layanan boleh mati saat bencana. | I01 |
@@ -175,6 +185,7 @@
 | schema validation | Aturan bentuk data yang ditegakkan database, mis. $jsonSchema di MongoDB. | B06 |
 | semi-sinkron | COMMIT menunggu paling tidak satu dari beberapa replika, biasanya dengan batas waktu. | I01 |
 | Seq Scan / Index Scan | Membaca seluruh tabel vs melompat lewat index ke baris yang dicari. | B05 |
+| Service (Kubernetes) | Alamat stabil di depan pod; membagi trafik ke pod yang ready. | I12 |
 | service boundary | Batas tanggung jawab dan data sebuah service, idealnya mengikuti kemampuan bisnis. | I06 |
 | session ID (ID sesi) | Penanda acak di cookie yang merujuk ke data sesi pengguna. Siapa pun yang memegangnya bisa menyamar sebagai pengguna itu. | B03 |
 | shard key (kunci partisi) | Kolom yang menentukan baris disimpan di shard mana. | I02 |

@@ -1,0 +1,38 @@
+# Deployment: "jaga agar selalu ada 3 pod toko versi ini yang sehat".
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: toko
+  labels: {app: toko}
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: toko}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0   # jangan kurangi pod sehat selama update
+      maxSurge: 1         # boleh tambah 1 pod baru sementara
+  template:
+    metadata:
+      labels: {app: toko}
+    spec:
+      containers:
+        - name: toko
+          image: toko:v1
+          imagePullPolicy: IfNotPresent   # image dimuat ke kind dengan "kind load docker-image"
+          ports: [{containerPort: 8080}]
+          env:
+            - {name: VERSI, value: "v1"}
+            - {name: RUSAK, value: "tidak"}
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}   # dipakai penjadwal untuk menaruh pod
+            limits: {cpu: 500m, memory: 128Mi}    # batas atas; melewati memori → pod dimatikan
+          livenessProbe:            # gagal → container di-restart
+            httpGet: {path: /healthz, port: 8080}
+            periodSeconds: 5
+            failureThreshold: 3
+          readinessProbe:           # gagal → pod dikeluarkan dari Service, TIDAK di-restart
+            httpGet: {path: /readyz, port: 8080}
+            periodSeconds: 2
+            failureThreshold: 2

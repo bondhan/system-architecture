@@ -1,0 +1,14 @@
+# Pod pengamat yang terus memanggil Service "toko". Lihat: kubectl logs -f beban
+apiVersion: v1
+kind: Pod
+metadata:
+  name: beban
+spec:
+  containers:
+    - name: beban
+      image: toko:v1
+      imagePullPolicy: IfNotPresent
+      args: ["beban.py"]
+      resources:
+        requests: {cpu: 50m, memory: 32Mi}
+        limits: {cpu: 200m, memory: 64Mi}
