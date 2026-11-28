@@ -1,0 +1,43 @@
+# Kebutuhan RAM: ±1,2 GB (BL-19). Semua port hanya untuk 127.0.0.1 (BL-20).
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}   # hanya untuk lab lokal
+      POSTGRES_DB: toko
+    ports: ["127.0.0.1:5432:5432"]
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d toko"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mongo:
+    image: mongo:8.0.4
+    command: ["--wiredTigerCacheSizeGB", "0.25"]   # batasi cache agar muat di laptop 8 GB
+    ports: ["127.0.0.1:27017:27017"]   # tanpa autentikasi: HANYA lab lokal
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7.4.1-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  alat:
+    build: .
+    image: sd-b06-lab:1
+    profiles: ["tools"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}
