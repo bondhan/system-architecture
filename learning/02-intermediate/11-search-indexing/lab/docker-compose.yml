@@ -1,0 +1,33 @@
+# Kebutuhan RAM: ±1,6 GB (OpenSearch dibatasi heap 512 MB). Unduhan image OpenSearch ±2,4 GB (BL-19).
+services:
+  opensearch:
+    image: opensearchproject/opensearch:2.18.0
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"      # tanpa login/TLS: HANYA untuk lab lokal (BL-20)
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    mem_limit: 1100m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s localhost:9200/_cluster/health | grep -q -E 'green|yellow'"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+  db:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}   # hanya untuk lab lokal
+      POSTGRES_DB: toko
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d toko"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  alat:
+    build: .
+    image: sd-i11-lab:1
+    profiles: ["tools"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}

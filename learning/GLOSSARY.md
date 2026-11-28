@@ -18,6 +18,7 @@
 | backoff | Jeda yang makin panjang di antara percobaan ulang. | B11 |
 | BASE | Basically Available, Soft state, Eventual consistency. | I04 |
 | block storage | Disk mentah berisi blok bernomor yang diformat OS; untuk database dan disk sistem. | I10 |
+| BM25 | Algoritma relevansi bawaan Lucene/Elasticsearch/OpenSearch; perbaikan TF-IDF. | I11 |
 | BOLA (Broken Object Level Authorization) | Celah saat server tidak memeriksa hak pemanggil atas objek yang diminta lewat ID. | B04 |
 | bottleneck | Bagian sistem dengan kapasitas paling kecil terhadap beban; menentukan batas seluruh sistem. | B01 |
 | breaking change | Perubahan API yang merusak klien lama, mis. menghapus field atau mengubah tipenya. | B04 |
@@ -30,6 +31,7 @@
 | Cache-Control | Header HTTP yang mengatur apakah, oleh siapa, dan berapa lama respons boleh di-cache. | I10 |
 | CAP | Saat partisi jaringan, sistem tersalin harus memilih consistency (linearizable) atau availability. | I04 |
 | cascading failure | Kegagalan atau kelambatan satu komponen merambat menjatuhkan pemanggilnya. | I08 |
+| CDC (change data capture) | Membaca perubahan dari log database untuk diteruskan ke sistem lain. | I11 |
 | CDN (content delivery network) | Jaringan server cache di dekat pengguna yang menyajikan salinan konten. | I10 |
 | circuit breaker | Mekanisme yang berhenti memanggil dependensi yang gagal untuk sementara (tertutup/terbuka/setengah terbuka). | I08 |
 | connection draining | Mengeluarkan server dari giliran dan menunggu request berjalan selesai sebelum dimatikan. | B08 |
@@ -62,10 +64,14 @@
 | fail open / fail closed | Saat pengaman tidak tersedia: izinkan semua / tolak semua. | I09 |
 | failover | Menjadikan replika primary baru saat primary lama mati. | I01 |
 | fallback | Jawaban pengganti saat dependensi gagal (mis. data dari cache). | I08 |
+| faset (facet) | Jumlah hasil per kategori yang ditampilkan sebagai filter pencarian. | I11 |
 | fencing (pemagaran) | Memastikan node lama tidak bisa lagi bertindak (dimatikan atau diisolasi) sebelum penggantinya aktif. | I01 |
 | file storage | Folder dan berkas bersama lewat protokol jaringan (NFS, SMB). | I10 |
 | fixed window | Penghitung per jendela kalender; bisa lolos 2× batas di pergantian jendela. | I09 |
 | fsync | Perintah memaksa data benar-benar tertulis ke disk; dasar durability. | B10 |
+| full-text search | Pencarian berdasarkan kata di dalam teks dengan hasil diurutkan berdasarkan relevansi. | I11 |
+| fuzzy matching | Mencocokkan kata yang berbeda sedikit huruf (jarak edit); menaikkan recall dan hasil salah. | I11 |
+| GIN index | Jenis index PostgreSQL untuk nilai bertumpuk seperti tsvector (inverted index). | I11 |
 | golden signals | Empat sinyal utama: latency, traffic, errors, saturation. | B12 |
 | graph database | Database simpul dan sisi untuk menelusuri hubungan banyak langkah (mis. Neo4j). | B06 |
 | GraphQL | Bahasa query API di mana klien menyebut field yang dibutuhkan dalam satu request. | I07 |
@@ -86,6 +92,7 @@
 | index B-tree | Struktur pohon terurut yang membuat pencarian =, rentang, dan awalan jauh lebih cepat. | B05 |
 | index gabungan (composite index) | Index atas beberapa kolom; efektif mulai dari kolom paling kiri. | B05 |
 | invalidasi cache | Menghapus atau memperbarui salinan di cache saat data asli berubah. | B07 |
+| inverted index | Peta dari setiap kata ke daftar dokumen yang mengandungnya. | I11 |
 | isolation level | Tingkat perlindungan antar-transaksi serentak (READ COMMITTED, REPEATABLE READ, SERIALIZABLE). | I04 |
 | jitter | Sedikit nilai acak yang ditambahkan (mis. pada TTL atau jeda retry) agar kejadian tidak serempak. | B07 |
 | JSONB | Tipe kolom PostgreSQL untuk menyimpan dan meng-index dokumen JSON. | B06 |
@@ -111,6 +118,7 @@
 | monolit | Aplikasi yang di-deploy sebagai satu unit. | I06 |
 | mTLS | TLS dua arah: klien dan server sama-sama membuktikan identitas dengan sertifikat. | I07 |
 | N+1 | Kapasitas cukup walaupun satu komponen mati. | B09 |
+| near-real-time | Dokumen baru bisa dicari setelah refresh, bukan seketika. | I11 |
 | nines | Cara menyebut availability: 99,9% = tiga nines (±8,8 jam downtime/tahun). | B09 |
 | normalisasi / denormalisasi | Menyimpan setiap fakta di satu tempat vs sengaja menyalin data demi kecepatan baca atau catatan historis. | B05 |
 | NoSQL | Keluarga database non-relasional: key-value, document, wide-column, graph. | B06 |
@@ -184,11 +192,13 @@
 | status code | Angka tiga digit di jawaban HTTP: 2xx berhasil, 4xx kesalahan klien, 5xx kesalahan server. | B04 |
 | sticky session (session affinity) | Load balancer selalu mengirim pengguna yang sama ke server yang sama. | B03 |
 | TCP | Protokol transport yang andal: data tiba berurutan, yang hilang dikirim ulang. Butuh jabat tangan 1 RTT. | B02 |
+| TF-IDF | Skor relevansi: sering muncul di dokumen (TF) dan jarang di koleksi (IDF). | I11 |
 | throughput | Jumlah pekerjaan yang diselesaikan per satuan waktu, mis. request per detik (rps). | B01 |
 | timeout | Batas waktu menunggu jawaban sebelum menyerah. | I08 |
 | TLS | Protokol enkripsi di balik HTTPS. Jabat tangan TLS 1.2 butuh 2 RTT, TLS 1.3 butuh 1 RTT. | B02 |
 | TLS termination | Mengakhiri TLS di load balancer; sertifikat dipasang di sana. | B08 |
 | token bucket | Ember token yang diisi ulang dengan laju tetap; setiap request mengambil satu token. | I09 |
+| tokenisasi / stemming | Memecah teks menjadi kata / memotong kata ke bentuk dasarnya. | I11 |
 | topic | Nama aliran event di Kafka. | I05 |
 | trace (distributed tracing) | Rekaman perjalanan satu request melewati banyak service. | B12 |
 | transaksi | Sekumpulan perubahan yang di-COMMIT utuh atau dibatalkan (ROLLBACK) semua. | B05 |
