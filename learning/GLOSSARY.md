@@ -52,12 +52,14 @@
 | database-per-service | Setiap service memiliki dan menjadi satu-satunya pengakses datanya. | I06 |
 | dead-letter queue (DLQ) | Antrean penampung pesan yang menyerah setelah batas percobaan. | B11 |
 | deadline (gRPC) | Batas waktu yang ikut diteruskan ke panggilan-panggilan berikutnya. | I07 |
+| Debezium | alat CDC open source untuk PostgreSQL, MySQL, dan lainnya | A04 |
 | Deployment (Kubernetes) | Objek yang menjaga jumlah replika pod dan mengatur rolling update. | I12 |
 | desired state / reconciliation loop | Keadaan yang diinginkan ditulis di YAML; controller terus menyamakan kenyataan dengannya. | I12 |
 | Detektor kegagalan (failure detector) | mekanisme heartbeat dan timeout untuk menebak apakah node mati | A01 |
 | distributed monolith | Service terpisah yang tetap harus di-deploy bersama atau berbagi database. | I06 |
 | DNS (Domain Name System) | Sistem yang menerjemahkan nama domain (mis. `toko.id`) menjadi alamat IP. Jawabannya di-cache selama TTL. | B02 |
 | document database | Database yang menyimpan objek JSON/BSON bersarang (mis. MongoDB). | B06 |
+| Dual write | menulis ke database dan mengirim event tanpa transaksi bersama; salah satunya bisa hilang | A04 |
 | durability | Jaminan data yang sudah disimpan tidak hilang. | B01 |
 | edge / origin | Server cache dekat pengguna / sumber asli konten. | I10 |
 | effectively once | At-least-once ditambah pemrosesan idempotent. | I05 |
@@ -118,7 +120,9 @@
 | keep-alive | Membiarkan koneksi tetap terbuka agar request berikutnya tidak perlu jabat tangan ulang. | B02 |
 | key-value store | Penyimpanan kunci → nilai, dicari hanya dengan kunci (mis. Redis). | B06 |
 | kind | Alat untuk menjalankan cluster Kubernetes lokal di dalam container Docker. | I12 |
+| Kompensasi | aksi bisnis yang membatalkan efek langkah saga sebelumnya | A04 |
 | Konsensus | membuat node sepakat tentang satu nilai atau urutan nilai meski sebagian gagal | A03 |
+| Koreografi | service bereaksi terhadap event satu sama lain tanpa pengatur pusat | A04 |
 | Kubernetes | Sistem orkestrasi container open source berbasis desired state. | I12 |
 | Kuorum mayoritas | ⌊N/2⌋+1 node; dua mayoritas selalu beririsan | A03 |
 | L4 / L7 | Lapisan transport (IP, port, per koneksi) vs lapisan aplikasi (HTTP, per request). | B08 |
@@ -158,6 +162,7 @@
 | OpenTelemetry | Standar terbuka untuk mengumpulkan trace, metrik, dan log. | I08 |
 | optimistic concurrency | Ubah hanya jika versi baris belum berubah; jika berubah, baca ulang dan coba lagi. | I04 |
 | orde besaran | Tingkat besarnya angka dalam pangkat sepuluh (puluhan, ribuan, jutaan). | B10 |
+| Orkestrasi | satu pengatur memberi tahu setiap service langkah yang harus dijalankan | A04 |
 | orkestrasi / koreografi | Satu pengatur memanggil langkah berurutan / setiap service bereaksi terhadap event. | I06 |
 | orkestrasi container | Mengelola banyak container di banyak mesin secara otomatis (penempatan, pemulihan, scaling, update). | I12 |
 | Otorisasi (AuthZ) | memutuskan apakah identitas boleh melakukan aksi tertentu pada sumber daya tertentu | I13 |
@@ -208,6 +213,7 @@
 | RPO / RTO | Berapa banyak data boleh hilang / berapa lama layanan boleh mati saat bencana. | I01 |
 | RTT (round trip time) | Waktu pesan pergi dari klien ke server dan kembali. Dibatasi jarak dan kecepatan cahaya. | B02 |
 | safe method | Method HTTP yang tidak mengubah apa pun di server (GET, HEAD). | B04 |
+| Saga | urutan transaksi lokal, masing-masing dengan kompensasi | A04 |
 | saturation | Seberapa penuh sumber daya yang paling terbatas; biasanya naik paling awal. | B12 |
 | scalability | Kemampuan sistem menangani beban lebih besar dengan menambah sumber daya. | B01 |
 | scatter-gather | Query dikirim ke semua shard lalu hasilnya digabung. | I02 |
@@ -245,10 +251,13 @@
 | topic | Nama aliran event di Kafka. | I05 |
 | Toxiproxy | proxy TCP untuk menyuntikkan gangguan jaringan (putus, lambat) dalam pengujian | A01 |
 | trace (distributed tracing) | Rekaman perjalanan satu request melewati banyak service. | B12 |
+| Transactional outbox | event ditulis ke tabel outbox dalam transaksi yang sama dengan datanya, lalu dikirim relay | A04 |
 | transaksi | Sekumpulan perubahan yang di-COMMIT utuh atau dibatalkan (ROLLBACK) semua. | B05 |
+| Transaksi terdistribusi | satu aksi bisnis yang mengubah data di beberapa sistem terpisah | A04 |
 | TrueTime | API waktu Spanner yang menyatakan ketidakpastian jam sebagai rentang | A02 |
 | TTFB (time to first byte) | Waktu sejak request dikirim sampai byte pertama jawaban diterima. | B02 |
 | TTL (time to live) | Batas waktu sebuah data boleh disimpan di cache sebelum harus diambil ulang. | B02 |
+| Two-phase commit (2PC) | protokol prepare lalu commit yang dipimpin koordinator; memblokir saat koordinator mati | A04 |
 | URL berversi | Konten baru diberi URL baru agar salinan lama di cache tidak dipakai. | I10 |
 | UUID (v4, v7) | ID 128-bit; v4 acak, v7 diawali stempel waktu sehingga terurut. | B10 |
 | Vector clock | vektor penghitung per node yang bisa mendeteksi kejadian bersamaan | A02 |

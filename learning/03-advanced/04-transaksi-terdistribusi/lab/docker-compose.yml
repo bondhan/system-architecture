@@ -1,0 +1,52 @@
+# Lab A04: pemesanan tiket dengan tiga service + penerima notifikasi.
+x-svc: &svc
+  build: .
+  command: ["svc"]
+  restart: unless-stopped        # proses yang crash dihidupkan lagi oleh Docker
+  depends_on:
+    db: { condition: service_healthy }
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/ping"]
+    interval: 2s
+    retries: 15
+
+services:
+  db:
+    image: postgres:16.6-alpine
+    command: ["postgres", "-c", "max_prepared_transactions=10"]   # dibutuhkan demo 2PC
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab-lokal}
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lab"]
+      interval: 2s
+      retries: 20
+
+  bayar:
+    <<: *svc
+    environment: { PERAN: bayar, DSN: "postgres://lab:${POSTGRES_PASSWORD:-lab-lokal}@db:5432/bayar" }
+  kursi:
+    <<: *svc
+    environment:
+      PERAN: kursi
+      DSN: "postgres://lab:${POSTGRES_PASSWORD:-lab-lokal}@db:5432/kursi"
+      MODE_EVENT: ${MODE_EVENT:-langsung}
+      CRASH_KIRIM: ${CRASH_KIRIM:-0}
+  pesanan:
+    <<: *svc
+    environment:
+      PERAN: pesanan
+      DSN: "postgres://lab:${POSTGRES_PASSWORD:-lab-lokal}@db:5432/pesanan"
+      MODE: ${MODE:-naif}
+      CRASH_SETELAH_BAYAR: ${CRASH_SETELAH_BAYAR:-0}
+  notifikasi:
+    <<: *svc
+    environment: { PERAN: notifikasi, DSN: "postgres://lab:${POSTGRES_PASSWORD:-lab-lokal}@db:5432/notif" }
+
+  alat:
+    build: .
+    entrypoint: ["alat"]
+    environment: { DSN: "postgres://lab:${POSTGRES_PASSWORD:-lab-lokal}@db:5432/postgres" }
+    profiles: ["tools"]
