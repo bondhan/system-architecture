@@ -1,0 +1,21 @@
+# Lab A12: PostgreSQL untuk penjualan tiket; alat Go untuk tiket dan ojek. Port tidak diterbitkan.
+services:
+  db:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab-lokal}
+      POSTGRES_DB: toko
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lab", "-d", "toko"]
+      interval: 2s
+      retries: 20
+
+  alat:
+    build: .
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab-lokal}
+    profiles: ["tools"]

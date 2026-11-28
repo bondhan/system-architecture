@@ -13,6 +13,7 @@
 | ADR (Architecture Decision Record) | dokumen pendek per keputusan arsitektur: konteks, keputusan, status, konsekuensi | A11 |
 | Alert multi-jendela | alert yang butuh burn rate tinggi di jendela panjang dan pendek sekaligus | A10 |
 | Anti-entropy | sinkronisasi latar belakang antar-replika untuk data yang tidak dibaca | A06 |
+| Antrean virtual | antrean di depan sistem yang melepas pengguna dengan laju terkendali | A12 |
 | API gateway | Satu pintu masuk untuk klien: routing, autentikasi, rate limit, request ID. | I06 |
 | Arsitektur kappa | satu jalur stream; hitung ulang dengan replay log | A07 |
 | Arsitektur lambda | jalur stream cepat + jalur batch yang menghitung ulang | A07 |
@@ -104,6 +105,7 @@
 | file storage | Folder dan berkas bersama lewat protokol jaringan (NFS, SMB). | I10 |
 | FinOps | praktik kolaboratif mengelola nilai dan biaya cloud | A11 |
 | fixed window | Penghitung per jendela kalender; bisa lolos 2× batas di pergantian jendela. | I09 |
+| Flash sale | penjualan dengan permintaan ekstrem dalam waktu sangat singkat | A12 |
 | fsync | Perintah memaksa data benar-benar tertulis ke disk; dasar durability. | B10 |
 | full-text search | Pencarian berdasarkan kata di dalam teks dengan hasil diurutkan berdasarkan relevansi. | I11 |
 | fuzzy matching | Mencocokkan kata yang berbeda sedikit huruf (jarak edit); menaikkan recall dan hasil salah. | I11 |
@@ -115,6 +117,7 @@
 | graph database | Database simpul dan sisi untuk menelusuri hubungan banyak langkah (mis. Neo4j). | B06 |
 | GraphQL | Bahasa query API di mana klien menyebut field yang dibutuhkan dalam satu request. | I07 |
 | gRPC | Kerangka RPC di atas HTTP/2 dengan kontrak .proto dan pesan Protocol Buffers. | I07 |
+| H3 | indeks spasial heksagonal hierarkis dari Uber | A12 |
 | handshake (jabat tangan) | Pertukaran pesan awal untuk membuka koneksi atau menyepakati enkripsi sebelum data dikirim. | B02 |
 | Happened-before | relasi sebab-akibat antar-kejadian (Lamport 1978) | A02 |
 | hash ring | Lingkaran nilai hash; kunci milik node pertama searah jarum jam. | I03 |
@@ -163,6 +166,7 @@
 | Leaderless replication | setiap node boleh menerima tulisan; tidak ada leader | A06 |
 | Leadership transfer | leader memindahkan kepemimpinan ke node lain sebelum berhenti | A03 |
 | leaky bucket | Antrean yang dikeluarkan dengan laju tetap untuk meratakan lonjakan. | I09 |
+| Lease | hak eksklusif berumur pendek, misalnya menawarkan pengemudi ke satu penumpang | A12 |
 | Least privilege | setiap identitas hanya diberi hak minimum yang dibutuhkan | A11 |
 | least-connections | Algoritma yang mengirim request ke server dengan koneksi aktif paling sedikit. | B08 |
 | linearizability (strong consistency) | Setiap bacaan melihat tulisan terbaru yang sudah selesai, seolah hanya ada satu salinan. | I04 |
@@ -207,6 +211,7 @@
 | orkestrasi container | Mengelola banyak container di banyak mesin secara otomatis (penempatan, pemulihan, scaling, update). | I12 |
 | Otorisasi (AuthZ) | memutuskan apakah identitas boleh melakukan aksi tertentu pada sumber daya tertentu | I13 |
 | over-fetching | Klien menerima lebih banyak data daripada yang dibutuhkan. | I07 |
+| Overselling | menjual lebih banyak dari stok; di lab, satu kursi untuk banyak pembeli | A12 |
 | p50 / p95 / p99 | Persentil latency: 95% request lebih cepat dari p95. Lebih jujur daripada rata-rata. | B01 |
 | PACELC | Saat Partisi: A atau C; Else (normal): Latency atau Consistency. | I04 |
 | pagination (offset / kursor) | Membagi daftar panjang menjadi halaman. Kursor memakai posisi item terakhir; offset melompati N item. | B04 |
@@ -278,6 +283,7 @@
 | sharding (partisi horizontal) | Memecah baris satu tabel ke beberapa server; setiap server memegang sebagian data. | I02 |
 | Sibling | versi-versi bersamaan yang disimpan berdampingan menunggu digabung | A02 |
 | single point of failure (SPOF) | Komponen tunggal yang, jika mati, mematikan seluruh sistem. | B08 |
+| SKIP LOCKED | klausa PostgreSQL untuk melewati baris yang sedang dikunci transaksi lain | A12 |
 | SLA | janji kontraktual tentang keandalan dengan konsekuensi | A10 |
 | sliding window | Menghitung request dalam N detik terakhir yang bergeser terus; tanpa celah pergantian jendela. | I09 |
 | Sloppy quorum | menghitung node sehat di luar daftar preferensi saat replika asli mati | A06 |
@@ -293,6 +299,7 @@
 | status code | Angka tiga digit di jawaban HTTP: 2xx berhasil, 4xx kesalahan klien, 5xx kesalahan server. | B04 |
 | sticky session (session affinity) | Load balancer selalu mengirim pengguna yang sama ke server yang sama. | B03 |
 | Stream processing | pemrosesan data yang terus mengalir dengan hasil yang terus diperbarui | A07 |
+| Tahanan kursi (hold) | kursi dikunci sementara untuk satu pembeli selama pembayaran | A12 |
 | Tail latency | latency di persentil tinggi (p99, p99,9) | A09 |
 | TCP | Protokol transport yang andal: data tiba berurutan, yang hilang dikirim ulang. Butuh jabat tangan 1 RTT. | B02 |
 | Term | nomor periode kepemimpinan di Raft yang terus naik | A03 |
