@@ -1,0 +1,39 @@
+services:
+  gudang:
+    build: .
+    image: sd-b09-lab:1
+    command: ["gudang.py"]
+    environment:
+      GUDANG_MS: ${GUDANG_MS:-8}
+    mem_limit: 64m
+
+  app:
+    build: .
+    image: sd-b09-lab:1
+    environment:
+      CPU_MS: ${CPU_MS:-10}
+    cpus: ${APP_CPUS:-0.5}      # "besar mesin" per instance (vertical scaling)
+    mem_limit: 96m
+    depends_on: [gudang]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  lb:
+    image: nginx:1.27.3-alpine
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "127.0.0.1:8080:80"   # hanya lokal (BL-20)
+    mem_limit: 32m
+    depends_on:
+      app: {condition: service_healthy}
+
+  alat:
+    build: .
+    image: sd-b09-lab:1
+    profiles: ["tools"]
+    environment:
+      TARGET_URL: http://lb

@@ -5,7 +5,10 @@
 | Istilah | Penjelasan | Bab |
 |---|---|---|
 | ACID | Empat jaminan transaksi: Atomicity, Consistency, Isolation, Durability. | B05 |
+| active-passive / active-active | Satu melayani dan satu siaga vs semua melayani bersamaan. | B09 |
+| autoscaling | Menambah/mengurangi instance otomatis berdasarkan beban. | B09 |
 | availability | Seberapa besar bagian waktu sistem bisa melayani; mis. "tersedia 99,9%". | B01 |
+| availability seri / paralel | Seri: A1 × A2 × …; paralel: 1 − (1 − A1)(1 − A2)…, dengan asumsi kegagalan independen. | B09 |
 | BOLA (Broken Object Level Authorization) | Celah saat server tidak memeriksa hak pemanggil atas objek yang diminta lewat ID. | B04 |
 | bottleneck | Bagian sistem dengan kapasitas paling kecil terhadap beban; menentukan batas seluruh sistem. | B01 |
 | breaking change | Perubahan API yang merusak klien lama, mis. menghapus field atau mengubah tipenya. | B04 |
@@ -25,7 +28,9 @@
 | handshake (jabat tangan) | Pertukaran pesan awal untuk membuka koneksi atau menyepakati enkripsi sebelum data dikirim. | B02 |
 | health check | Pemeriksaan berkala (aktif) atau dari request sungguhan (pasif) untuk menentukan server sehat. | B08 |
 | hit ratio | Persentase hit dari semua permintaan. Beban sumber = Q × (1 − h). | B07 |
+| horizontal scaling (scale out) | Menambah kapasitas dengan menambah mesin dan membagi beban. | B09 |
 | HTTP/2, HTTP/3 | Versi HTTP yang menjalankan banyak request di satu koneksi (HTTP/2) dan berjalan di atas QUIC/UDP dengan jabat tangan gabungan (HTTP/3). | B02 |
+| hukum Amdahl | Percepatan = 1 / ((1 − p) + p / n); bagian yang tidak bisa dibagi menentukan batas. | B09 |
 | Idempotency-Key | Header berisi nilai unik per niat, agar server mengenali dan tidak menggandakan request yang diulang. | B04 |
 | idempotent | Mengirim request yang sama berkali-kali menghasilkan keadaan akhir yang sama dengan sekali. | B04 |
 | index B-tree | Struktur pohon terurut yang membuat pencarian =, rentang, dan awalan jauh lebih cepat. | B05 |
@@ -39,6 +44,8 @@
 | latency | Waktu dari request dikirim sampai jawaban diterima. | B01 |
 | least-connections | Algoritma yang mengirim request ke server dengan koneksi aktif paling sedikit. | B08 |
 | load balancer | Komponen yang membagi request ke beberapa server dan menjauhi server yang tidak sehat. | B08 |
+| N+1 | Kapasitas cukup walaupun satu komponen mati. | B09 |
+| nines | Cara menyebut availability: 99,9% = tiga nines (±8,8 jam downtime/tahun). | B09 |
 | normalisasi / denormalisasi | Menyimpan setiap fakta di satu tempat vs sengaja menyalin data demi kecepatan baca atau catatan historis. | B05 |
 | NoSQL | Keluarga database non-relasional: key-value, document, wide-column, graph. | B06 |
 | OpenAPI | Format standar untuk menuliskan kontrak API (endpoint, parameter, bentuk data). | B04 |
@@ -68,6 +75,7 @@
 | transaksi | Sekumpulan perubahan yang di-COMMIT utuh atau dibatalkan (ROLLBACK) semua. | B05 |
 | TTFB (time to first byte) | Waktu sejak request dikirim sampai byte pertama jawaban diterima. | B02 |
 | TTL (time to live) | Batas waktu sebuah data boleh disimpan di cache sebelum harus diambil ulang. | B02 |
+| vertical scaling (scale up) | Menambah kapasitas dengan membuat satu mesin lebih besar. | B09 |
 | waktu layanan (service time, S) | Lama satu worker mengerjakan satu request. Kapasitas ≈ 1 / S. | B01 |
 | wide-column | Database dengan kunci partisi dan kolom terurut; cocok untuk tulis masif dan baca rentang (mis. Cassandra). | B06 |
 | worker | Satu jalur kerja yang memproses request (thread, proses, atau kasir dalam analogi). | B01 |
