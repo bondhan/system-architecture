@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}   # hanya untuk lab lokal (BL-20)
+      POSTGRES_DB: toko
+      # max_connections default (100) cukup; pool app maksimal 30
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d toko"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7.4.1-alpine
+    command: ["--maxmemory", "32mb", "--maxmemory-policy", "allkeys-lru"]
+    mem_limit: 64m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  app:
+    build: .
+    image: sd-b07-lab:1
+    environment:
+      CACHE: ${CACHE:-tidak}
+      TTL: ${TTL:-30}
+      LINDUNG: ${LINDUNG:-tidak}
+      DB_MS: ${DB_MS:-20}
+      HAPUS_SAAT_TULIS: ${HAPUS_SAAT_TULIS:-tidak}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}
+    ports:
+      - "127.0.0.1:8080:8080"   # hanya lokal (BL-20)
+    mem_limit: 192m
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  alat:
+    image: sd-b07-lab:1
+    profiles: ["tools"]
+    environment:
+      TARGET_URL: http://app:8080

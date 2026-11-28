@@ -9,19 +9,27 @@
 | BOLA (Broken Object Level Authorization) | Celah saat server tidak memeriksa hak pemanggil atas objek yang diminta lewat ID. | B04 |
 | bottleneck | Bagian sistem dengan kapasitas paling kecil terhadap beban; menentukan batas seluruh sistem. | B01 |
 | breaking change | Perubahan API yang merusak klien lama, mis. menghapus field atau mengubah tipenya. | B04 |
+| cache | Penyimpanan cepat berisi salinan data dari sumber yang lebih lambat. | B07 |
+| cache hit / miss | Data ditemukan di cache (hit) atau harus diambil dari sumber (miss). | B07 |
+| cache stampede (thundering herd) | Banyak request serentak mengisi ulang kunci yang sama setelah miss, membanjiri sumber. | B07 |
+| cache-aside | Aplikasi cek cache; saat miss, baca sumber lalu simpan ke cache. | B07 |
 | consistency | Seberapa akurat/sama data yang dilihat pengguna berbeda. | B01 |
 | cookie | Data kecil (±4 KB) yang disimpan browser dan dikirim ulang di setiap request ke domain yang sama. | B03 |
 | DNS (Domain Name System) | Sistem yang menerjemahkan nama domain (mis. `toko.id`) menjadi alamat IP. Jawabannya di-cache selama TTL. | B02 |
 | document database | Database yang menyimpan objek JSON/BSON bersarang (mis. MongoDB). | B06 |
 | durability | Jaminan data yang sudah disimpan tidak hilang. | B01 |
+| eviction (LRU, LFU) | Pengusiran entri saat cache penuh: yang paling lama tak dipakai (LRU) atau paling jarang (LFU). | B07 |
 | EXPLAIN ANALYZE | Perintah yang menjalankan query dan menampilkan rencana eksekusi serta waktunya. | B05 |
 | graph database | Database simpul dan sisi untuk menelusuri hubungan banyak langkah (mis. Neo4j). | B06 |
 | handshake (jabat tangan) | Pertukaran pesan awal untuk membuka koneksi atau menyepakati enkripsi sebelum data dikirim. | B02 |
+| hit ratio | Persentase hit dari semua permintaan. Beban sumber = Q × (1 − h). | B07 |
 | HTTP/2, HTTP/3 | Versi HTTP yang menjalankan banyak request di satu koneksi (HTTP/2) dan berjalan di atas QUIC/UDP dengan jabat tangan gabungan (HTTP/3). | B02 |
 | Idempotency-Key | Header berisi nilai unik per niat, agar server mengenali dan tidak menggandakan request yang diulang. | B04 |
 | idempotent | Mengirim request yang sama berkali-kali menghasilkan keadaan akhir yang sama dengan sekali. | B04 |
 | index B-tree | Struktur pohon terurut yang membuat pencarian =, rentang, dan awalan jauh lebih cepat. | B05 |
 | index gabungan (composite index) | Index atas beberapa kolom; efektif mulai dari kolom paling kiri. | B05 |
+| invalidasi cache | Menghapus atau memperbarui salinan di cache saat data asli berubah. | B07 |
+| jitter | Sedikit nilai acak yang ditambahkan (mis. pada TTL atau jeda retry) agar kejadian tidak serempak. | B07 |
 | JSONB | Tipe kolom PostgreSQL untuk menyimpan dan meng-index dokumen JSON. | B06 |
 | keep-alive | Membiarkan koneksi tetap terbuka agar request berikutnya tidak perlu jabat tangan ulang. | B02 |
 | key-value store | Penyimpanan kunci → nilai, dicari hanya dengan kunci (mis. Redis). | B06 |
@@ -55,3 +63,4 @@
 | wide-column | Database dengan kunci partisi dan kolom terurut; cocok untuk tulis masif dan baca rentang (mis. Cassandra). | B06 |
 | worker | Satu jalur kerja yang memproses request (thread, proses, atau kasir dalam analogi). | B01 |
 | write amplification | Satu perubahan logis memicu banyak penulisan fisik (mis. ke setiap index). | B05 |
+| write-through / write-behind | Tulis ke cache dan sumber bersamaan / tulis ke cache dulu, ke sumber belakangan. | B07 |
