@@ -10,6 +10,7 @@
 | ack (acknowledgement) | Tanda dari consumer bahwa pesan selesai diproses sehingga boleh dihapus. | B11 |
 | active-passive / active-active | Satu melayani dan satu siaga vs semua melayani bersamaan. | B09 |
 | Active/active (multi-site) | semua region melayani lalu lintas penuh | A08 |
+| ADR (Architecture Decision Record) | dokumen pendek per keputusan arsitektur: konteks, keputusan, status, konsekuensi | A11 |
 | Alert multi-jendela | alert yang butuh burn rate tinggi di jendela panjang dan pendek sekaligus | A10 |
 | Anti-entropy | sinkronisasi latar belakang antar-replika untuk data yang tidak dibaca | A06 |
 | API gateway | Satu pintu masuk untuk klien: routing, autentikasi, rate limit, request ID. | I06 |
@@ -101,6 +102,7 @@
 | fencing (pemagaran) | Memastikan node lama tidak bisa lagi bertindak (dimatikan atau diisolasi) sebelum penggantinya aktif. | I01 |
 | Fencing token | nomor yang terus naik untuk setiap leader; penyimpanan menolak tulisan bernomor lama | A01 |
 | file storage | Folder dan berkas bersama lewat protokol jaringan (NFS, SMB). | I10 |
+| FinOps | praktik kolaboratif mengelola nilai dan biaya cloud | A11 |
 | fixed window | Penghitung per jendela kalender; bisa lolos 2× batas di pergantian jendela. | I09 |
 | fsync | Perintah memaksa data benar-benar tertulis ke disk; dasar durability. | B10 |
 | full-text search | Pencarian berdasarkan kata di dalam teks dengan hasil diurutkan berdasarkan relevansi. | I11 |
@@ -161,6 +163,7 @@
 | Leaderless replication | setiap node boleh menerima tulisan; tidak ada leader | A06 |
 | Leadership transfer | leader memindahkan kepemimpinan ke node lain sebelum berhenti | A03 |
 | leaky bucket | Antrean yang dikeluarkan dengan laju tetap untuk meratakan lonjakan. | I09 |
+| Least privilege | setiap identitas hanya diberi hak minimum yang dibutuhkan | A11 |
 | least-connections | Algoritma yang mengirim request ke server dengan koneksi aktif paling sedikit. | B08 |
 | linearizability (strong consistency) | Setiap bacaan melihat tulisan terbaru yang sudah selesai, seolah hanya ada satu salinan. | I04 |
 | Little's Law | L = λ × W: jumlah di sistem = laju kedatangan × waktu di sistem | A09 |
@@ -183,6 +186,8 @@
 | modular monolith | Monolit dengan modul berbatas jelas yang ditegakkan; satu deploy, satu transaksi. | I06 |
 | monolit | Aplikasi yang di-deploy sebagai satu unit. | I06 |
 | mTLS | TLS dua arah: klien dan server sama-sama membuktikan identitas dengan sertifikat. | I07 |
+| mTLS (mutual TLS) | TLS di mana klien juga menunjukkan sertifikat dan diverifikasi | A11 |
+| Multi-tenancy | satu sistem melayani banyak pelanggan (tenant) dengan data terpisah | A11 |
 | N+1 | Kapasitas cukup walaupun satu komponen mati. | B09 |
 | near-real-time | Dokumen baru bisa dicari setelah refresh, bukan seketika. | I11 |
 | nines | Cara menyebut availability: 99,9% = tiga nines (±8,8 jam downtime/tahun). | B09 |
@@ -211,6 +216,7 @@
 | partisi vertikal / federation | Memecah tabel atau fungsi ke database berbeda. | I02 |
 | partition (Kafka) | Potongan topik; log terurut tersendiri. Event berkunci sama masuk partisi yang sama. | I05 |
 | pengguna aktif harian (DAU) | Jumlah pengguna unik yang memakai sistem dalam sehari. | B10 |
+| Penyimpan rahasia (secret manager) | layanan untuk menyimpan, membagikan, dan merotasi rahasia | A11 |
 | Pilot light | strategi DR: data direplikasi, server minimal atau mati | A08 |
 | PKCE | pelengkap alur Authorization Code agar kode yang dicegat tidak bisa ditukar penyerang | I13 |
 | Pod | Unit terkecil Kubernetes: satu/lebih container yang berbagi jaringan; bisa diganti kapan saja. | I12 |
@@ -248,6 +254,7 @@
 | reverse proxy | Server di depan server aplikasi yang menerima request atas nama mereka (TLS, cache, routing). | B08 |
 | rolling update | Mengganti pod lama dengan versi baru secara bertahap. | I12 |
 | round-robin | Algoritma bergiliran: 1, 2, 3, 1, 2, 3. | B08 |
+| Row-Level Security (RLS) | filter baris yang ditegakkan database berdasarkan kebijakan | A11 |
 | RPC (remote procedure call) | Memanggil fungsi di proses lain lewat jaringan seolah fungsi lokal. | I07 |
 | RPO (Recovery Point Objective) | jumlah data terakhir (dalam waktu) yang boleh hilang | A08 |
 | RPO / RTO | Berapa banyak data boleh hilang / berapa lama layanan boleh mati saat bencana. | I01 |
@@ -289,6 +296,7 @@
 | Tail latency | latency di persentil tinggi (p99, p99,9) | A09 |
 | TCP | Protokol transport yang andal: data tiba berurutan, yang hilang dikirim ulang. Butuh jabat tangan 1 RTT. | B02 |
 | Term | nomor periode kepemimpinan di Raft yang terus naik | A03 |
+| Tetangga berisik (noisy neighbor) | satu tenant menghabiskan sumber daya bersama | A11 |
 | TF-IDF | Skor relevansi: sering muncul di dokumen (TF) dan jarang di koleksi (IDF). | I11 |
 | throughput | Jumlah pekerjaan yang diselesaikan per satuan waktu, mis. request per detik (rps). | B01 |
 | timeout | Batas waktu menunggu jawaban sebelum menyerah. | I08 |
@@ -326,3 +334,4 @@
 | write amplification | Satu perubahan logis memicu banyak penulisan fisik (mis. ke setiap index). | B05 |
 | write skew | Dua transaksi membaca kondisi sama lalu mengubah baris berbeda; gabungannya melanggar aturan. | I04 |
 | write-through / write-behind | Tulis ke cache dan sumber bersamaan / tulis ke cache dulu, ke sumber belakangan. | B07 |
+| Zero trust | tanpa kepercayaan implisit karena lokasi jaringan; setiap akses diautentikasi dan diotorisasi | A11 |

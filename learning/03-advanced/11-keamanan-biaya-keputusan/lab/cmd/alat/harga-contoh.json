@@ -1,0 +1,19 @@
+{
+  "_peringatan": "ANGKA CONTOH UNTUK LATIHAN, BUKAN HARGA RESMI. Harga cloud berbeda per penyedia, region, dan waktu. Periksa kalkulator harga penyedia sebelum memakai angka ini.",
+  "jam_per_bulan": 730,
+  "vm_4vcpu_per_jam": 0.17,
+  "db_terkelola_4vcpu_per_jam": 0.40,
+  "db_terkelola_2vcpu_per_jam": 0.20,
+  "load_balancer_per_jam": 0.025,
+  "k8s_control_plane_per_jam": 0.10,
+  "kafka_terkelola_per_broker_per_jam": 0.21,
+  "observability_per_bulan_per_node": 15,
+  "object_storage_per_gb_bulan": 0.023,
+  "egress_per_gb": 0.09,
+  "fungsi_per_juta_panggilan": 0.20,
+  "fungsi_per_gb_detik": 0.0000167,
+  "api_gateway_per_juta": 1.00,
+  "nosql_per_juta_tulis": 1.25,
+  "nosql_per_juta_baca": 0.25,
+  "nosql_per_gb_bulan": 0.25
+}

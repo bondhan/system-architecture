@@ -1,0 +1,33 @@
+# Lab A11: service pembayaran dengan mTLS + PostgreSQL dengan Row-Level Security. Port tidak diterbitkan.
+services:
+  db:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab-lokal}
+      POSTGRES_DB: toko
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "lab", "-d", "toko"]
+      interval: 2s
+      retries: 20
+
+  pembayaran:
+    build: .
+    command: ["svc"]
+    volumes:
+      - sertifikat:/sertifikat:ro
+
+  alat:
+    build: .
+    entrypoint: ["alat"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab-lokal}
+    volumes:
+      - sertifikat:/sertifikat
+    profiles: ["tools"]
+
+volumes:
+  sertifikat:
