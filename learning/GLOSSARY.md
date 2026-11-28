@@ -17,16 +17,20 @@
 | availability seri / paralel | Seri: A1 × A2 × …; paralel: 1 − (1 − A1)(1 − A2)…, dengan asumsi kegagalan independen. | B09 |
 | backoff | Jeda yang makin panjang di antara percobaan ulang. | B11 |
 | BASE | Basically Available, Soft state, Eventual consistency. | I04 |
+| block storage | Disk mentah berisi blok bernomor yang diformat OS; untuk database dan disk sistem. | I10 |
 | BOLA (Broken Object Level Authorization) | Celah saat server tidak memeriksa hak pemanggil atas objek yang diminta lewat ID. | B04 |
 | bottleneck | Bagian sistem dengan kapasitas paling kecil terhadap beban; menentukan batas seluruh sistem. | B01 |
 | breaking change | Perubahan API yang merusak klien lama, mis. menghapus field atau mengubah tipenya. | B04 |
+| bucket | Wadah objek di object storage. | I10 |
 | bulkhead | Kolam sumber daya terpisah per dependensi atau jenis request. | I08 |
 | cache | Penyimpanan cepat berisi salinan data dari sumber yang lebih lambat. | B07 |
 | cache hit / miss | Data ditemukan di cache (hit) atau harus diambil dari sumber (miss). | B07 |
 | cache stampede (thundering herd) | Banyak request serentak mengisi ulang kunci yang sama setelah miss, membanjiri sumber. | B07 |
 | cache-aside | Aplikasi cek cache; saat miss, baca sumber lalu simpan ke cache. | B07 |
+| Cache-Control | Header HTTP yang mengatur apakah, oleh siapa, dan berapa lama respons boleh di-cache. | I10 |
 | CAP | Saat partisi jaringan, sistem tersalin harus memilih consistency (linearizable) atau availability. | I04 |
 | cascading failure | Kegagalan atau kelambatan satu komponen merambat menjatuhkan pemanggilnya. | I08 |
+| CDN (content delivery network) | Jaringan server cache di dekat pengguna yang menyajikan salinan konten. | I10 |
 | circuit breaker | Mekanisme yang berhenti memanggil dependensi yang gagal untuk sementara (tertutup/terbuka/setengah terbuka). | I08 |
 | connection draining | Mengeluarkan server dari giliran dan menunggu request berjalan selesai sebelum dimatikan. | B08 |
 | consistency | Seberapa akurat/sama data yang dilihat pengguna berbeda. | B01 |
@@ -44,7 +48,9 @@
 | DNS (Domain Name System) | Sistem yang menerjemahkan nama domain (mis. `toko.id`) menjadi alamat IP. Jawabannya di-cache selama TTL. | B02 |
 | document database | Database yang menyimpan objek JSON/BSON bersarang (mis. MongoDB). | B06 |
 | durability | Jaminan data yang sudah disimpan tidak hilang. | B01 |
+| edge / origin | Server cache dekat pengguna / sumber asli konten. | I10 |
 | effectively once | At-least-once ditambah pemrosesan idempotent. | I05 |
+| egress | Data yang keluar dari jaringan penyedia cloud; sering dikenai biaya. | I10 |
 | estimasi back-of-the-envelope | Perhitungan kasar dengan asumsi tertulis untuk mendapatkan orde besaran kebutuhan sistem. | B10 |
 | event sourcing | Menyimpan semua event sebagai sumber kebenaran; keadaan dihitung dengan memutar ulang. | I05 |
 | eventual consistency | Semua salinan akhirnya sama bila tulisan berhenti, tanpa janji kapan. | I04 |
@@ -57,6 +63,7 @@
 | failover | Menjadikan replika primary baru saat primary lama mati. | I01 |
 | fallback | Jawaban pengganti saat dependensi gagal (mis. data dari cache). | I08 |
 | fencing (pemagaran) | Memastikan node lama tidak bisa lagi bertindak (dimatikan atau diisolasi) sebelum penggantinya aktif. | I01 |
+| file storage | Folder dan berkas bersama lewat protokol jaringan (NFS, SMB). | I10 |
 | fixed window | Penghitung per jendela kalender; bisa lolos 2× batas di pergantian jendela. | I09 |
 | fsync | Perintah memaksa data benar-benar tertulis ke disk; dasar durability. | B10 |
 | golden signals | Empat sinyal utama: latency, traffic, errors, saturation. | B12 |
@@ -107,6 +114,7 @@
 | nines | Cara menyebut availability: 99,9% = tiga nines (±8,8 jam downtime/tahun). | B09 |
 | normalisasi / denormalisasi | Menyimpan setiap fakta di satu tempat vs sengaja menyalin data demi kecepatan baca atau catatan historis. | B05 |
 | NoSQL | Keluarga database non-relasional: key-value, document, wide-column, graph. | B06 |
+| object storage | Penyimpanan objek utuh dalam bucket lewat HTTP API (S3); murah, awet, skala besar. | I10 |
 | observability | Kemampuan memahami isi sistem dari data yang dikeluarkannya: log, metrik, trace. | B12 |
 | offset | Nomor urut event di dalam satu partisi. | I05 |
 | OpenAPI | Format standar untuk menuliskan kontrak API (endpoint, parameter, bentuk data). | B04 |
@@ -123,10 +131,12 @@
 | partisi vertikal / federation | Memecah tabel atau fungsi ke database berbeda. | I02 |
 | partition (Kafka) | Potongan topik; log terurut tersendiri. Event berkunci sama masuk partisi yang sama. | I05 |
 | pengguna aktif harian (DAU) | Jumlah pengguna unik yang memakai sistem dalam sehari. | B10 |
+| presigned URL | URL bertanda tangan untuk satu objek, satu operasi, dan waktu terbatas. | I10 |
 | producer / consumer | Pengirim pesan ke antrean / pemroses pesan dari antrean (worker). | B11 |
 | Protocol Buffers (Protobuf) | Format pesan biner berbasis nomor field, didefinisikan dalam berkas .proto. | I07 |
 | publish/subscribe (pub/sub) | Pola di mana setiap subscriber menerima salinan pesan. | B11 |
 | publisher confirms | Konfirmasi dari broker bahwa pesan dari producer sudah diterima. | B11 |
+| RAID | Penggabungan beberapa disk untuk kecepatan dan/atau toleransi disk rusak; bukan backup. | I10 |
 | range sharding / hash sharding | Shard ditentukan rentang nilai kunci / hash kunci. | I02 |
 | rasio baca:tulis | Perbandingan jumlah operasi baca dan tulis; sangat menentukan desain. | B10 |
 | rate limiting | Membatasi jumlah request dari satu klien dalam periode tertentu; kelebihan ditolak 429. | I09 |
@@ -184,6 +194,7 @@
 | transaksi | Sekumpulan perubahan yang di-COMMIT utuh atau dibatalkan (ROLLBACK) semua. | B05 |
 | TTFB (time to first byte) | Waktu sejak request dikirim sampai byte pertama jawaban diterima. | B02 |
 | TTL (time to live) | Batas waktu sebuah data boleh disimpan di cache sebelum harus diambil ulang. | B02 |
+| URL berversi | Konten baru diberi URL baru agar salinan lama di cache tidak dipakai. | I10 |
 | UUID (v4, v7) | ID 128-bit; v4 acak, v7 diawali stempel waktu sehingga terurut. | B10 |
 | vertical scaling (scale up) | Menambah kapasitas dengan membuat satu mesin lebih besar. | B09 |
 | virtual node (vnode) | Satu node fisik ditempatkan di banyak titik ring agar beban rata. | I03 |

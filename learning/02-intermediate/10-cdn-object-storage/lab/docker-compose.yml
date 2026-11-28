@@ -1,0 +1,57 @@
+# Port tidak diterbitkan ke host (BL-20).
+services:
+  objek:
+    # Object storage kompatibel S3. Kunci di s3.json hanya untuk lab lokal (BL-20).
+    image: chrislusf/seaweedfs:3.80
+    command: ["server", "-dir=/data", "-s3", "-s3.port=8333", "-s3.config=/etc/s3.json", "-volume.max=5", "-master.volumeSizeLimitMB=64"]
+    volumes:
+      - ./s3.json:/etc/s3.json:ro
+      - objek:/data
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8333/ 2>&1 | grep -q -E '403|Forbidden' || wget -q --spider http://localhost:9333/cluster/status"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  origin:
+    build: .
+    image: sd-i10-lab:1
+    command: ["origin.py"]
+    environment:
+      S3_USER: labadmin
+      S3_PASS: labadmin123
+      MAX_AGE: ${MAX_AGE:-60}
+    mem_limit: 128m
+    depends_on:
+      objek: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.9.0
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    volumes: [./toxiproxy.json:/config/toxiproxy.json:ro]
+    mem_limit: 32m
+    depends_on:
+      origin: {condition: service_healthy}
+
+  edge:
+    image: nginx:1.27.3-alpine
+    volumes: [./nginx.conf:/etc/nginx/nginx.conf:ro]
+    mem_limit: 64m
+    depends_on: [toxiproxy]
+
+  alat:
+    build: .
+    image: sd-i10-lab:1
+    profiles: ["tools"]
+    environment:
+      S3_USER: labadmin
+      S3_PASS: labadmin123
+
+volumes:
+  objek:

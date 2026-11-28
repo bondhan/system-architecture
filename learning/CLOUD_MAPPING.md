@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|
 | Database relasional terkelola | PostgreSQL | RDS / Aurora | Cloud SQL | Azure Database for PostgreSQL | B05, I01 | |
 | Cache in-memory | Redis | ElastiCache | Memorystore | Azure Cache for Redis | B07 | |
-| Object storage | MinIO | S3 | Cloud Storage | Blob Storage | I10 | |
+| Object storage | SeaweedFS (S3 API) | S3 | Cloud Storage | Blob Storage | I10 | |
 | Antrean pesan | RabbitMQ / Redis Streams | SQS | Pub/Sub | Service Bus | B11 | |
 | Streaming event | Kafka | MSK / Kinesis | Pub/Sub / Managed Kafka | Event Hubs | I05, A07 | |
 | Load balancer | Nginx / HAProxy | ELB (ALB/NLB) | Cloud Load Balancing | Azure Load Balancer / App Gateway | B08 | |

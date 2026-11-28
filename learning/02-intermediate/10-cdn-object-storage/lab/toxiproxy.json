@@ -1,0 +1,1 @@
+[{"name": "origin_jauh", "listen": "0.0.0.0:9080", "upstream": "origin:8080", "enabled": true}]
