@@ -1,0 +1,56 @@
+x-app: &app
+  build: .
+  image: sd-b08-lab:1
+  mem_limit: 96m
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=2)"]
+    interval: 2s
+    timeout: 3s
+    retries: 15
+
+services:
+  app1:
+    <<: *app
+    environment: {NAMA: app1, WORK_MS: "${WORK_MS1:-20}"}
+    networks: {lab: {ipv4_address: 10.208.8.11}}
+  app2:
+    <<: *app
+    environment: {NAMA: app2, WORK_MS: "${WORK_MS2:-20}"}
+    networks: {lab: {ipv4_address: 10.208.8.12}}
+  app3:
+    <<: *app
+    environment: {NAMA: app3, WORK_MS: "${WORK_MS3:-20}"}
+    networks: {lab: {ipv4_address: 10.208.8.13}}
+
+  lb:
+    image: haproxy:3.0.7-alpine
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    environment:
+      BALANCE: ${BALANCE:-roundrobin}           # roundrobin | leastconn
+      CEK: ${CEK:-check inter 1s fall 2 rise 2}  # isi "no-check" untuk mematikan health check aktif
+      RETRY: ${RETRY:-0}
+    ports:
+      - "127.0.0.1:8080:80"     # pintu masuk aplikasi (hanya lokal, BL-20)
+      - "127.0.0.1:8404:8404"   # halaman statistik HAProxy
+    mem_limit: 64m
+    networks: [lab]
+    depends_on:
+      app1: {condition: service_healthy}
+      app2: {condition: service_healthy}
+      app3: {condition: service_healthy}
+
+  alat:
+    image: sd-b08-lab:1
+    profiles: ["tools"]
+    networks: [lab]
+    environment:
+      TARGET_URL: http://lb
+
+# Subnet tetap agar setiap instance punya IP yang sama walau di-restart.
+# Kalau bentrok dengan jaringan di mesinmu, ganti 10.208.8.x di sini dan di haproxy.cfg.
+networks:
+  lab:
+    ipam:
+      config:
+        - subnet: 10.208.8.0/24
