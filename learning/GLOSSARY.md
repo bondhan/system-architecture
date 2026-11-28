@@ -5,6 +5,7 @@
 | Istilah | Penjelasan | Bab |
 |---|---|---|
 | 301 / 302 | Pengalihan permanen (boleh di-cache klien) / sementara (selalu lewat server). | B12 |
+| 429 Too Many Requests | Status HTTP untuk request yang melewati batas laju, biasanya disertai Retry-After. | I09 |
 | ACID | Empat jaminan transaksi: Atomicity, Consistency, Isolation, Durability. | B05 |
 | ack (acknowledgement) | Tanda dari consumer bahwa pesan selesai diproses sehingga boleh dihapus. | B11 |
 | active-passive / active-active | Satu melayani dan satu siaga vs semua melayani bersamaan. | B09 |
@@ -35,6 +36,7 @@
 | consumer lag | Offset akhir partisi dikurangi offset yang sudah di-commit grup. | I05 |
 | cookie | Data kecil (±4 KB) yang disimpan browser dan dikirim ulang di setiap request ke domain yang sama. | B03 |
 | CQRS | Memisahkan model tulis (perintah) dari model baca (dioptimalkan untuk query). | I05 |
+| credential stuffing | Mencoba pasangan email/kata sandi curian dari kebocoran lain secara massal. | I09 |
 | database-per-service | Setiap service memiliki dan menjadi satu-satunya pengakses datanya. | I06 |
 | dead-letter queue (DLQ) | Antrean penampung pesan yang menyerah setelah batas percobaan. | B11 |
 | deadline (gRPC) | Batas waktu yang ikut diteruskan ke panggilan-panggilan berikutnya. | I07 |
@@ -51,9 +53,11 @@
 | exactly-once (Kafka) | Pemrosesan tepat sekali untuk baca-proses-tulis di dalam Kafka dengan transaksi; bukan untuk efek samping eksternal. | I05 |
 | EXPLAIN ANALYZE | Perintah yang menjalankan query dan menampilkan rencana eksekusi serta waktunya. | B05 |
 | exponential backoff | Jeda retry yang memanjang eksponensial (50, 100, 200 ms, …). | I08 |
+| fail open / fail closed | Saat pengaman tidak tersedia: izinkan semua / tolak semua. | I09 |
 | failover | Menjadikan replika primary baru saat primary lama mati. | I01 |
 | fallback | Jawaban pengganti saat dependensi gagal (mis. data dari cache). | I08 |
 | fencing (pemagaran) | Memastikan node lama tidak bisa lagi bertindak (dimatikan atau diisolasi) sebelum penggantinya aktif. | I01 |
+| fixed window | Penghitung per jendela kalender; bisa lolos 2× batas di pergantian jendela. | I09 |
 | fsync | Perintah memaksa data benar-benar tertulis ke disk; dasar durability. | B10 |
 | golden signals | Empat sinyal utama: latency, traffic, errors, saturation. | B12 |
 | graph database | Database simpul dan sisi untuk menelusuri hubungan banyak langkah (mis. Neo4j). | B06 |
@@ -84,6 +88,7 @@
 | L4 / L7 | Lapisan transport (IP, port, per koneksi) vs lapisan aplikasi (HTTP, per request). | B08 |
 | latency | Waktu dari request dikirim sampai jawaban diterima. | B01 |
 | leader-follower (primary-replica) | Semua tulis ke primary; replika menerima perubahan dan melayani baca. | I01 |
+| leaky bucket | Antrean yang dikeluarkan dengan laju tetap untuk meratakan lonjakan. | I09 |
 | least-connections | Algoritma yang mengirim request ke server dengan koneksi aktif paling sedikit. | B08 |
 | linearizability (strong consistency) | Setiap bacaan melihat tulisan terbaru yang sudah selesai, seolah hanya ada satu salinan. | I04 |
 | liveness / readiness | Health check 'proses hidup?' (restart bila gagal) vs 'siap melayani?' (keluarkan dari LB bila gagal). | B12 |
@@ -91,6 +96,7 @@
 | load shedding / backpressure | Menolak request baru dengan cepat saat kapasitas penuh daripada mengantre tanpa batas. | I08 |
 | log terstruktur | Catatan kejadian dalam format yang bisa dibaca mesin (mis. JSON). | B12 |
 | lost update | Dua transaksi baca-ubah-tulis; tulisan salah satunya hilang. | I04 |
+| Lua (skrip Redis) | Skrip yang dijalankan Redis secara atomik, tanpa perintah lain yang menyelip. | I09 |
 | message queue (antrean pesan) | Perantara yang menyimpan pesan dari producer sampai diproses consumer. | B11 |
 | metrik | Angka agregat dari waktu ke waktu (counter, gauge, histogram). | B12 |
 | microservices | Fungsi dijalankan sebagai service terpisah yang di-deploy sendiri dan berkomunikasi lewat jaringan. | I06 |
@@ -123,6 +129,7 @@
 | publisher confirms | Konfirmasi dari broker bahwa pesan dari producer sudah diterima. | B11 |
 | range sharding / hash sharding | Shard ditentukan rentang nilai kunci / hash kunci. | I02 |
 | rasio baca:tulis | Perbandingan jumlah operasi baca dan tulis; sangat menentukan desain. | B10 |
+| rate limiting | Membatasi jumlah request dari satu klien dalam periode tertentu; kelebihan ditolak 429. | I09 |
 | read-your-writes | Jaminan pengguna selalu melihat tulisannya sendiri. | I01 |
 | rebalancing | Pembagian ulang partisi saat konsumen bergabung, keluar, atau mati. | I05 |
 | rendezvous hashing | Untuk setiap kunci, pilih node dengan skor hash(kunci+node) tertinggi. | I03 |
@@ -156,6 +163,7 @@
 | shard logis | Banyak partisi tetap yang dipetakan ke server fisik agar resharding cukup memindahkan partisi utuh. | I02 |
 | sharding (partisi horizontal) | Memecah baris satu tabel ke beberapa server; setiap server memegang sebagian data. | I02 |
 | single point of failure (SPOF) | Komponen tunggal yang, jika mati, mematikan seluruh sistem. | B08 |
+| sliding window | Menghitung request dalam N detik terakhir yang bergeser terus; tanpa celah pergantian jendela. | I09 |
 | snapshot isolation | Setiap transaksi melihat potret database saat ia mulai (REPEATABLE READ di PostgreSQL). | I04 |
 | Snowflake ID | ID 64-bit terurut waktu: stempel waktu + nomor mesin + urutan, dibuat tanpa koordinasi. | B10 |
 | span | Potongan kerja dengan waktu mulai/selesai dalam sebuah trace. | I08 |
@@ -170,6 +178,7 @@
 | timeout | Batas waktu menunggu jawaban sebelum menyerah. | I08 |
 | TLS | Protokol enkripsi di balik HTTPS. Jabat tangan TLS 1.2 butuh 2 RTT, TLS 1.3 butuh 1 RTT. | B02 |
 | TLS termination | Mengakhiri TLS di load balancer; sertifikat dipasang di sana. | B08 |
+| token bucket | Ember token yang diisi ulang dengan laju tetap; setiap request mengambil satu token. | I09 |
 | topic | Nama aliran event di Kafka. | I05 |
 | trace (distributed tracing) | Rekaman perjalanan satu request melewati banyak service. | B12 |
 | transaksi | Sekumpulan perubahan yang di-COMMIT utuh atau dibatalkan (ROLLBACK) semua. | B05 |
