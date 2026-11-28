@@ -1,0 +1,63 @@
+# Primary → (Toxiproxy) → replika. Port database tidak diterbitkan ke host (BL-20).
+x-env: &env
+  POSTGRES_USER: lab
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}           # hanya untuk lab lokal
+  POSTGRES_DB: toko
+  REPLIKASI_PASSWORD: ${REPLIKASI_PASSWORD:-replikasi-lab}
+
+services:
+  primary:
+    image: postgres:16.6-alpine
+    environment: *env
+    command:
+      - postgres
+      - -c
+      - wal_level=replica
+      - -c
+      - max_wal_senders=5
+      # Mode sinkron/asinkron diubah saat berjalan dengan: python mode.py sinkron | asinkron
+    volumes:
+      - ./init-primary.sh:/docker-entrypoint-initdb.d/init-primary.sh:ro
+      - primary:/var/lib/postgresql/data
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d toko"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.9.0
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    volumes: [./toxiproxy.json:/config/toxiproxy.json:ro]
+    mem_limit: 32m
+    depends_on:
+      primary: {condition: service_healthy}
+
+  replika:
+    image: postgres:16.6-alpine
+    environment:
+      <<: *env
+      TUNDA_REPLIKA: ${TUNDA_REPLIKA:-0}   # mis. 500ms: replika sengaja menerapkan WAL terlambat
+    entrypoint: ["/replika-entrypoint.sh"]
+    volumes:
+      - ./replika-entrypoint.sh:/replika-entrypoint.sh:ro
+      - replika:/var/lib/postgresql/data
+    mem_limit: 256m
+    depends_on: [toxiproxy]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d toko"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+
+  alat:
+    build: .
+    image: sd-i01-lab:1
+    profiles: ["tools"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}
+
+volumes:
+  primary:
+  replika:

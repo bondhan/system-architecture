@@ -32,6 +32,8 @@
 | estimasi back-of-the-envelope | Perhitungan kasar dengan asumsi tertulis untuk mendapatkan orde besaran kebutuhan sistem. | B10 |
 | eviction (LRU, LFU) | Pengusiran entri saat cache penuh: yang paling lama tak dipakai (LRU) atau paling jarang (LFU). | B07 |
 | EXPLAIN ANALYZE | Perintah yang menjalankan query dan menampilkan rencana eksekusi serta waktunya. | B05 |
+| failover | Menjadikan replika primary baru saat primary lama mati. | I01 |
+| fencing (pemagaran) | Memastikan node lama tidak bisa lagi bertindak (dimatikan atau diisolasi) sebelum penggantinya aktif. | I01 |
 | fsync | Perintah memaksa data benar-benar tertulis ke disk; dasar durability. | B10 |
 | golden signals | Empat sinyal utama: latency, traffic, errors, saturation. | B12 |
 | graph database | Database simpul dan sisi untuk menelusuri hubungan banyak langkah (mis. Neo4j). | B06 |
@@ -54,6 +56,7 @@
 | key-value store | Penyimpanan kunci → nilai, dicari hanya dengan kunci (mis. Redis). | B06 |
 | L4 / L7 | Lapisan transport (IP, port, per koneksi) vs lapisan aplikasi (HTTP, per request). | B08 |
 | latency | Waktu dari request dikirim sampai jawaban diterima. | B01 |
+| leader-follower (primary-replica) | Semua tulis ke primary; replika menerima perubahan dan melayani baca. | I01 |
 | least-connections | Algoritma yang mengirim request ke server dengan koneksi aktif paling sedikit. | B08 |
 | liveness / readiness | Health check 'proses hidup?' (restart bila gagal) vs 'siap melayani?' (keluarkan dari LB bila gagal). | B12 |
 | load balancer | Komponen yang membagi request ke beberapa server dan menjauhi server yang tidak sehat. | B08 |
@@ -75,21 +78,28 @@
 | publish/subscribe (pub/sub) | Pola di mana setiap subscriber menerima salinan pesan. | B11 |
 | publisher confirms | Konfirmasi dari broker bahwa pesan dari producer sudah diterima. | B11 |
 | rasio baca:tulis | Perbandingan jumlah operasi baca dan tulis; sangat menentukan desain. | B10 |
+| read-your-writes | Jaminan pengguna selalu melihat tulisannya sendiri. | I01 |
+| replication lag | Jarak waktu/posisi antara primary dan replika. | I01 |
+| replikasi | Menyimpan salinan data yang sama di beberapa server. | I01 |
+| replikasi sinkron / asinkron | COMMIT menunggu replika / tidak menunggu replika. | I01 |
 | request ID | Penanda unik satu request yang dibawa ke semua log agar bisa dicocokkan. | B12 |
 | requirement fungsional | *Apa* yang dilakukan sistem (fitur). | B01 |
 | requirement non-fungsional | *Seberapa baik* sistem melakukannya (latency, availability, dsb.). | B01 |
 | REST | Gaya merancang API di atas HTTP: data sebagai resource ber-URL, method HTTP sebagai kata kerja. | B04 |
 | reverse proxy | Server di depan server aplikasi yang menerima request atas nama mereka (TLS, cache, routing). | B08 |
 | round-robin | Algoritma bergiliran: 1, 2, 3, 1, 2, 3. | B08 |
+| RPO / RTO | Berapa banyak data boleh hilang / berapa lama layanan boleh mati saat bencana. | I01 |
 | RTT (round trip time) | Waktu pesan pergi dari klien ke server dan kembali. Dibatasi jarak dan kecepatan cahaya. | B02 |
 | safe method | Method HTTP yang tidak mengubah apa pun di server (GET, HEAD). | B04 |
 | saturation | Seberapa penuh sumber daya yang paling terbatas; biasanya naik paling awal. | B12 |
 | scalability | Kemampuan sistem menangani beban lebih besar dengan menambah sumber daya. | B01 |
 | schema validation | Aturan bentuk data yang ditegakkan database, mis. $jsonSchema di MongoDB. | B06 |
+| semi-sinkron | COMMIT menunggu paling tidak satu dari beberapa replika, biasanya dengan batas waktu. | I01 |
 | Seq Scan / Index Scan | Membaca seluruh tabel vs melompat lewat index ke baris yang dicari. | B05 |
 | session ID (ID sesi) | Penanda acak di cookie yang merujuk ke data sesi pengguna. Siapa pun yang memegangnya bisa menyamar sebagai pengguna itu. | B03 |
 | single point of failure (SPOF) | Komponen tunggal yang, jika mati, mematikan seluruh sistem. | B08 |
 | Snowflake ID | ID 64-bit terurut waktu: stempel waktu + nomor mesin + urutan, dibuat tanpa koordinasi. | B10 |
+| split-brain | Dua server sama-sama bertindak sebagai primary dan menerima tulisan. | I01 |
 | SQL injection | Serangan dengan menyisipkan SQL lewat input yang dirangkai langsung ke query. Dicegah dengan parameter query. | B05 |
 | state | Data yang harus diingat di antara dua request (login, isi keranjang, langkah formulir). | B03 |
 | stateful / stateless | Server stateful menyimpan state di dirinya sendiri; server stateless tidak, sehingga request boleh dilayani instance mana pun. | B03 |
@@ -106,6 +116,7 @@
 | UUID (v4, v7) | ID 128-bit; v4 acak, v7 diawali stempel waktu sehingga terurut. | B10 |
 | vertical scaling (scale up) | Menambah kapasitas dengan membuat satu mesin lebih besar. | B09 |
 | waktu layanan (service time, S) | Lama satu worker mengerjakan satu request. Kapasitas ≈ 1 / S. | B01 |
+| WAL (write-ahead log) | Log perubahan yang ditulis ke disk sebelum diterapkan; dasar durability dan replikasi PostgreSQL. | I01 |
 | wide-column | Database dengan kunci partisi dan kolom terurut; cocok untuk tulis masif dan baca rentang (mis. Cassandra). | B06 |
 | worker | Satu jalur kerja yang memproses request (thread, proses, atau kasir dalam analogi). | B01 |
 | write amplification | Satu perubahan logis memicu banyak penulisan fisik (mis. ke setiap index). | B05 |

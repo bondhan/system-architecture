@@ -1,0 +1,1 @@
+[{"name": "replikasi", "listen": "0.0.0.0:5433", "upstream": "primary:5432", "enabled": true}]
