@@ -23,6 +23,7 @@
 | cache-aside | Aplikasi cek cache; saat miss, baca sumber lalu simpan ke cache. | B07 |
 | connection draining | Mengeluarkan server dari giliran dan menunggu request berjalan selesai sebelum dimatikan. | B08 |
 | consistency | Seberapa akurat/sama data yang dilihat pengguna berbeda. | B01 |
+| consistent hashing | Pemetaan kunci ke node di mana menambah/menghapus satu node hanya memindahkan ±1/N kunci. | I03 |
 | consumer idempotent | Consumer yang menghasilkan akibat sama walau pesan yang sama diproses berkali-kali. | B11 |
 | cookie | Data kecil (±4 KB) yang disimpan browser dan dikirim ulang di setiap request ke domain yang sama. | B03 |
 | dead-letter queue (DLQ) | Antrean penampung pesan yang menyerah setelah batas percobaan. | B11 |
@@ -38,11 +39,13 @@
 | golden signals | Empat sinyal utama: latency, traffic, errors, saturation. | B12 |
 | graph database | Database simpul dan sisi untuk menelusuri hubungan banyak langkah (mis. Neo4j). | B06 |
 | handshake (jabat tangan) | Pertukaran pesan awal untuk membuka koneksi atau menyepakati enkripsi sebelum data dikirim. | B02 |
+| hash ring | Lingkaran nilai hash; kunci milik node pertama searah jarum jam. | I03 |
 | health check | Pemeriksaan berkala (aktif) atau dari request sungguhan (pasif) untuk menentukan server sehat. | B08 |
 | high cardinality | Label metrik dengan nilai sangat banyak sehingga jumlah deret waktu meledak. | B12 |
 | histogram (metrik) | Hitungan kejadian per ember nilai; dasar perkiraan persentil di Prometheus. | B12 |
 | hit ratio | Persentase hit dari semua permintaan. Beban sumber = Q × (1 − h). | B07 |
 | horizontal scaling (scale out) | Menambah kapasitas dengan menambah mesin dan membagi beban. | B09 |
+| hot key | Satu kunci yang menerima porsi request sangat besar. | I03 |
 | hot shard | Shard yang menanggung beban jauh di atas rata-rata. | I02 |
 | HTTP/2, HTTP/3 | Versi HTTP yang menjalankan banyak request di satu koneksi (HTTP/2) dan berjalan di atas QUIC/UDP dengan jabat tangan gabungan (HTTP/3). | B02 |
 | hukum Amdahl | Percepatan = 1 / ((1 − p) + p / n); bagian yang tidak bisa dibagi menentukan batas. | B09 |
@@ -82,6 +85,7 @@
 | range sharding / hash sharding | Shard ditentukan rentang nilai kunci / hash kunci. | I02 |
 | rasio baca:tulis | Perbandingan jumlah operasi baca dan tulis; sangat menentukan desain. | B10 |
 | read-your-writes | Jaminan pengguna selalu melihat tulisannya sendiri. | I01 |
+| rendezvous hashing | Untuk setiap kunci, pilih node dengan skor hash(kunci+node) tertinggi. | I03 |
 | replication lag | Jarak waktu/posisi antara primary dan replika. | I01 |
 | replikasi | Menyimpan salinan data yang sama di beberapa server. | I01 |
 | replikasi sinkron / asinkron | COMMIT menunggu replika / tidak menunggu replika. | I01 |
@@ -123,6 +127,7 @@
 | TTL (time to live) | Batas waktu sebuah data boleh disimpan di cache sebelum harus diambil ulang. | B02 |
 | UUID (v4, v7) | ID 128-bit; v4 acak, v7 diawali stempel waktu sehingga terurut. | B10 |
 | vertical scaling (scale up) | Menambah kapasitas dengan membuat satu mesin lebih besar. | B09 |
+| virtual node (vnode) | Satu node fisik ditempatkan di banyak titik ring agar beban rata. | I03 |
 | waktu layanan (service time, S) | Lama satu worker mengerjakan satu request. Kapasitas ≈ 1 / S. | B01 |
 | WAL (write-ahead log) | Log perubahan yang ditulis ke disk sebelum diterapkan; dasar durability dan replikasi PostgreSQL. | I01 |
 | wide-column | Database dengan kunci partisi dan kolom terurut; cocok untuk tulis masif dan baca rentang (mis. Cassandra). | B06 |

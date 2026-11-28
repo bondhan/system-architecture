@@ -1,0 +1,17 @@
+# Empat node cache Redis (tanpa persistensi). Port tidak diterbitkan ke host (BL-20).
+x-redis: &redis
+  image: redis:7.4.1-alpine
+  command: ["--save", "", "--appendonly", "no"]
+  mem_limit: 64m
+
+services:
+  redis1: *redis
+  redis2: *redis
+  redis3: *redis
+  redis4: *redis
+  alat:
+    build: .
+    image: sd-i03-lab:1
+    profiles: ["tools"]
+    volumes:
+      - ./hasil:/hasil   # gambar SVG ditulis ke lab/hasil/
