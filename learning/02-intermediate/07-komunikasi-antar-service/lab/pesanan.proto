@@ -1,0 +1,24 @@
+// Kontrak versi 2 (yang dipakai server). Nomor field adalah bagian kontrak: jangan pernah diubah atau dipakai ulang.
+syntax = "proto3";
+package toko;
+
+message Item {
+  int32 produk_id = 1;
+  string nama = 2;
+  int32 jumlah = 3;
+  int64 harga = 4;
+}
+
+message Pesanan {
+  int64 id = 1;
+  string pelanggan = 2;
+  repeated Item item = 3;
+  int64 total = 4;
+  string catatan = 5;   // field BARU di versi 2
+}
+
+message AmbilPesanan { int64 id = 1; }
+
+service LayananPesanan {
+  rpc Ambil (AmbilPesanan) returns (Pesanan);
+}

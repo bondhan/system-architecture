@@ -34,6 +34,7 @@
 | CQRS | Memisahkan model tulis (perintah) dari model baca (dioptimalkan untuk query). | I05 |
 | database-per-service | Setiap service memiliki dan menjadi satu-satunya pengakses datanya. | I06 |
 | dead-letter queue (DLQ) | Antrean penampung pesan yang menyerah setelah batas percobaan. | B11 |
+| deadline (gRPC) | Batas waktu yang ikut diteruskan ke panggilan-panggilan berikutnya. | I07 |
 | distributed monolith | Service terpisah yang tetap harus di-deploy bersama atau berbagi database. | I06 |
 | DNS (Domain Name System) | Sistem yang menerjemahkan nama domain (mis. `toko.id`) menjadi alamat IP. Jawabannya di-cache selama TTL. | B02 |
 | document database | Database yang menyimpan objek JSON/BSON bersarang (mis. MongoDB). | B06 |
@@ -43,6 +44,7 @@
 | event sourcing | Menyimpan semua event sebagai sumber kebenaran; keadaan dihitung dengan memutar ulang. | I05 |
 | eventual consistency | Semua salinan akhirnya sama bila tulisan berhenti, tanpa janji kapan. | I04 |
 | eviction (LRU, LFU) | Pengusiran entri saat cache penuh: yang paling lama tak dipakai (LRU) atau paling jarang (LFU). | B07 |
+| evolusi skema | Mengubah kontrak data tanpa merusak pengirim/penerima versi lama. | I07 |
 | exactly-once (Kafka) | Pemrosesan tepat sekali untuk baca-proses-tulis di dalam Kafka dengan transaksi; bukan untuk efek samping eksternal. | I05 |
 | EXPLAIN ANALYZE | Perintah yang menjalankan query dan menampilkan rencana eksekusi serta waktunya. | B05 |
 | failover | Menjadikan replika primary baru saat primary lama mati. | I01 |
@@ -50,6 +52,8 @@
 | fsync | Perintah memaksa data benar-benar tertulis ke disk; dasar durability. | B10 |
 | golden signals | Empat sinyal utama: latency, traffic, errors, saturation. | B12 |
 | graph database | Database simpul dan sisi untuk menelusuri hubungan banyak langkah (mis. Neo4j). | B06 |
+| GraphQL | Bahasa query API di mana klien menyebut field yang dibutuhkan dalam satu request. | I07 |
+| gRPC | Kerangka RPC di atas HTTP/2 dengan kontrak .proto dan pesan Protocol Buffers. | I07 |
 | handshake (jabat tangan) | Pertukaran pesan awal untuk membuka koneksi atau menyepakati enkripsi sebelum data dikirim. | B02 |
 | hash ring | Lingkaran nilai hash; kunci milik node pertama searah jarum jam. | I03 |
 | health check | Pemeriksaan berkala (aktif) atau dari request sungguhan (pasif) untuk menentukan server sehat. | B08 |
@@ -86,6 +90,7 @@
 | microservices | Fungsi dijalankan sebagai service terpisah yang di-deploy sendiri dan berkomunikasi lewat jaringan. | I06 |
 | modular monolith | Monolit dengan modul berbatas jelas yang ditegakkan; satu deploy, satu transaksi. | I06 |
 | monolit | Aplikasi yang di-deploy sebagai satu unit. | I06 |
+| mTLS | TLS dua arah: klien dan server sama-sama membuktikan identitas dengan sertifikat. | I07 |
 | N+1 | Kapasitas cukup walaupun satu komponen mati. | B09 |
 | nines | Cara menyebut availability: 99,9% = tiga nines (±8,8 jam downtime/tahun). | B09 |
 | normalisasi / denormalisasi | Menyimpan setiap fakta di satu tempat vs sengaja menyalin data demi kecepatan baca atau catatan historis. | B05 |
@@ -96,6 +101,7 @@
 | optimistic concurrency | Ubah hanya jika versi baris belum berubah; jika berubah, baca ulang dan coba lagi. | I04 |
 | orde besaran | Tingkat besarnya angka dalam pangkat sepuluh (puluhan, ribuan, jutaan). | B10 |
 | orkestrasi / koreografi | Satu pengatur memanggil langkah berurutan / setiap service bereaksi terhadap event. | I06 |
+| over-fetching | Klien menerima lebih banyak data daripada yang dibutuhkan. | I07 |
 | p50 / p95 / p99 | Persentil latency: 95% request lebih cepat dari p95. Lebih jujur daripada rata-rata. | B01 |
 | PACELC | Saat Partisi: A atau C; Else (normal): Latency atau Consistency. | I04 |
 | pagination (offset / kursor) | Membagi daftar panjang menjadi halaman. Kursor memakai posisi item terakhir; offset melompati N item. | B04 |
@@ -105,6 +111,7 @@
 | partition (Kafka) | Potongan topik; log terurut tersendiri. Event berkunci sama masuk partisi yang sama. | I05 |
 | pengguna aktif harian (DAU) | Jumlah pengguna unik yang memakai sistem dalam sehari. | B10 |
 | producer / consumer | Pengirim pesan ke antrean / pemroses pesan dari antrean (worker). | B11 |
+| Protocol Buffers (Protobuf) | Format pesan biner berbasis nomor field, didefinisikan dalam berkas .proto. | I07 |
 | publish/subscribe (pub/sub) | Pola di mana setiap subscriber menerima salinan pesan. | B11 |
 | publisher confirms | Konfirmasi dari broker bahwa pesan dari producer sudah diterima. | B11 |
 | range sharding / hash sharding | Shard ditentukan rentang nilai kunci / hash kunci. | I02 |
@@ -123,6 +130,7 @@
 | retensi (retention) | Berapa lama event disimpan sebelum dihapus. | I05 |
 | reverse proxy | Server di depan server aplikasi yang menerima request atas nama mereka (TLS, cache, routing). | B08 |
 | round-robin | Algoritma bergiliran: 1, 2, 3, 1, 2, 3. | B08 |
+| RPC (remote procedure call) | Memanggil fungsi di proses lain lewat jaringan seolah fungsi lokal. | I07 |
 | RPO / RTO | Berapa banyak data boleh hilang / berapa lama layanan boleh mati saat bencana. | I01 |
 | RTT (round trip time) | Waktu pesan pergi dari klien ke server dan kembali. Dibatasi jarak dan kecepatan cahaya. | B02 |
 | safe method | Method HTTP yang tidak mengubah apa pun di server (GET, HEAD). | B04 |
