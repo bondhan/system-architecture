@@ -1,0 +1,58 @@
+x-app: &app
+  build: .
+  image: sd-b03-lab:1
+  mem_limit: 128m
+  depends_on:
+    redis:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=2)"]
+    interval: 2s
+    timeout: 3s
+    retries: 15
+
+services:
+  redis:
+    image: redis:7.4.1-alpine
+    mem_limit: 64m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  app1:
+    <<: *app
+    environment:
+      NAMA_INSTANCE: app1
+      SESSION_STORE: ${SESSION_STORE:-memori}
+
+  app2:
+    <<: *app
+    environment:
+      NAMA_INSTANCE: app2
+      SESSION_STORE: ${SESSION_STORE:-memori}
+
+  lb:
+    image: nginx:1.27.3-alpine
+    volumes:
+      - ./${LB_CONF:-nginx.conf}:/etc/nginx/nginx.conf:ro
+    ports:
+      - "127.0.0.1:8080:80"   # hanya lokal (BL-20)
+    mem_limit: 32m
+    depends_on:
+      app1:
+        condition: service_healthy
+      app2:
+        condition: service_healthy
+
+  alat:
+    image: sd-b03-lab:1
+    profiles: ["tools"]
+    environment:
+      TARGET_URL: http://lb
+    volumes:
+      - cookie:/data   # menyimpan cookie pembeli antara tahap isi dan tahap cek
+
+volumes:
+  cookie:
