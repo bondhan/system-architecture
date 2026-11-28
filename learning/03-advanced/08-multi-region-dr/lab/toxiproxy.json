@@ -1,0 +1,5 @@
+[
+  {"name": "app_jkt",     "listen": "0.0.0.0:6000", "upstream": "db-jkt:5432", "enabled": true},
+  {"name": "app_sgp_jkt", "listen": "0.0.0.0:6001", "upstream": "db-jkt:5432", "enabled": true},
+  {"name": "replikasi",   "listen": "0.0.0.0:5433", "upstream": "db-jkt:5432", "enabled": true}
+]

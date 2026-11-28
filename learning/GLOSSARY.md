@@ -9,6 +9,7 @@
 | ACID | Empat jaminan transaksi: Atomicity, Consistency, Isolation, Durability. | B05 |
 | ack (acknowledgement) | Tanda dari consumer bahwa pesan selesai diproses sehingga boleh dihapus. | B11 |
 | active-passive / active-active | Satu melayani dan satu siaga vs semua melayani bersamaan. | B09 |
+| Active/active (multi-site) | semua region melayani lalu lintas penuh | A08 |
 | Anti-entropy | sinkronisasi latar belakang antar-replika untuk data yang tidak dibaca | A06 |
 | API gateway | Satu pintu masuk untuk klien: routing, autentikasi, rate limit, request ID. | I06 |
 | Arsitektur kappa | satu jalur stream; hitung ulang dengan replay log | A07 |
@@ -21,6 +22,7 @@
 | availability seri / paralel | Seri: A1 × A2 × …; paralel: 1 − (1 − A1)(1 − A2)…, dengan asumsi kegagalan independen. | B09 |
 | B-Tree / B+Tree | pohon halaman berukuran tetap; data diubah di tempat; baca cepat | A05 |
 | backoff | Jeda yang makin panjang di antara percobaan ulang. | B11 |
+| Backup & restore | strategi DR: hanya salinan data; pulih dengan membangun ulang | A08 |
 | BASE | Basically Available, Soft state, Eventual consistency. | I04 |
 | Batch processing | pemrosesan kumpulan data terbatas sekaligus | A07 |
 | block storage | Disk mentah berisi blok bernomor yang diformat OS; untuk database dan disk sistem. | I10 |
@@ -57,6 +59,7 @@
 | CRDT | struktur data yang penggabungan konfliknya otomatis dan deterministik | A06 |
 | credential stuffing | Mencoba pasangan email/kata sandi curian dari kebocoran lain secara massal. | I09 |
 | Daftar preferensi | N node berbeda pertama searah jarum jam dari posisi kunci di cincin | A06 |
+| Data residency | kewajiban menyimpan data tertentu di wilayah tertentu | A08 |
 | database-per-service | Setiap service memiliki dan menjadi satu-satunya pengakses datanya. | I06 |
 | dead-letter queue (DLQ) | Antrean penampung pesan yang menyerah setelah batas percobaan. | B11 |
 | deadline (gRPC) | Batas waktu yang ikut diteruskan ke panggilan-panggilan berikutnya. | I07 |
@@ -84,6 +87,7 @@
 | EXPLAIN ANALYZE | Perintah yang menjalankan query dan menampilkan rencana eksekusi serta waktunya. | B05 |
 | exponential backoff | Jeda retry yang memanjang eksponensial (50, 100, 200 ms, …). | I08 |
 | fail open / fail closed | Saat pengaman tidak tersedia: izinkan semua / tolak semua. | I09 |
+| Failback | mengembalikan layanan ke region asal setelah failover | A08 |
 | failover | Menjadikan replika primary baru saat primary lama mati. | I01 |
 | fallback | Jawaban pengganti saat dependensi gagal (mis. data dari cache). | I08 |
 | faset (facet) | Jumlah hasil per kategori yang ditampilkan sebagai filter pencarian. | I11 |
@@ -94,6 +98,7 @@
 | fsync | Perintah memaksa data benar-benar tertulis ke disk; dasar durability. | B10 |
 | full-text search | Pencarian berdasarkan kata di dalam teks dengan hasil diurutkan berdasarkan relevansi. | I11 |
 | fuzzy matching | Mencocokkan kata yang berbeda sedikit huruf (jarak edit); menaikkan recall dan hasil salah. | I11 |
+| Game day | latihan terencana mensimulasikan kegagalan untuk menguji pemulihan | A08 |
 | Geohash | kode string untuk kotak wilayah; awalan sama berarti wilayah berdekatan | I13 |
 | GIN index | Jenis index PostgreSQL untuk nilai bertumpuk seperti tsvector (inverted index). | I11 |
 | golden signals | Empat sinyal utama: latency, traffic, errors, saturation. | B12 |
@@ -193,6 +198,7 @@
 | partisi vertikal / federation | Memecah tabel atau fungsi ke database berbeda. | I02 |
 | partition (Kafka) | Potongan topik; log terurut tersendiri. Event berkunci sama masuk partisi yang sama. | I05 |
 | pengguna aktif harian (DAU) | Jumlah pengguna unik yang memakai sistem dalam sehari. | B10 |
+| Pilot light | strategi DR: data direplikasi, server minimal atau mati | A08 |
 | PKCE | pelengkap alur Authorization Code agar kode yang dicegat tidak bisa ditukar penyerang | I13 |
 | Pod | Unit terkecil Kubernetes: satu/lebih container yang berbagi jaringan; bisa diganti kapan saja. | I12 |
 | presigned URL | URL bertanda tangan untuk satu objek, satu operasi, dan waktu terbatas. | I10 |
@@ -229,7 +235,9 @@
 | rolling update | Mengganti pod lama dengan versi baru secara bertahap. | I12 |
 | round-robin | Algoritma bergiliran: 1, 2, 3, 1, 2, 3. | B08 |
 | RPC (remote procedure call) | Memanggil fungsi di proses lain lewat jaringan seolah fungsi lokal. | I07 |
+| RPO (Recovery Point Objective) | jumlah data terakhir (dalam waktu) yang boleh hilang | A08 |
 | RPO / RTO | Berapa banyak data boleh hilang / berapa lama layanan boleh mati saat bencana. | I01 |
+| RTO (Recovery Time Objective) | penundaan maksimum yang bisa diterima sampai layanan pulih | A08 |
 | RTT (round trip time) | Waktu pesan pergi dari klien ke server dan kembali. Dibatasi jarak dan kecepatan cahaya. | B02 |
 | safe method | Method HTTP yang tidak mengubah apa pun di server (GET, HEAD). | B04 |
 | Saga | urutan transaksi lokal, masing-masing dengan kompensasi | A04 |
@@ -291,6 +299,7 @@
 | waktu layanan (service time, S) | Lama satu worker mengerjakan satu request. Kapasitas ≈ 1 / S. | B01 |
 | Waktu proses | jam mesin saat event diproses | A07 |
 | WAL (write-ahead log) | Log perubahan yang ditulis ke disk sebelum diterapkan; dasar durability dan replikasi PostgreSQL. | I01 |
+| Warm standby | strategi DR: sistem lengkap berjalan dengan kapasitas kecil | A08 |
 | Watermark | pernyataan bahwa waktu event aliran sudah mencapai t; event lebih tua dianggap terlambat | A07 |
 | WebSocket | koneksi dua arah yang panjang, dibuka lewat upgrade dari HTTP | I13 |
 | wide-column | Database dengan kunci partisi dan kolom terurut; cocok untuk tulis masif dan baca rentang (mis. Cassandra). | B06 |

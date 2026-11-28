@@ -1,0 +1,53 @@
+# Lab A08: dua "region". jkt = primary, sgp = standby. Lalu lintas lintas region lewat Toxiproxy
+# (latency ditambahkan oleh alat). Port tidak diterbitkan ke host.
+x-env: &env
+  POSTGRES_USER: lab
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab-lokal}        # hanya untuk lab lokal
+  POSTGRES_DB: toko
+  REPLIKASI_PASSWORD: ${REPLIKASI_PASSWORD:-replikasi-lokal}
+
+services:
+  db-jkt:
+    image: postgres:16.6-alpine
+    environment: *env
+    command: ["postgres", "-c", "wal_level=replica", "-c", "max_wal_senders=5"]
+    volumes:
+      - ./init-primary.sh:/docker-entrypoint-initdb.d/init-primary.sh:ro
+      - jkt:/var/lib/postgresql/data
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d toko"]
+      interval: 2s
+      retries: 30
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.11.0
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    volumes: [./toxiproxy.json:/config/toxiproxy.json:ro]
+    mem_limit: 32m
+    depends_on:
+      db-jkt: {condition: service_healthy}
+
+  db-sgp:
+    image: postgres:16.6-alpine
+    environment: *env
+    entrypoint: ["/replika-entrypoint.sh"]
+    volumes:
+      - ./replika-entrypoint.sh:/replika-entrypoint.sh:ro
+      - sgp:/var/lib/postgresql/data
+    mem_limit: 256m
+    depends_on: [toxiproxy]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d toko"]
+      interval: 2s
+      retries: 60
+
+  alat:
+    build: .
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab-lokal}
+    profiles: ["tools"]
+
+volumes:
+  jkt:
+  sgp:
