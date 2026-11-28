@@ -1,0 +1,30 @@
+# Lab A06: lima node KV gaya Dynamo, N=3 replika per kunci.
+x-node: &node
+  build: .
+  command: ["kv"]
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/info"]
+    interval: 2s
+    retries: 15
+
+services:
+  n1:
+    <<: *node
+    environment: { NAMA: n1, NODES: "n1,n2,n3,n4,n5", JITTER_MS: "${JITTER_MS:-30}" }
+  n2:
+    <<: *node
+    environment: { NAMA: n2, NODES: "n1,n2,n3,n4,n5", JITTER_MS: "${JITTER_MS:-30}" }
+  n3:
+    <<: *node
+    environment: { NAMA: n3, NODES: "n1,n2,n3,n4,n5", JITTER_MS: "${JITTER_MS:-30}" }
+  n4:
+    <<: *node
+    environment: { NAMA: n4, NODES: "n1,n2,n3,n4,n5", JITTER_MS: "${JITTER_MS:-30}" }
+  n5:
+    <<: *node
+    environment: { NAMA: n5, NODES: "n1,n2,n3,n4,n5", JITTER_MS: "${JITTER_MS:-30}" }
+
+  alat:
+    build: .
+    entrypoint: ["alat"]
+    profiles: ["tools"]

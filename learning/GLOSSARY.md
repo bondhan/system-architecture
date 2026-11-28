@@ -9,6 +9,7 @@
 | ACID | Empat jaminan transaksi: Atomicity, Consistency, Isolation, Durability. | B05 |
 | ack (acknowledgement) | Tanda dari consumer bahwa pesan selesai diproses sehingga boleh dihapus. | B11 |
 | active-passive / active-active | Satu melayani dan satu siaga vs semua melayani bersamaan. | B09 |
+| Anti-entropy | sinkronisasi latar belakang antar-replika untuk data yang tidak dibaca | A06 |
 | API gateway | Satu pintu masuk untuk klien: routing, autentikasi, rate limit, request ID. | I06 |
 | asinkron | Pekerjaan yang dikerjakan belakangan tanpa ditunggu oleh pengirimnya. | B11 |
 | at-least-once / at-most-once | Jaminan pesan diproses paling tidak sekali (bisa ganda) / paling banyak sekali (bisa hilang). | B11 |
@@ -50,7 +51,9 @@
 | cookie | Data kecil (±4 KB) yang disimpan browser dan dikirim ulang di setiap request ke domain yang sama. | B03 |
 | CQRS | Memisahkan model tulis (perintah) dari model baca (dioptimalkan untuk query). | I05 |
 | CrashLoopBackOff | Status pod yang terus crash dan di-restart dengan jeda yang makin panjang. | I12 |
+| CRDT | struktur data yang penggabungan konfliknya otomatis dan deterministik | A06 |
 | credential stuffing | Mencoba pasangan email/kata sandi curian dari kebocoran lain secara massal. | I09 |
+| Daftar preferensi | N node berbeda pertama searah jarum jam dari posisi kunci di cincin | A06 |
 | database-per-service | Setiap service memiliki dan menjadi satu-satunya pengakses datanya. | I06 |
 | dead-letter queue (DLQ) | Antrean penampung pesan yang menyerah setelah batas percobaan. | B11 |
 | deadline (gRPC) | Batas waktu yang ikut diteruskan ke panggilan-panggilan berikutnya. | I07 |
@@ -98,6 +101,7 @@
 | hash ring | Lingkaran nilai hash; kunci milik node pertama searah jarum jam. | I03 |
 | health check | Pemeriksaan berkala (aktif) atau dari request sungguhan (pasif) untuk menentukan server sehat. | B08 |
 | high cardinality | Label metrik dengan nilai sangat banyak sehingga jumlah deret waktu meledak. | B12 |
+| Hinted handoff | node penitip meneruskan data ke replika asli saat ia hidup lagi | A06 |
 | histogram (metrik) | Hitungan kejadian per ember nilai; dasar perkiraan persentil di Prometheus. | B12 |
 | hit ratio | Persentase hit dari semua permintaan. Beban sumber = Q × (1 − h). | B07 |
 | horizontal scaling (scale out) | Menambah kapasitas dengan menambah mesin dan membagi beban. | B09 |
@@ -128,11 +132,13 @@
 | Koreografi | service bereaksi terhadap event satu sama lain tanpa pengatur pusat | A04 |
 | Kubernetes | Sistem orkestrasi container open source berbasis desired state. | I12 |
 | Kuorum mayoritas | ⌊N/2⌋+1 node; dua mayoritas selalu beririsan | A03 |
+| Kuorum R/W | jumlah replika yang harus menjawab baca (R) dan mengonfirmasi tulis (W) | A06 |
 | L4 / L7 | Lapisan transport (IP, port, per koneksi) vs lapisan aplikasi (HTTP, per request). | B08 |
 | Lamport clock | penghitung logis yang menjaga urutan sebab-akibat | A02 |
 | Last-write-wins (LWW) | aturan konflik: versi dengan cap waktu terbesar menang, yang lain dibuang | A02 |
 | latency | Waktu dari request dikirim sampai jawaban diterima. | B01 |
 | leader-follower (primary-replica) | Semua tulis ke primary; replika menerima perubahan dan melayani baca. | I01 |
+| Leaderless replication | setiap node boleh menerima tulisan; tidak ada leader | A06 |
 | Leadership transfer | leader memindahkan kepemimpinan ke node lain sebelum berhenti | A03 |
 | leaky bucket | Antrean yang dikeluarkan dengan laju tetap untuk meratakan lonjakan. | I09 |
 | least-connections | Algoritma yang mengirim request ke server dengan koneksi aktif paling sedikit. | B08 |
@@ -146,6 +152,7 @@
 | LSM-Tree | struktur log-structured: WAL + memtable + SSTable + kompaksi; tulis cepat | A05 |
 | Lua (skrip Redis) | Skrip yang dijalankan Redis secara atomik, tanpa perintah lain yang menyelip. | I09 |
 | Memtable | struktur terurut di memori yang menampung tulisan terbaru LSM | A05 |
+| Merkle tree | pohon hash untuk menemukan perbedaan data tanpa mengirim semuanya | A06 |
 | message queue (antrean pesan) | Perantara yang menyimpan pesan dari producer sampai diproses consumer. | B11 |
 | metrik | Angka agregat dari waktu ke waktu (counter, gauge, histogram). | B12 |
 | microservices | Fungsi dijalankan sebagai service terpisah yang di-deploy sendiri dan berkomunikasi lewat jaringan. | I06 |
@@ -196,6 +203,7 @@
 | rasio baca:tulis | Perbandingan jumlah operasi baca dan tulis; sangat menentukan desain. | B10 |
 | rate limiting | Membatasi jumlah request dari satu klien dalam periode tertentu; kelebihan ditolak 429. | I09 |
 | Read amplification | jumlah pembacaan disk per kueri | A05 |
+| Read repair | memperbaiki replika tertinggal setelah baca | A06 |
 | read-your-writes | Jaminan pengguna selalu melihat tulisannya sendiri. | I01 |
 | rebalancing | Pembagian ulang partisi saat konsumen bergabung, keluar, atau mati. | I05 |
 | rendezvous hashing | Untuk setiap kunci, pilih node dengan skor hash(kunci+node) tertinggi. | I03 |
@@ -236,6 +244,7 @@
 | Sibling | versi-versi bersamaan yang disimpan berdampingan menunggu digabung | A02 |
 | single point of failure (SPOF) | Komponen tunggal yang, jika mati, mematikan seluruh sistem. | B08 |
 | sliding window | Menghitung request dalam N detik terakhir yang bergeser terus; tanpa celah pergantian jendela. | I09 |
+| Sloppy quorum | menghitung node sehat di luar daftar preferensi saat replika asli mati | A06 |
 | snapshot isolation | Setiap transaksi melihat potret database saat ia mulai (REPEATABLE READ di PostgreSQL). | I04 |
 | Snowflake ID | ID 64-bit terurut waktu: stempel waktu + nomor mesin + urutan, dibuat tanpa koordinasi. | B10 |
 | Space amplification | ukuran file di disk dibagi ukuran data | A05 |
