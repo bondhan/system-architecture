@@ -4,6 +4,7 @@
 
 | Istilah | Penjelasan | Bab |
 |---|---|---|
+| 301 / 302 | Pengalihan permanen (boleh di-cache klien) / sementara (selalu lewat server). | B12 |
 | ACID | Empat jaminan transaksi: Atomicity, Consistency, Isolation, Durability. | B05 |
 | ack (acknowledgement) | Tanda dari consumer bahwa pesan selesai diproses sehingga boleh dihapus. | B11 |
 | active-passive / active-active | Satu melayani dan satu siaga vs semua melayani bersamaan. | B09 |
@@ -32,9 +33,12 @@
 | eviction (LRU, LFU) | Pengusiran entri saat cache penuh: yang paling lama tak dipakai (LRU) atau paling jarang (LFU). | B07 |
 | EXPLAIN ANALYZE | Perintah yang menjalankan query dan menampilkan rencana eksekusi serta waktunya. | B05 |
 | fsync | Perintah memaksa data benar-benar tertulis ke disk; dasar durability. | B10 |
+| golden signals | Empat sinyal utama: latency, traffic, errors, saturation. | B12 |
 | graph database | Database simpul dan sisi untuk menelusuri hubungan banyak langkah (mis. Neo4j). | B06 |
 | handshake (jabat tangan) | Pertukaran pesan awal untuk membuka koneksi atau menyepakati enkripsi sebelum data dikirim. | B02 |
 | health check | Pemeriksaan berkala (aktif) atau dari request sungguhan (pasif) untuk menentukan server sehat. | B08 |
+| high cardinality | Label metrik dengan nilai sangat banyak sehingga jumlah deret waktu meledak. | B12 |
+| histogram (metrik) | Hitungan kejadian per ember nilai; dasar perkiraan persentil di Prometheus. | B12 |
 | hit ratio | Persentase hit dari semua permintaan. Beban sumber = Q × (1 − h). | B07 |
 | horizontal scaling (scale out) | Menambah kapasitas dengan menambah mesin dan membagi beban. | B09 |
 | HTTP/2, HTTP/3 | Versi HTTP yang menjalankan banyak request di satu koneksi (HTTP/2) dan berjalan di atas QUIC/UDP dengan jabat tangan gabungan (HTTP/3). | B02 |
@@ -51,12 +55,16 @@
 | L4 / L7 | Lapisan transport (IP, port, per koneksi) vs lapisan aplikasi (HTTP, per request). | B08 |
 | latency | Waktu dari request dikirim sampai jawaban diterima. | B01 |
 | least-connections | Algoritma yang mengirim request ke server dengan koneksi aktif paling sedikit. | B08 |
+| liveness / readiness | Health check 'proses hidup?' (restart bila gagal) vs 'siap melayani?' (keluarkan dari LB bila gagal). | B12 |
 | load balancer | Komponen yang membagi request ke beberapa server dan menjauhi server yang tidak sehat. | B08 |
+| log terstruktur | Catatan kejadian dalam format yang bisa dibaca mesin (mis. JSON). | B12 |
 | message queue (antrean pesan) | Perantara yang menyimpan pesan dari producer sampai diproses consumer. | B11 |
+| metrik | Angka agregat dari waktu ke waktu (counter, gauge, histogram). | B12 |
 | N+1 | Kapasitas cukup walaupun satu komponen mati. | B09 |
 | nines | Cara menyebut availability: 99,9% = tiga nines (±8,8 jam downtime/tahun). | B09 |
 | normalisasi / denormalisasi | Menyimpan setiap fakta di satu tempat vs sengaja menyalin data demi kecepatan baca atau catatan historis. | B05 |
 | NoSQL | Keluarga database non-relasional: key-value, document, wide-column, graph. | B06 |
+| observability | Kemampuan memahami isi sistem dari data yang dikeluarkannya: log, metrik, trace. | B12 |
 | OpenAPI | Format standar untuk menuliskan kontrak API (endpoint, parameter, bentuk data). | B04 |
 | orde besaran | Tingkat besarnya angka dalam pangkat sepuluh (puluhan, ribuan, jutaan). | B10 |
 | p50 / p95 / p99 | Persentil latency: 95% request lebih cepat dari p95. Lebih jujur daripada rata-rata. | B01 |
@@ -67,6 +75,7 @@
 | publish/subscribe (pub/sub) | Pola di mana setiap subscriber menerima salinan pesan. | B11 |
 | publisher confirms | Konfirmasi dari broker bahwa pesan dari producer sudah diterima. | B11 |
 | rasio baca:tulis | Perbandingan jumlah operasi baca dan tulis; sangat menentukan desain. | B10 |
+| request ID | Penanda unik satu request yang dibawa ke semua log agar bisa dicocokkan. | B12 |
 | requirement fungsional | *Apa* yang dilakukan sistem (fitur). | B01 |
 | requirement non-fungsional | *Seberapa baik* sistem melakukannya (latency, availability, dsb.). | B01 |
 | REST | Gaya merancang API di atas HTTP: data sebagai resource ber-URL, method HTTP sebagai kata kerja. | B04 |
@@ -74,6 +83,7 @@
 | round-robin | Algoritma bergiliran: 1, 2, 3, 1, 2, 3. | B08 |
 | RTT (round trip time) | Waktu pesan pergi dari klien ke server dan kembali. Dibatasi jarak dan kecepatan cahaya. | B02 |
 | safe method | Method HTTP yang tidak mengubah apa pun di server (GET, HEAD). | B04 |
+| saturation | Seberapa penuh sumber daya yang paling terbatas; biasanya naik paling awal. | B12 |
 | scalability | Kemampuan sistem menangani beban lebih besar dengan menambah sumber daya. | B01 |
 | schema validation | Aturan bentuk data yang ditegakkan database, mis. $jsonSchema di MongoDB. | B06 |
 | Seq Scan / Index Scan | Membaca seluruh tabel vs melompat lewat index ke baris yang dicari. | B05 |
@@ -89,6 +99,7 @@
 | throughput | Jumlah pekerjaan yang diselesaikan per satuan waktu, mis. request per detik (rps). | B01 |
 | TLS | Protokol enkripsi di balik HTTPS. Jabat tangan TLS 1.2 butuh 2 RTT, TLS 1.3 butuh 1 RTT. | B02 |
 | TLS termination | Mengakhiri TLS di load balancer; sertifikat dipasang di sana. | B08 |
+| trace (distributed tracing) | Rekaman perjalanan satu request melewati banyak service. | B12 |
 | transaksi | Sekumpulan perubahan yang di-COMMIT utuh atau dibatalkan (ROLLBACK) semua. | B05 |
 | TTFB (time to first byte) | Waktu sejak request dikirim sampai byte pertama jawaban diterima. | B02 |
 | TTL (time to live) | Batas waktu sebuah data boleh disimpan di cache sebelum harus diambil ulang. | B02 |
