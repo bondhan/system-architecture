@@ -19,3 +19,15 @@
 | Orkestrasi container | Kubernetes (kind/minikube) | EKS | GKE | AKS | I12 | |
 | Penyimpanan rahasia | `.env` (lab saja) | Secrets Manager | Secret Manager | Key Vault | A11 | |
 | DNS | (lokal) | Route 53 | Cloud DNS | Azure DNS | B02 | |
+| Fault injection / chaos | Toxiproxy, endpoint `/chaos` | Fault Injection Service | (Chaos Mesh di GKE) | Chaos Studio | A01, A10 | |
+| Koordinasi & konsensus | etcd | (etcd di balik EKS) | (etcd di balik GKE) | (etcd di balik AKS) | A03 | |
+| Workflow / saga | Orkestrator Go | Step Functions | Workflows | Durable Functions / Logic Apps | A04 | |
+| CDC | Relay outbox (polling) | DMS | Datastream | (Debezium di Event Hubs) | A04 | |
+| KV terdistribusi (gaya Dynamo/Cassandra) | KV store Go | Keyspaces / DynamoDB | Bigtable | Cosmos DB | A05, A06 | |
+| Stream processing | Agregator Go di atas Kafka | Managed Service for Apache Flink | Dataflow | Stream Analytics | A07 | |
+| Replika & DR lintas region | Streaming replication PostgreSQL | Aurora Global Database / RDS cross-region replica | Cloud SQL cross-region replica | Azure SQL geo-replication | A08 | |
+| Routing global & failover | (simulasi) | Route 53 | Cloud DNS + global LB | Front Door / Traffic Manager | A08 | |
+| Database dengan konsistensi global | (tidak di lab) | Aurora DSQL | Spanner | Cosmos DB (strong) | A03, A08 | |
+| Identitas workload & mTLS | CA Go + mTLS | IAM roles for service accounts, App Mesh | Workload Identity, Cloud Service Mesh | Managed Identity, Istio add-on | A11 | |
+| Manajemen kunci | (tidak di lab) | KMS | Cloud KMS | Key Vault | A08, A11 | |
+| Perkiraan biaya | `alat biaya` + harga contoh | Pricing Calculator / Cost Explorer | Pricing Calculator | Pricing Calculator / Cost Management | A11 | |

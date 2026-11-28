@@ -28,7 +28,7 @@
 | BL-11 | Machine learning / AI systems | Desain sistem untuk ML (feature store, serving, vector DB, RAG) tidak dicakup. Perlu level tambahan? | — | P3 | 🟡 |
 | BL-12 | Data engineering | Data warehouse, OLAP, ETL hanya tersentuh di A07. Perlu bab sendiri? | A07 | P3 | 🟡 |
 | BL-13 | Teori vs praktik CAP | CAP sering disalahpahami. Pastikan I04 membahas PACELC dan nuansa "C" di CAP vs "C" di ACID. **Keputusan:** I04 mengajarkan PACELC sebagai materi utama; membedakan "C" CAP (linearizability) dari "C" ACID; CAP dipahami hanya sebagai pilihan C atau A saat terjadi partisi; tambahkan baris mitos di tabel Kesalahan Umum. | I04 | P2 | 🟢 |
-| BL-14 | Exactly-once | Klaim "exactly-once" Kafka punya batasan. Verifikasi ulang kondisi yang benar sebelum menulis I05/A07. **Keputusan:** verifikasi ke dokumentasi Kafka terbaru sebelum menulis; ajarkan "effectively once" = at-least-once + consumer idempotent; lab menunjukkan duplikasi; jelaskan batas transaksi Kafka (efek samping eksternal). Status tetap terbuka sampai verifikasi dilakukan saat menulis I05. | I05, A07 | P2 | 🔵 |
+| BL-14 | Exactly-once | Klaim "exactly-once" Kafka punya batasan. Verifikasi ulang kondisi yang benar sebelum menulis I05/A07. **Keputusan:** verifikasi ke dokumentasi Kafka terbaru sebelum menulis; ajarkan "effectively once" = at-least-once + consumer idempotent; lab menunjukkan duplikasi; jelaskan batas transaksi Kafka (efek samping eksternal). Status tetap terbuka sampai verifikasi dilakukan saat menulis I05. **Hasil (28-11-2026):** I05 dan A07 mengajarkan efek tepat-sekali (offset dalam transaksi yang sama dengan hasil, atau sink idempotent); lab A07 mengukur 100 duplikat at-least-once vs 0 dengan offset di Postgres. Sumber yang terbaca: artikel Confluent 2017 (sebagian lewat ringkasan); halaman semantik di dokumentasi Kafka tidak bisa dibuka penulis. | I05, A07 | P2 | 🟢 |
 | BL-15 | Angka latensi | Angka "latency numbers every programmer should know" sudah usang; tentukan sumber & tahun, tandai sebagai perkiraan. **Keputusan:** CHEATSHEET memakai orde besaran (rentang, bukan angka tepat) + sumber & tahun + tanda "perkiraan"; lab B10 meminta pembaca mengukur beberapa angka di mesinnya sendiri (baca memori, disk, jaringan di host yang sama). | B10, CHEATSHEET | P2 | 🟢 |
 
 ## C. Caveat Teknis Lab
@@ -45,7 +45,7 @@
 
 | ID | Topik | Pertanyaan / Caveat | Prio | Status |
 |---|---|---|---|---|
-| BL-21 | Validasi dengan pembaca nyata | Uji bab pilot (B01) ke 2–3 orang target; ukur waktu pengerjaan & bagian yang membingungkan. **Keputusan:** 2–3 pembaca target mengerjakan B01 dengan pencatatan waktu per bagian + formulir umpan balik (titik macet, apa yang bisa digambar ulang); revisi template sebelum menulis B02+. Formulir: `PILOT_FEEDBACK_FORM.md` (draf). Draf B01 sudah ada di `01-basic/01-cara-berpikir-system-design/`, tetapi lab belum diuji (Docker engine tidak berjalan saat ditulis) sehingga pilot belum bisa dimulai. | P1 | 🔵 |
+| BL-21 | Validasi dengan pembaca nyata | Uji bab pilot (B01) ke 2–3 orang target; ukur waktu pengerjaan & bagian yang membingungkan. **Keputusan:** 2–3 pembaca target mengerjakan B01 dengan pencatatan waktu per bagian + formulir umpan balik (titik macet, apa yang bisa digambar ulang); revisi template sebelum menulis B02+. Formulir: `PILOT_FEEDBACK_FORM.md` (draf). Draf B01 sudah ada di `01-basic/01-cara-berpikir-system-design/`, tetapi lab belum diuji (Docker engine tidak berjalan saat ditulis) sehingga pilot belum bisa dimulai. **Pembaruan 28-11-2026:** atas keputusan pemilik proyek, seluruh 37 bab (B01–B12, I01–I13, A01–A12) ditulis sebelum pilot. Lab B01 kini sudah dijalankan penulis (bug `--no-deps` diperbaiki). Pilot dengan 2–3 pembaca tetap belum dilakukan; revisi template yang mungkin muncul dari pilot akan berdampak ke semua bab. | P1 | 🔵 |
 | BL-22 | Tingkat kesulitan A04–A06 | Saga/Raft/Dynamo berat untuk lulusan SMA+3 tahun. Perlu "jalur ringan" (analogi + tanpa kode Raft) dan "jalur dalam"? **Keputusan:** dua jalur, Jalur Ringan (analogi, diagram, menjalankan etcd yang sudah ada, tanpa mengimplementasikan Raft) dan Jalur Dalam (mini-Raft / KV store); pembaca memilih. Jalur Ringan juga menjadi dasar jalur cepat (BL-43). | P1 | 🟢 |
 | BL-23 | Wawancara tiruan | Bagaimana pembaca berlatih sendirian? Pertimbangkan prompt untuk AI sebagai pewawancara + rubrik penilaian. | P3 | 🟡 |
 | BL-24 | Anki / flashcard | Format ekspor otomatis dari tabel flashcard ke CSV Anki. | P3 | 🟡 |
@@ -102,6 +102,16 @@ Rencana platform (daftar, login, kelas percobaan dengan VM sementara). Detail op
 | BL-54 | Platform sebagai studi kasus | Tulis setelah fase 1 memakai data nyata | P3 | ⚪ |
 
 ---
+
+## H. Caveat dari Penulisan Bab (28-11-2026)
+
+| ID | Topik | Pertanyaan / Caveat | Bab terkait | Prio | Status |
+|---|---|---|---|---|---|
+| BL-55 | Lab I12 belum pernah dijalankan | Pengunduhan kind/kubectl tidak diizinkan di lingkungan penulis, sehingga lab Kubernetes I12 ditulis tanpa dijalankan (status bab 🔴). Perlu dijalankan di mesin dengan kind atau minikube, lalu hasilnya diisi. | I12 | P1 | 🟡 |
+| BL-56 | MinIO diganti SeaweedFS | Tag image MinIO yang dikunci tidak bisa diunduh saat lab I10 diuji; lab memakai SeaweedFS (kompatibel S3) dan PLAN serta CLOUD_MAPPING disesuaikan. Tinjau ulang kalau MinIO kembali tersedia dengan tag yang stabil. | I10 | P3 | 🟢 |
+| BL-57 | Uji semua lab di mesin bersih 8 GB | Semua lab dijalankan penulis di container Linux dengan Docker 29.9, bukan di Docker Desktop Windows/Mac dengan RAM 8 GB. Lab terberat: I05/A07 (Kafka), I11 (OpenSearch), A10 (Jaeger). Angka performa (A05, A09) akan berbeda di disk dan CPU lain. | Semua, terutama I05, I11, A05, A07, A09, A10 | P1 | 🟡 |
+| BL-58 | Sumber yang hanya terbaca sebagian | Beberapa sumber hanya terbaca abstrak atau ringkasannya: "The Tail at Scale" (A09, ACM 403), makalah Sagas (A04), O'Neil LSM-Tree (A05), sebagian dokumentasi Flink dan PostgreSQL SELECT (A07, A12). Klaim terkait sudah diberi label keyakinan; baca teks lengkap sebelum rilis. | A04, A05, A07, A09, A12 | P2 | 🟡 |
+| BL-59 | Kotak "Bandingkan sumber" Level 3 | Judul bagian di Karan dan SD101 untuk bab A01–A12 sebagian besar belum diverifikasi (ditandai *perlu verifikasi*). Lanjutan BL-42. | A01–A12 | P3 | ⚪ |
 
 ## Cara Menangani Item Backlog
 1. Pilih item P1 dulu → putuskan → catat keputusan di kolom status atau tautkan ke ADR singkat.
