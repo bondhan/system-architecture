@@ -1,0 +1,14 @@
+{
+  "nama": "WhatsApp-mini (semua angka asumsi latihan)",
+  "pengguna_aktif_harian": 500000000,
+  "tulis_per_pengguna_per_hari": 40,
+  "baca_per_pengguna_per_hari": 40,
+  "faktor_puncak": 2,
+  "byte_per_tulis": 200,
+  "byte_per_baca": 200,
+  "retensi_tahun": 0.0833,
+  "salinan_replikasi": 3,
+  "rps_per_server": 10000,
+  "catatan": ["retensi ±1 bulan: anggap pesan disimpan di server hanya sampai terkirim, plus cadangan",
+              "rasio baca:tulis ±1:1, berbeda jauh dengan media sosial"]
+}

@@ -1,0 +1,13 @@
+{
+  "nama": "Toko Bu Sari saat viral (B01)",
+  "pengguna_aktif_harian": 10000,
+  "tulis_per_pengguna_per_hari": 2,
+  "baca_per_pengguna_per_hari": 20,
+  "faktor_puncak": 10,
+  "byte_per_tulis": 2000,
+  "byte_per_baca": 20000,
+  "retensi_tahun": 3,
+  "salinan_replikasi": 2,
+  "rps_per_server": 160,
+  "catatan": ["rps_per_server diukur di Langkah 5 lab ini, bukan ditebak"]
+}

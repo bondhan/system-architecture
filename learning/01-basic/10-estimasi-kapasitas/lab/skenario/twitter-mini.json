@@ -1,0 +1,14 @@
+{
+  "nama": "Twitter-mini (semua angka asumsi latihan)",
+  "pengguna_aktif_harian": 100000000,
+  "tulis_per_pengguna_per_hari": 2,
+  "baca_per_pengguna_per_hari": 100,
+  "faktor_puncak": 3,
+  "byte_per_tulis": 300,
+  "byte_per_baca": 1000,
+  "retensi_tahun": 5,
+  "salinan_replikasi": 3,
+  "rps_per_server": 2000,
+  "catatan": ["byte_per_tulis hanya teks + metadata; media (foto/video) dihitung terpisah di object storage (I10)",
+              "baca 100 per hari = membuka timeline; satu timeline bisa memicu puluhan bacaan internal"]
+}

@@ -1,0 +1,27 @@
+services:
+  layanan:
+    build: .
+    image: sd-b10-lab:1
+    environment:
+      WORKERS: ${WORKERS:-4}
+      WORK_MS: ${WORK_MS:-25}
+    mem_limit: 96m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/ping', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  alat:
+    build: .
+    image: sd-b10-lab:1
+    profiles: ["tools"]
+    mem_limit: 256m
+    volumes:
+      - data:/data   # untuk mengukur tulis ke disk
+    environment:
+      TARGET_URL: http://layanan:8080
+      LAYANAN_URL: http://layanan:8080/ping
+
+volumes:
+  data:
