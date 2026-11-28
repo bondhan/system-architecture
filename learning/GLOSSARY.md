@@ -14,6 +14,7 @@
 | availability | Seberapa besar bagian waktu sistem bisa melayani; mis. "tersedia 99,9%". | B01 |
 | availability seri / paralel | Seri: A1 × A2 × …; paralel: 1 − (1 − A1)(1 − A2)…, dengan asumsi kegagalan independen. | B09 |
 | backoff | Jeda yang makin panjang di antara percobaan ulang. | B11 |
+| BASE | Basically Available, Soft state, Eventual consistency. | I04 |
 | BOLA (Broken Object Level Authorization) | Celah saat server tidak memeriksa hak pemanggil atas objek yang diminta lewat ID. | B04 |
 | bottleneck | Bagian sistem dengan kapasitas paling kecil terhadap beban; menentukan batas seluruh sistem. | B01 |
 | breaking change | Perubahan API yang merusak klien lama, mis. menghapus field atau mengubah tipenya. | B04 |
@@ -21,6 +22,7 @@
 | cache hit / miss | Data ditemukan di cache (hit) atau harus diambil dari sumber (miss). | B07 |
 | cache stampede (thundering herd) | Banyak request serentak mengisi ulang kunci yang sama setelah miss, membanjiri sumber. | B07 |
 | cache-aside | Aplikasi cek cache; saat miss, baca sumber lalu simpan ke cache. | B07 |
+| CAP | Saat partisi jaringan, sistem tersalin harus memilih consistency (linearizable) atau availability. | I04 |
 | connection draining | Mengeluarkan server dari giliran dan menunggu request berjalan selesai sebelum dimatikan. | B08 |
 | consistency | Seberapa akurat/sama data yang dilihat pengguna berbeda. | B01 |
 | consistent hashing | Pemetaan kunci ke node di mana menambah/menghapus satu node hanya memindahkan ±1/N kunci. | I03 |
@@ -31,6 +33,7 @@
 | document database | Database yang menyimpan objek JSON/BSON bersarang (mis. MongoDB). | B06 |
 | durability | Jaminan data yang sudah disimpan tidak hilang. | B01 |
 | estimasi back-of-the-envelope | Perhitungan kasar dengan asumsi tertulis untuk mendapatkan orde besaran kebutuhan sistem. | B10 |
+| eventual consistency | Semua salinan akhirnya sama bila tulisan berhenti, tanpa janji kapan. | I04 |
 | eviction (LRU, LFU) | Pengusiran entri saat cache penuh: yang paling lama tak dipakai (LRU) atau paling jarang (LFU). | B07 |
 | EXPLAIN ANALYZE | Perintah yang menjalankan query dan menampilkan rencana eksekusi serta waktunya. | B05 |
 | failover | Menjadikan replika primary baru saat primary lama mati. | I01 |
@@ -54,6 +57,7 @@
 | index B-tree | Struktur pohon terurut yang membuat pencarian =, rentang, dan awalan jauh lebih cepat. | B05 |
 | index gabungan (composite index) | Index atas beberapa kolom; efektif mulai dari kolom paling kiri. | B05 |
 | invalidasi cache | Menghapus atau memperbarui salinan di cache saat data asli berubah. | B07 |
+| isolation level | Tingkat perlindungan antar-transaksi serentak (READ COMMITTED, REPEATABLE READ, SERIALIZABLE). | I04 |
 | jitter | Sedikit nilai acak yang ditambahkan (mis. pada TTL atau jeda retry) agar kejadian tidak serempak. | B07 |
 | JSONB | Tipe kolom PostgreSQL untuk menyimpan dan meng-index dokumen JSON. | B06 |
 | keep-alive | Membiarkan koneksi tetap terbuka agar request berikutnya tidak perlu jabat tangan ulang. | B02 |
@@ -62,9 +66,11 @@
 | latency | Waktu dari request dikirim sampai jawaban diterima. | B01 |
 | leader-follower (primary-replica) | Semua tulis ke primary; replika menerima perubahan dan melayani baca. | I01 |
 | least-connections | Algoritma yang mengirim request ke server dengan koneksi aktif paling sedikit. | B08 |
+| linearizability (strong consistency) | Setiap bacaan melihat tulisan terbaru yang sudah selesai, seolah hanya ada satu salinan. | I04 |
 | liveness / readiness | Health check 'proses hidup?' (restart bila gagal) vs 'siap melayani?' (keluarkan dari LB bila gagal). | B12 |
 | load balancer | Komponen yang membagi request ke beberapa server dan menjauhi server yang tidak sehat. | B08 |
 | log terstruktur | Catatan kejadian dalam format yang bisa dibaca mesin (mis. JSON). | B12 |
+| lost update | Dua transaksi baca-ubah-tulis; tulisan salah satunya hilang. | I04 |
 | message queue (antrean pesan) | Perantara yang menyimpan pesan dari producer sampai diproses consumer. | B11 |
 | metrik | Angka agregat dari waktu ke waktu (counter, gauge, histogram). | B12 |
 | N+1 | Kapasitas cukup walaupun satu komponen mati. | B09 |
@@ -73,10 +79,13 @@
 | NoSQL | Keluarga database non-relasional: key-value, document, wide-column, graph. | B06 |
 | observability | Kemampuan memahami isi sistem dari data yang dikeluarkannya: log, metrik, trace. | B12 |
 | OpenAPI | Format standar untuk menuliskan kontrak API (endpoint, parameter, bentuk data). | B04 |
+| optimistic concurrency | Ubah hanya jika versi baris belum berubah; jika berubah, baca ulang dan coba lagi. | I04 |
 | orde besaran | Tingkat besarnya angka dalam pangkat sepuluh (puluhan, ribuan, jutaan). | B10 |
 | p50 / p95 / p99 | Persentil latency: 95% request lebih cepat dari p95. Lebih jujur daripada rata-rata. | B01 |
+| PACELC | Saat Partisi: A atau C; Else (normal): Latency atau Consistency. | I04 |
 | pagination (offset / kursor) | Membagi daftar panjang menjadi halaman. Kursor memakai posisi item terakhir; offset melompati N item. | B04 |
 | paradoks ulang tahun | Peluang tabrakan ID acak tumbuh dengan kuadrat jumlah ID: ±n² / (2 × ruang). | B10 |
+| partisi jaringan | Sebagian node tidak bisa berkomunikasi dengan sebagian lain. | I04 |
 | partisi vertikal / federation | Memecah tabel atau fungsi ke database berbeda. | I02 |
 | pengguna aktif harian (DAU) | Jumlah pengguna unik yang memakai sistem dalam sehari. | B10 |
 | producer / consumer | Pengirim pesan ke antrean / pemroses pesan dari antrean (worker). | B11 |
@@ -110,6 +119,7 @@
 | shard logis | Banyak partisi tetap yang dipetakan ke server fisik agar resharding cukup memindahkan partisi utuh. | I02 |
 | sharding (partisi horizontal) | Memecah baris satu tabel ke beberapa server; setiap server memegang sebagian data. | I02 |
 | single point of failure (SPOF) | Komponen tunggal yang, jika mati, mematikan seluruh sistem. | B08 |
+| snapshot isolation | Setiap transaksi melihat potret database saat ia mulai (REPEATABLE READ di PostgreSQL). | I04 |
 | Snowflake ID | ID 64-bit terurut waktu: stempel waktu + nomor mesin + urutan, dibuat tanpa koordinasi. | B10 |
 | split-brain | Dua server sama-sama bertindak sebagai primary dan menerima tulisan. | I01 |
 | SQL injection | Serangan dengan menyisipkan SQL lewat input yang dirangkai langsung ke query. Dicegah dengan parameter query. | B05 |
@@ -133,4 +143,5 @@
 | wide-column | Database dengan kunci partisi dan kolom terurut; cocok untuk tulis masif dan baca rentang (mis. Cassandra). | B06 |
 | worker | Satu jalur kerja yang memproses request (thread, proses, atau kasir dalam analogi). | B01 |
 | write amplification | Satu perubahan logis memicu banyak penulisan fisik (mis. ke setiap index). | B05 |
+| write skew | Dua transaksi membaca kondisi sama lalu mengubah baris berbeda; gabungannya melanggar aturan. | I04 |
 | write-through / write-behind | Tulis ke cache dan sumber bersamaan / tulis ke cache dulu, ke sumber belakangan. | B07 |

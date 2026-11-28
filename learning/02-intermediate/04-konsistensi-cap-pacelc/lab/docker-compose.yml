@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}   # hanya untuk lab lokal (BL-20)
+      POSTGRES_DB: toko
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d toko"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  alat:
+    build: .
+    image: sd-i04-lab:1
+    profiles: ["tools"]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}
