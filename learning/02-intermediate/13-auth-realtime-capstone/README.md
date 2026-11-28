@@ -289,7 +289,7 @@ docker compose down -v
 
 **Tantangan ekstra:** tambahkan tanda terbaca: klien mengirim `{"baca": "<ID>"}`, server menyimpan kursor baca per pengguna per ruang di Redis, dan menyiarkan event "dibaca" ke anggota lain. Lalu tambahkan endpoint SSE `/notifikasi` yang mengalirkan pesan baru untuk pengguna yang tidak membuka ruang chat.
 
-> 🔎 **Naik Level (BL-35): geohash & quadtree.** Fitur seperti "penjual terdekat" atau "pengemudi ojek di sekitarmu" butuh mencari titik di sekitar sebuah lokasi. **Geohash** mengubah koordinat menjadi string, misalnya `qqguyg` untuk kawasan Monas di Jakarta, di mana awalan yang sama berarti kotak wilayah yang sama, sehingga pencarian sekitar menjadi pencarian awalan dan bisa memakai index biasa. **Quadtree** membagi peta menjadi empat kotak secara berulang; kotak padat dibagi lagi, kotak sepi dibiarkan besar, sehingga setiap kotak berisi jumlah titik yang mirip. Coba: implementasikan geohash sederhana di Python, lalu cari 10 penjual terdekat dengan memeriksa kotak geohash pengguna dan 8 tetangganya. Mengapa titik di dekat batas kotak butuh pemeriksaan tetangga? Konsep ini dipakai lagi di studi kasus ojek online (A12).
+> 🔎 **Naik Level (BL-35): geohash & quadtree.** Fitur seperti "penjual terdekat" atau "pengemudi ojek di sekitarmu" butuh mencari titik di sekitar sebuah lokasi. **Geohash** mengubah koordinat menjadi string, misalnya `qqguyg` untuk kawasan Monas di Jakarta, di mana awalan yang sama berarti kotak wilayah yang sama, sehingga pencarian sekitar menjadi pencarian awalan dan bisa memakai index biasa. **Quadtree** membagi peta menjadi empat kotak secara berulang; kotak padat dibagi lagi, kotak sepi dibiarkan besar, sehingga setiap kotak berisi jumlah titik yang mirip. Coba: implementasikan geohash sederhana di Python, lalu cari 10 penjual terdekat dengan memeriksa kotak geohash pengguna dan 8 tetangganya. Mengapa titik di dekat batas kotak butuh pemeriksaan tetangga? Konsep ini dipakai lagi di Level 3 untuk studi kasus ride-hailing (A12).
 
 ## 14. 🧠 Cara Mengingat
 
@@ -378,7 +378,7 @@ docker compose down -v
 
 **Definisi selesai Level 2:** kamu dapat mendesain chat/news feed/notifikasi untuk jutaan pengguna, menjelaskan kapan memilih konsistensi vs ketersediaan, dan menunjukkan bagaimana sistem bertahan saat satu komponen mati. Kalau belum, ulangi Whiteboard Drill minggu depan sebelum lanjut.
 
-Level 3 dimulai dengan **A01: Delapan Kekeliruan Sistem Terdistribusi & Failure Model**: apa yang sebenarnya bisa salah di jaringan dan mesin, yang menjadi dasar semua jaminan di Level 2. Konsep dari bab ini akan kembali di A02 (urutan pesan dan jam logis), A08 (chat lintas region), A11 (keamanan: rahasia, zero trust, multi-tenancy), dan A12 (studi kasus ojek online dengan geohash).
+Level 3 dimulai dengan **A01: Delapan Kekeliruan Sistem Terdistribusi & Failure Model**: apa yang sebenarnya bisa salah di jaringan dan mesin, yang menjadi dasar semua jaminan di Level 2. Konsep dari bab ini akan kembali di A02 (urutan pesan dan jam logis), A08 (chat lintas region), A11 (keamanan: rahasia, zero trust, multi-tenancy), dan A12 (capstone; studi kasus ride-hailing memakai geohash).
 
 - Bacaan primer: [RFC 8725](https://www.rfc-editor.org/rfc/rfc8725) (JWT Best Current Practices), [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), dan [MDN: WebSockets API](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API).
 - 🔍 **Bandingkan sumber** (BL-40). Baca setelah kamu menulis pemahamanmu sendiri:
