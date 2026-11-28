@@ -1,0 +1,72 @@
+x-py: &py
+  build: .
+  image: sd-b11-lab:1
+  environment: &env
+    RABBIT_USER: ${RABBIT_USER:-lab}
+    RABBIT_PASS: ${RABBIT_PASS:-lab}
+    MAKS_PERCOBAAN: ${MAKS_PERCOBAAN:-3}
+
+services:
+  rabbitmq:
+    image: rabbitmq:4.0.5-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBIT_USER:-lab}
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_PASS:-lab}   # hanya untuk lab lokal (BL-20)
+    ports:
+      - "127.0.0.1:15672:15672"   # halaman manajemen RabbitMQ (pengguna/sandi: lab/lab)
+    volumes:
+      - rabbit:/var/lib/rabbitmq   # pesan persisten bertahan saat container di-restart
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+  redis:
+    image: redis:7.4.1-alpine
+    mem_limit: 64m
+
+  penyedia:
+    <<: *py
+    command: ["penyedia.py"]
+    environment:
+      LAMBAT_MS: ${LAMBAT_MS:-200}
+      GAGAL_PERSEN: ${GAGAL_PERSEN:-0}
+    mem_limit: 64m
+
+  api:
+    <<: *py
+    command: ["api.py"]
+    environment:
+      <<: *env
+      MODE: ${MODE:-sync}
+    mem_limit: 128m
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+      penyedia: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  worker:
+    <<: *py
+    command: ["worker.py"]
+    environment:
+      <<: *env
+      CRASH_SETELAH: ${CRASH_SETELAH:-0}
+      IDEMPOTEN: ${IDEMPOTEN:-tidak}
+    mem_limit: 96m
+    restart: on-failure   # worker yang crash dijalankan ulang otomatis
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+      redis: {condition: service_started}
+
+  alat:
+    <<: *py
+    profiles: ["tools"]
+
+volumes:
+  rabbit:
