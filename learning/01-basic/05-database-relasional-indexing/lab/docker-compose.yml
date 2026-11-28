@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-lab}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}   # hanya untuk lab lokal (BL-20)
+      POSTGRES_DB: ${POSTGRES_DB:-toko}
+    ports:
+      - "127.0.0.1:5432:5432"   # hanya lokal; jangan ekspos ke internet
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  alat:
+    build: .
+    image: sd-b05-lab:1
+    profiles: ["tools"]
+    environment:
+      PGHOST: db
+      POSTGRES_USER: ${POSTGRES_USER:-lab}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}
+      POSTGRES_DB: ${POSTGRES_DB:-toko}
