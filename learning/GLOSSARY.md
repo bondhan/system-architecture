@@ -38,6 +38,7 @@
 | circuit breaker | Mekanisme yang berhenti memanggil dependensi yang gagal untuk sementara (tertutup/terbuka/setengah terbuka). | I08 |
 | Clock drift | laju jam yang menyimpang sehingga selisihnya terus bertambah | A02 |
 | Clock skew | selisih jam antara dua mesin | A02 |
+| Commit (Raft) | entri log yang sudah tersimpan di mayoritas node | A03 |
 | connection draining | Mengeluarkan server dari giliran dan menunggu request berjalan selesai sebelum dimatikan. | B08 |
 | consistency | Seberapa akurat/sama data yang dilihat pengguna berbeda. | B01 |
 | consistent hashing | Pemetaan kunci ke node di mana menambah/menghapus satu node hanya memindahkan ±1/N kunci. | I03 |
@@ -61,7 +62,9 @@
 | edge / origin | Server cache dekat pengguna / sumber asli konten. | I10 |
 | effectively once | At-least-once ditambah pemrosesan idempotent. | I05 |
 | egress | Data yang keluar dari jaringan penyedia cloud; sering dikenai biaya. | I10 |
+| Election timeout | batas waktu tanpa heartbeat sebelum follower mencalonkan diri | A03 |
 | estimasi back-of-the-envelope | Perhitungan kasar dengan asumsi tertulis untuk mendapatkan orde besaran kebutuhan sistem. | B10 |
+| etcd | penyimpanan kunci-nilai berbasis Raft; menyimpan data API server Kubernetes | A03 |
 | event sourcing | Menyimpan semua event sebagai sumber kebenaran; keadaan dihitung dengan memutar ulang. | I05 |
 | eventual consistency | Semua salinan akhirnya sama bila tulisan berhenti, tanpa janji kapan. | I04 |
 | eviction (LRU, LFU) | Pengusiran entri saat cache penuh: yang paling lama tak dipakai (LRU) atau paling jarang (LFU). | B07 |
@@ -115,12 +118,15 @@
 | keep-alive | Membiarkan koneksi tetap terbuka agar request berikutnya tidak perlu jabat tangan ulang. | B02 |
 | key-value store | Penyimpanan kunci → nilai, dicari hanya dengan kunci (mis. Redis). | B06 |
 | kind | Alat untuk menjalankan cluster Kubernetes lokal di dalam container Docker. | I12 |
+| Konsensus | membuat node sepakat tentang satu nilai atau urutan nilai meski sebagian gagal | A03 |
 | Kubernetes | Sistem orkestrasi container open source berbasis desired state. | I12 |
+| Kuorum mayoritas | ⌊N/2⌋+1 node; dua mayoritas selalu beririsan | A03 |
 | L4 / L7 | Lapisan transport (IP, port, per koneksi) vs lapisan aplikasi (HTTP, per request). | B08 |
 | Lamport clock | penghitung logis yang menjaga urutan sebab-akibat | A02 |
 | Last-write-wins (LWW) | aturan konflik: versi dengan cap waktu terbesar menang, yang lain dibuang | A02 |
 | latency | Waktu dari request dikirim sampai jawaban diterima. | B01 |
 | leader-follower (primary-replica) | Semua tulis ke primary; replika menerima perubahan dan melayani baca. | I01 |
+| Leadership transfer | leader memindahkan kepemimpinan ke node lain sebelum berhenti | A03 |
 | leaky bucket | Antrean yang dikeluarkan dengan laju tetap untuk meratakan lonjakan. | I09 |
 | least-connections | Algoritma yang mengirim request ke server dengan koneksi aktif paling sedikit. | B08 |
 | linearizability (strong consistency) | Setiap bacaan melihat tulisan terbaru yang sudah selesai, seolah hanya ada satu salinan. | I04 |
@@ -168,11 +174,13 @@
 | PKCE | pelengkap alur Authorization Code agar kode yang dicegat tidak bisa ditukar penyerang | I13 |
 | Pod | Unit terkecil Kubernetes: satu/lebih container yang berbagi jaringan; bisa diganti kapan saja. | I12 |
 | presigned URL | URL bertanda tangan untuk satu objek, satu operasi, dan waktu terbatas. | I10 |
+| PreVote | tahap sebelum pemilihan Raft agar node yang kembali tidak memaksa leader sehat mundur | A03 |
 | producer / consumer | Pengirim pesan ke antrean / pemroses pesan dari antrean (worker). | B11 |
 | Protocol Buffers (Protobuf) | Format pesan biner berbasis nomor field, didefinisikan dalam berkas .proto. | I07 |
 | publish/subscribe (pub/sub) | Pola di mana setiap subscriber menerima salinan pesan. | B11 |
 | publisher confirms | Konfirmasi dari broker bahwa pesan dari producer sudah diterima. | B11 |
 | Quadtree | pembagian peta menjadi empat kotak secara berulang sesuai kepadatan titik | I13 |
+| Raft | algoritma konsensus dengan pemilihan leader ber-term dan replikasi log | A03 |
 | RAID | Penggabungan beberapa disk untuk kecepatan dan/atau toleransi disk rusak; bukan backup. | I10 |
 | range sharding / hash sharding | Shard ditentukan rentang nilai kunci / hash kunci. | I02 |
 | rasio baca:tulis | Perbandingan jumlah operasi baca dan tulis; sangat menentukan desain. | B10 |
@@ -226,6 +234,7 @@
 | status code | Angka tiga digit di jawaban HTTP: 2xx berhasil, 4xx kesalahan klien, 5xx kesalahan server. | B04 |
 | sticky session (session affinity) | Load balancer selalu mengirim pengguna yang sama ke server yang sama. | B03 |
 | TCP | Protokol transport yang andal: data tiba berurutan, yang hilang dikirim ulang. Butuh jabat tangan 1 RTT. | B02 |
+| Term | nomor periode kepemimpinan di Raft yang terus naik | A03 |
 | TF-IDF | Skor relevansi: sering muncul di dokumen (TF) dan jarang di koleksi (IDF). | I11 |
 | throughput | Jumlah pekerjaan yang diselesaikan per satuan waktu, mis. request per detik (rps). | B01 |
 | timeout | Batas waktu menunggu jawaban sebelum menyerah. | I08 |

@@ -1,0 +1,24 @@
+# Lab A03 Jalur Dalam: tiga node Raft mini.
+x-node: &node
+  build: .
+  command: ["raft"]
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/status"]
+    interval: 2s
+    retries: 15
+
+services:
+  n1:
+    <<: *node
+    environment: { NAMA: n1, PEER: "n2,n3" }
+  n2:
+    <<: *node
+    environment: { NAMA: n2, PEER: "n1,n3" }
+  n3:
+    <<: *node
+    environment: { NAMA: n3, PEER: "n1,n2" }
+
+  alat:
+    build: .
+    entrypoint: ["alat"]
+    profiles: ["tools"]
