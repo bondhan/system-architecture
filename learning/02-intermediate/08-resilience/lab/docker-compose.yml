@@ -1,0 +1,25 @@
+services:
+  b:
+    build: .
+    image: sd-i08-lab:1
+    command: ["layanan_b.py"]
+    mem_limit: 128m
+  a:
+    build: .
+    image: sd-i08-lab:1
+    command: ["layanan_a.py"]
+    environment:
+      STRATEGI: ${STRATEGI:-polos}
+      BULKHEAD: ${BULKHEAD:-tidak}
+    ports: ["127.0.0.1:8080:8080"]   # hanya lokal (BL-20)
+    mem_limit: 128m
+    depends_on: [b]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  alat:
+    build: .
+    image: sd-i08-lab:1
+    profiles: ["tools"]

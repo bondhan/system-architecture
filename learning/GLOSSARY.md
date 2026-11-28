@@ -19,11 +19,14 @@
 | BOLA (Broken Object Level Authorization) | Celah saat server tidak memeriksa hak pemanggil atas objek yang diminta lewat ID. | B04 |
 | bottleneck | Bagian sistem dengan kapasitas paling kecil terhadap beban; menentukan batas seluruh sistem. | B01 |
 | breaking change | Perubahan API yang merusak klien lama, mis. menghapus field atau mengubah tipenya. | B04 |
+| bulkhead | Kolam sumber daya terpisah per dependensi atau jenis request. | I08 |
 | cache | Penyimpanan cepat berisi salinan data dari sumber yang lebih lambat. | B07 |
 | cache hit / miss | Data ditemukan di cache (hit) atau harus diambil dari sumber (miss). | B07 |
 | cache stampede (thundering herd) | Banyak request serentak mengisi ulang kunci yang sama setelah miss, membanjiri sumber. | B07 |
 | cache-aside | Aplikasi cek cache; saat miss, baca sumber lalu simpan ke cache. | B07 |
 | CAP | Saat partisi jaringan, sistem tersalin harus memilih consistency (linearizable) atau availability. | I04 |
+| cascading failure | Kegagalan atau kelambatan satu komponen merambat menjatuhkan pemanggilnya. | I08 |
+| circuit breaker | Mekanisme yang berhenti memanggil dependensi yang gagal untuk sementara (tertutup/terbuka/setengah terbuka). | I08 |
 | connection draining | Mengeluarkan server dari giliran dan menunggu request berjalan selesai sebelum dimatikan. | B08 |
 | consistency | Seberapa akurat/sama data yang dilihat pengguna berbeda. | B01 |
 | consistent hashing | Pemetaan kunci ke node di mana menambah/menghapus satu node hanya memindahkan ±1/N kunci. | I03 |
@@ -47,7 +50,9 @@
 | evolusi skema | Mengubah kontrak data tanpa merusak pengirim/penerima versi lama. | I07 |
 | exactly-once (Kafka) | Pemrosesan tepat sekali untuk baca-proses-tulis di dalam Kafka dengan transaksi; bukan untuk efek samping eksternal. | I05 |
 | EXPLAIN ANALYZE | Perintah yang menjalankan query dan menampilkan rencana eksekusi serta waktunya. | B05 |
+| exponential backoff | Jeda retry yang memanjang eksponensial (50, 100, 200 ms, …). | I08 |
 | failover | Menjadikan replika primary baru saat primary lama mati. | I01 |
+| fallback | Jawaban pengganti saat dependensi gagal (mis. data dari cache). | I08 |
 | fencing (pemagaran) | Memastikan node lama tidak bisa lagi bertindak (dimatikan atau diisolasi) sebelum penggantinya aktif. | I01 |
 | fsync | Perintah memaksa data benar-benar tertulis ke disk; dasar durability. | B10 |
 | golden signals | Empat sinyal utama: latency, traffic, errors, saturation. | B12 |
@@ -83,6 +88,7 @@
 | linearizability (strong consistency) | Setiap bacaan melihat tulisan terbaru yang sudah selesai, seolah hanya ada satu salinan. | I04 |
 | liveness / readiness | Health check 'proses hidup?' (restart bila gagal) vs 'siap melayani?' (keluarkan dari LB bila gagal). | B12 |
 | load balancer | Komponen yang membagi request ke beberapa server dan menjauhi server yang tidak sehat. | B08 |
+| load shedding / backpressure | Menolak request baru dengan cepat saat kapasitas penuh daripada mengantre tanpa batas. | I08 |
 | log terstruktur | Catatan kejadian dalam format yang bisa dibaca mesin (mis. JSON). | B12 |
 | lost update | Dua transaksi baca-ubah-tulis; tulisan salah satunya hilang. | I04 |
 | message queue (antrean pesan) | Perantara yang menyimpan pesan dari producer sampai diproses consumer. | B11 |
@@ -98,6 +104,7 @@
 | observability | Kemampuan memahami isi sistem dari data yang dikeluarkannya: log, metrik, trace. | B12 |
 | offset | Nomor urut event di dalam satu partisi. | I05 |
 | OpenAPI | Format standar untuk menuliskan kontrak API (endpoint, parameter, bentuk data). | B04 |
+| OpenTelemetry | Standar terbuka untuk mengumpulkan trace, metrik, dan log. | I08 |
 | optimistic concurrency | Ubah hanya jika versi baris belum berubah; jika berubah, baca ulang dan coba lagi. | I04 |
 | orde besaran | Tingkat besarnya angka dalam pangkat sepuluh (puluhan, ribuan, jutaan). | B10 |
 | orkestrasi / koreografi | Satu pengatur memanggil langkah berurutan / setiap service bereaksi terhadap event. | I06 |
@@ -126,8 +133,11 @@
 | requirement fungsional | *Apa* yang dilakukan sistem (fitur). | B01 |
 | requirement non-fungsional | *Seberapa baik* sistem melakukannya (latency, availability, dsb.). | B01 |
 | resharding | Mengubah jumlah atau tata letak shard dan memindahkan data. | I02 |
+| resilience | Kemampuan tetap memberi layanan berguna saat sebagian komponen lambat/gagal, lalu pulih sendiri. | I08 |
 | REST | Gaya merancang API di atas HTTP: data sebagai resource ber-URL, method HTTP sebagai kata kerja. | B04 |
 | retensi (retention) | Berapa lama event disimpan sebelum dihapus. | I05 |
+| retry budget | Batas porsi request tambahan yang boleh berasal dari retry. | I08 |
+| retry storm | Retry dari banyak klien atau lapisan yang melipatgandakan beban ke service yang sedang sakit. | I08 |
 | reverse proxy | Server di depan server aplikasi yang menerima request atas nama mereka (TLS, cache, routing). | B08 |
 | round-robin | Algoritma bergiliran: 1, 2, 3, 1, 2, 3. | B08 |
 | RPC (remote procedure call) | Memanggil fungsi di proses lain lewat jaringan seolah fungsi lokal. | I07 |
@@ -148,6 +158,7 @@
 | single point of failure (SPOF) | Komponen tunggal yang, jika mati, mematikan seluruh sistem. | B08 |
 | snapshot isolation | Setiap transaksi melihat potret database saat ia mulai (REPEATABLE READ di PostgreSQL). | I04 |
 | Snowflake ID | ID 64-bit terurut waktu: stempel waktu + nomor mesin + urutan, dibuat tanpa koordinasi. | B10 |
+| span | Potongan kerja dengan waktu mulai/selesai dalam sebuah trace. | I08 |
 | split-brain | Dua server sama-sama bertindak sebagai primary dan menerima tulisan. | I01 |
 | SQL injection | Serangan dengan menyisipkan SQL lewat input yang dirangkai langsung ke query. Dicegah dengan parameter query. | B05 |
 | state | Data yang harus diingat di antara dua request (login, isi keranjang, langkah formulir). | B03 |
@@ -156,6 +167,7 @@
 | sticky session (session affinity) | Load balancer selalu mengirim pengguna yang sama ke server yang sama. | B03 |
 | TCP | Protokol transport yang andal: data tiba berurutan, yang hilang dikirim ulang. Butuh jabat tangan 1 RTT. | B02 |
 | throughput | Jumlah pekerjaan yang diselesaikan per satuan waktu, mis. request per detik (rps). | B01 |
+| timeout | Batas waktu menunggu jawaban sebelum menyerah. | I08 |
 | TLS | Protokol enkripsi di balik HTTPS. Jabat tangan TLS 1.2 butuh 2 RTT, TLS 1.3 butuh 1 RTT. | B02 |
 | TLS termination | Mengakhiri TLS di load balancer; sertifikat dipasang di sana. | B08 |
 | topic | Nama aliran event di Kafka. | I05 |
