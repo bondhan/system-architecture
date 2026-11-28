@@ -169,7 +169,7 @@ Satu worker dengan kapasitas 20 rps tidak cukup untuk puncak ini. Tapi kita juga
 Dari folder `lab/`:
 ```bash
 docker compose up -d --build --wait
-docker compose run --rm loadtest smoke_test.py     # harus mencetak: smoke test LULUS
+docker compose run --rm --no-deps loadtest smoke_test.py     # harus mencetak: smoke test LULUS
 ```
 Buka `http://localhost:8080/produk` di browser. Kamu akan melihat daftar produk dalam format JSON. Layanan ini punya satu "jalur kerja" (mode `single`) dan butuh `WORK_MS=50` ms per request.
 
@@ -178,8 +178,8 @@ Dengan rumus di 3.2, berapa **kapasitas maksimum (rps)** layanan ini? Perkirakan
 
 ### Langkah 3: Amati
 ```bash
-docker compose run --rm loadtest loadtest.py --concurrency 1  --duration 8 --repeat 3
-docker compose run --rm loadtest loadtest.py --concurrency 20 --duration 8 --repeat 3
+docker compose run --rm --no-deps loadtest loadtest.py --concurrency 1  --duration 8 --repeat 3
+docker compose run --rm --no-deps loadtest loadtest.py --concurrency 20 --duration 8 --repeat 3
 ```
 Isi tabel dengan baris **MEDIAN** dari keluaran:
 
@@ -191,7 +191,7 @@ Isi tabel dengan baris **MEDIAN** dari keluaran:
 Lalu ganti ke mode banyak jalur kerja dan ulangi dengan 20 klien:
 ```bash
 MODE=threaded docker compose up -d --wait        # PowerShell: $env:MODE="threaded"; docker compose up -d --wait
-docker compose run --rm loadtest loadtest.py --concurrency 20 --duration 8 --repeat 3
+docker compose run --rm --no-deps loadtest loadtest.py --concurrency 20 --duration 8 --repeat 3
 ```
 
 | Skenario | rps | Latency p50 | p95 | p99 | Error |
@@ -207,7 +207,7 @@ docker compose run --rm loadtest loadtest.py --concurrency 20 --duration 8 --rep
 1. **Perlambat pekerjaan.** Ubah waktu layanan menjadi 4 kali lebih lama, lalu ukur lagi (mode `single`, 20 klien):
    ```bash
    MODE=single WORK_MS=200 docker compose up -d --wait
-   docker compose run --rm loadtest loadtest.py --concurrency 20 --duration 8 --repeat 3
+   docker compose run --rm --no-deps loadtest loadtest.py --concurrency 20 --duration 8 --repeat 3
    ```
    Prediksi dulu: kapasitas dan latency berubah berapa kali lipat?
 2. **Matikan layanan saat diuji.** Jalankan load test, lalu di terminal lain ketik `docker compose stop app`. Catat kolom **Error**. Apa yang dilihat pengguna sungguhan saat itu? (Penanganannya dibahas di B08 dan I08.)

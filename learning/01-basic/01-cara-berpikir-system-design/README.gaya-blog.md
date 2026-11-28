@@ -146,17 +146,17 @@ Satu catatan: laptop itu berisik karena aplikasi lain ikut memakai CPU. Karena i
 Langkah 1, jalankan (dari folder `lab/`):
 ```bash
 docker compose up -d --build --wait
-docker compose run --rm loadtest smoke_test.py     # harus mencetak: smoke test LULUS
+docker compose run --rm --no-deps loadtest smoke_test.py     # harus mencetak: smoke test LULUS
 ```
 
 Langkah 2, prediksi sebelum mengukur. Berapa kapasitas maksimum layanan dengan `WORK_MS=50` ms? Apa yang terjadi pada throughput dan latency ketika 20 klien mengirim request bersamaan?
 
 Langkah 3, ukur:
 ```bash
-docker compose run --rm loadtest loadtest.py --concurrency 1  --duration 8 --repeat 3
-docker compose run --rm loadtest loadtest.py --concurrency 20 --duration 8 --repeat 3
+docker compose run --rm --no-deps loadtest loadtest.py --concurrency 1  --duration 8 --repeat 3
+docker compose run --rm --no-deps loadtest loadtest.py --concurrency 20 --duration 8 --repeat 3
 MODE=threaded docker compose up -d --wait        # PowerShell: $env:MODE="threaded"; docker compose up -d --wait
-docker compose run --rm loadtest loadtest.py --concurrency 20 --duration 8 --repeat 3
+docker compose run --rm --no-deps loadtest loadtest.py --concurrency 20 --duration 8 --repeat 3
 ```
 
 Isi tabel dengan baris MEDIAN dari keluaran:
