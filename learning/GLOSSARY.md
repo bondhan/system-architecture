@@ -54,6 +54,7 @@
 | consumer idempotent | Consumer yang menghasilkan akibat sama walau pesan yang sama diproses berkali-kali. | B11 |
 | consumer lag | Offset akhir partisi dikurangi offset yang sudah di-commit grup. | I05 |
 | cookie | Data kecil (±4 KB) yang disimpan browser dan dikirim ulang di setiap request ke domain yang sama. | B03 |
+| Coordinated omission | kesalahan ukur load test closed-loop yang menyembunyikan lonjakan latency | A09 |
 | CQRS | Memisahkan model tulis (perintah) dari model baca (dioptimalkan untuk query). | I05 |
 | CrashLoopBackOff | Status pod yang terus crash dan di-restart dengan jeda yang makin panjang. | I12 |
 | CRDT | struktur data yang penggabungan konfliknya otomatis dan deterministik | A06 |
@@ -90,6 +91,7 @@
 | Failback | mengembalikan layanan ke region asal setelah failover | A08 |
 | failover | Menjadikan replika primary baru saat primary lama mati. | I01 |
 | fallback | Jawaban pengganti saat dependensi gagal (mis. data dari cache). | I08 |
+| Fan-out | satu request memanggil banyak backend dan menunggu jawabannya | A09 |
 | faset (facet) | Jumlah hasil per kategori yang ditampilkan sebagai filter pencarian. | I11 |
 | fencing (pemagaran) | Memastikan node lama tidak bisa lagi bertindak (dimatikan atau diisolasi) sebelum penggantinya aktif. | I01 |
 | Fencing token | nomor yang terus naik untuk setiap leader; penyimpanan menolak tulisan bernomor lama | A01 |
@@ -102,13 +104,16 @@
 | Geohash | kode string untuk kotak wilayah; awalan sama berarti wilayah berdekatan | I13 |
 | GIN index | Jenis index PostgreSQL untuk nilai bertumpuk seperti tsvector (inverted index). | I11 |
 | golden signals | Empat sinyal utama: latency, traffic, errors, saturation. | B12 |
+| Goodput | request yang selesai dalam target layanan | A09 |
 | graph database | Database simpul dan sisi untuk menelusuri hubungan banyak langkah (mis. Neo4j). | B06 |
 | GraphQL | Bahasa query API di mana klien menyebut field yang dibutuhkan dalam satu request. | I07 |
 | gRPC | Kerangka RPC di atas HTTP/2 dengan kontrak .proto dan pesan Protocol Buffers. | I07 |
 | handshake (jabat tangan) | Pertukaran pesan awal untuk membuka koneksi atau menyepakati enkripsi sebelum data dikirim. | B02 |
 | Happened-before | relasi sebab-akibat antar-kejadian (Lamport 1978) | A02 |
 | hash ring | Lingkaran nilai hash; kunci milik node pertama searah jarum jam. | I03 |
+| Headroom | kapasitas cadangan di atas beban puncak yang direncanakan | A09 |
 | health check | Pemeriksaan berkala (aktif) atau dari request sungguhan (pasif) untuk menentukan server sehat. | B08 |
+| Hedged request | request cadangan ke replika lain setelah ambang; jawaban pertama dipakai | A09 |
 | high cardinality | Label metrik dengan nilai sangat banyak sehingga jumlah deret waktu meledak. | B12 |
 | Hinted handoff | node penitip meneruskan data ke replika asli saat ia hidup lagi | A06 |
 | histogram (metrik) | Hitungan kejadian per ember nilai; dasar perkiraan persentil di Prometheus. | B12 |
@@ -153,14 +158,17 @@
 | leaky bucket | Antrean yang dikeluarkan dengan laju tetap untuk meratakan lonjakan. | I09 |
 | least-connections | Algoritma yang mengirim request ke server dengan koneksi aktif paling sedikit. | B08 |
 | linearizability (strong consistency) | Setiap bacaan melihat tulisan terbaru yang sudah selesai, seolah hanya ada satu salinan. | I04 |
+| Little's Law | L = λ × W: jumlah di sistem = laju kedatangan × waktu di sistem | A09 |
 | liveness / readiness | Health check 'proses hidup?' (restart bila gagal) vs 'siap melayani?' (keluarkan dari LB bila gagal). | B12 |
 | load balancer | Komponen yang membagi request ke beberapa server dan menjauhi server yang tidak sehat. | B08 |
+| Load shedding | menolak sebagian beban dengan cepat saat kelebihan kapasitas | A09 |
 | load shedding / backpressure | Menolak request baru dengan cepat saat kapasitas penuh daripada mengantre tanpa batas. | I08 |
 | log terstruktur | Catatan kejadian dalam format yang bisa dibaca mesin (mis. JSON). | B12 |
 | Long polling | klien bertanya dan server menahan jawaban sampai ada data atau batas waktu | I13 |
 | lost update | Dua transaksi baca-ubah-tulis; tulisan salah satunya hilang. | I04 |
 | LSM-Tree | struktur log-structured: WAL + memtable + SSTable + kompaksi; tulis cepat | A05 |
 | Lua (skrip Redis) | Skrip yang dijalankan Redis secara atomik, tanpa perintah lain yang menyelip. | I09 |
+| M/M/1 | model antrean: kedatangan Poisson, layanan eksponensial, satu server | A09 |
 | Memtable | struktur terurut di memori yang menampung tulisan terbaru LSM | A05 |
 | Merkle tree | pohon hash untuk menemukan perbedaan data tanpa mengirim semuanya | A06 |
 | message queue (antrean pesan) | Perantara yang menyimpan pesan dari producer sampai diproses consumer. | B11 |
@@ -270,6 +278,7 @@
 | status code | Angka tiga digit di jawaban HTTP: 2xx berhasil, 4xx kesalahan klien, 5xx kesalahan server. | B04 |
 | sticky session (session affinity) | Load balancer selalu mengirim pengguna yang sama ke server yang sama. | B03 |
 | Stream processing | pemrosesan data yang terus mengalir dengan hasil yang terus diperbarui | A07 |
+| Tail latency | latency di persentil tinggi (p99, p99,9) | A09 |
 | TCP | Protokol transport yang andal: data tiba berurutan, yang hilang dikirim ulang. Butuh jabat tangan 1 RTT. | B02 |
 | Term | nomor periode kepemimpinan di Raft yang terus naik | A03 |
 | TF-IDF | Skor relevansi: sering muncul di dokumen (TF) dan jarang di koleksi (IDF). | I11 |
@@ -291,6 +300,7 @@
 | TTL (time to live) | Batas waktu sebuah data boleh disimpan di cache sebelum harus diambil ulang. | B02 |
 | Two-phase commit (2PC) | protokol prepare lalu commit yang dipimpin koordinator; memblokir saat koordinator mati | A04 |
 | URL berversi | Konten baru diberi URL baru agar salinan lama di cache tidak dipakai. | I10 |
+| Utilisasi (ρ) | laju kedatangan dibagi laju layanan | A09 |
 | UUID (v4, v7) | ID 128-bit; v4 acak, v7 diawali stempel waktu sehingga terurut. | B10 |
 | Vector clock | vektor penghitung per node yang bisa mendeteksi kejadian bersamaan | A02 |
 | vertical scaling (scale up) | Menambah kapasitas dengan membuat satu mesin lebih besar. | B09 |

@@ -1,0 +1,21 @@
+# Lab A09: dua replika backend yang sama; alat sebagai generator beban.
+x-svc: &svc
+  build: .
+  command: ["svc"]
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/ping"]
+    interval: 2s
+    retries: 15
+
+services:
+  b1:
+    <<: *svc
+    environment: { NAMA: b1, P_LAMBAT: "${P_LAMBAT:-0.01}" }
+  b2:
+    <<: *svc
+    environment: { NAMA: b2, P_LAMBAT: "${P_LAMBAT:-0.01}" }
+
+  alat:
+    build: .
+    entrypoint: ["alat"]
+    profiles: ["tools"]
