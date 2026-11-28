@@ -26,15 +26,21 @@
 | connection draining | Mengeluarkan server dari giliran dan menunggu request berjalan selesai sebelum dimatikan. | B08 |
 | consistency | Seberapa akurat/sama data yang dilihat pengguna berbeda. | B01 |
 | consistent hashing | Pemetaan kunci ke node di mana menambah/menghapus satu node hanya memindahkan ±1/N kunci. | I03 |
+| consumer group | Kumpulan konsumen yang membagi partisi; setiap grup membaca semua event secara mandiri. | I05 |
 | consumer idempotent | Consumer yang menghasilkan akibat sama walau pesan yang sama diproses berkali-kali. | B11 |
+| consumer lag | Offset akhir partisi dikurangi offset yang sudah di-commit grup. | I05 |
 | cookie | Data kecil (±4 KB) yang disimpan browser dan dikirim ulang di setiap request ke domain yang sama. | B03 |
+| CQRS | Memisahkan model tulis (perintah) dari model baca (dioptimalkan untuk query). | I05 |
 | dead-letter queue (DLQ) | Antrean penampung pesan yang menyerah setelah batas percobaan. | B11 |
 | DNS (Domain Name System) | Sistem yang menerjemahkan nama domain (mis. `toko.id`) menjadi alamat IP. Jawabannya di-cache selama TTL. | B02 |
 | document database | Database yang menyimpan objek JSON/BSON bersarang (mis. MongoDB). | B06 |
 | durability | Jaminan data yang sudah disimpan tidak hilang. | B01 |
+| effectively once | At-least-once ditambah pemrosesan idempotent. | I05 |
 | estimasi back-of-the-envelope | Perhitungan kasar dengan asumsi tertulis untuk mendapatkan orde besaran kebutuhan sistem. | B10 |
+| event sourcing | Menyimpan semua event sebagai sumber kebenaran; keadaan dihitung dengan memutar ulang. | I05 |
 | eventual consistency | Semua salinan akhirnya sama bila tulisan berhenti, tanpa janji kapan. | I04 |
 | eviction (LRU, LFU) | Pengusiran entri saat cache penuh: yang paling lama tak dipakai (LRU) atau paling jarang (LFU). | B07 |
+| exactly-once (Kafka) | Pemrosesan tepat sekali untuk baca-proses-tulis di dalam Kafka dengan transaksi; bukan untuk efek samping eksternal. | I05 |
 | EXPLAIN ANALYZE | Perintah yang menjalankan query dan menampilkan rencana eksekusi serta waktunya. | B05 |
 | failover | Menjadikan replika primary baru saat primary lama mati. | I01 |
 | fencing (pemagaran) | Memastikan node lama tidak bisa lagi bertindak (dimatikan atau diisolasi) sebelum penggantinya aktif. | I01 |
@@ -60,6 +66,7 @@
 | isolation level | Tingkat perlindungan antar-transaksi serentak (READ COMMITTED, REPEATABLE READ, SERIALIZABLE). | I04 |
 | jitter | Sedikit nilai acak yang ditambahkan (mis. pada TTL atau jeda retry) agar kejadian tidak serempak. | B07 |
 | JSONB | Tipe kolom PostgreSQL untuk menyimpan dan meng-index dokumen JSON. | B06 |
+| Kafka | Platform event streaming yang menyimpan event dalam log append-only yang dibaca banyak pembaca. | I05 |
 | keep-alive | Membiarkan koneksi tetap terbuka agar request berikutnya tidak perlu jabat tangan ulang. | B02 |
 | key-value store | Penyimpanan kunci → nilai, dicari hanya dengan kunci (mis. Redis). | B06 |
 | L4 / L7 | Lapisan transport (IP, port, per koneksi) vs lapisan aplikasi (HTTP, per request). | B08 |
@@ -78,6 +85,7 @@
 | normalisasi / denormalisasi | Menyimpan setiap fakta di satu tempat vs sengaja menyalin data demi kecepatan baca atau catatan historis. | B05 |
 | NoSQL | Keluarga database non-relasional: key-value, document, wide-column, graph. | B06 |
 | observability | Kemampuan memahami isi sistem dari data yang dikeluarkannya: log, metrik, trace. | B12 |
+| offset | Nomor urut event di dalam satu partisi. | I05 |
 | OpenAPI | Format standar untuk menuliskan kontrak API (endpoint, parameter, bentuk data). | B04 |
 | optimistic concurrency | Ubah hanya jika versi baris belum berubah; jika berubah, baca ulang dan coba lagi. | I04 |
 | orde besaran | Tingkat besarnya angka dalam pangkat sepuluh (puluhan, ribuan, jutaan). | B10 |
@@ -87,6 +95,7 @@
 | paradoks ulang tahun | Peluang tabrakan ID acak tumbuh dengan kuadrat jumlah ID: ±n² / (2 × ruang). | B10 |
 | partisi jaringan | Sebagian node tidak bisa berkomunikasi dengan sebagian lain. | I04 |
 | partisi vertikal / federation | Memecah tabel atau fungsi ke database berbeda. | I02 |
+| partition (Kafka) | Potongan topik; log terurut tersendiri. Event berkunci sama masuk partisi yang sama. | I05 |
 | pengguna aktif harian (DAU) | Jumlah pengguna unik yang memakai sistem dalam sehari. | B10 |
 | producer / consumer | Pengirim pesan ke antrean / pemroses pesan dari antrean (worker). | B11 |
 | publish/subscribe (pub/sub) | Pola di mana setiap subscriber menerima salinan pesan. | B11 |
@@ -94,6 +103,7 @@
 | range sharding / hash sharding | Shard ditentukan rentang nilai kunci / hash kunci. | I02 |
 | rasio baca:tulis | Perbandingan jumlah operasi baca dan tulis; sangat menentukan desain. | B10 |
 | read-your-writes | Jaminan pengguna selalu melihat tulisannya sendiri. | I01 |
+| rebalancing | Pembagian ulang partisi saat konsumen bergabung, keluar, atau mati. | I05 |
 | rendezvous hashing | Untuk setiap kunci, pilih node dengan skor hash(kunci+node) tertinggi. | I03 |
 | replication lag | Jarak waktu/posisi antara primary dan replika. | I01 |
 | replikasi | Menyimpan salinan data yang sama di beberapa server. | I01 |
@@ -103,6 +113,7 @@
 | requirement non-fungsional | *Seberapa baik* sistem melakukannya (latency, availability, dsb.). | B01 |
 | resharding | Mengubah jumlah atau tata letak shard dan memindahkan data. | I02 |
 | REST | Gaya merancang API di atas HTTP: data sebagai resource ber-URL, method HTTP sebagai kata kerja. | B04 |
+| retensi (retention) | Berapa lama event disimpan sebelum dihapus. | I05 |
 | reverse proxy | Server di depan server aplikasi yang menerima request atas nama mereka (TLS, cache, routing). | B08 |
 | round-robin | Algoritma bergiliran: 1, 2, 3, 1, 2, 3. | B08 |
 | RPO / RTO | Berapa banyak data boleh hilang / berapa lama layanan boleh mati saat bencana. | I01 |
@@ -131,6 +142,7 @@
 | throughput | Jumlah pekerjaan yang diselesaikan per satuan waktu, mis. request per detik (rps). | B01 |
 | TLS | Protokol enkripsi di balik HTTPS. Jabat tangan TLS 1.2 butuh 2 RTT, TLS 1.3 butuh 1 RTT. | B02 |
 | TLS termination | Mengakhiri TLS di load balancer; sertifikat dipasang di sana. | B08 |
+| topic | Nama aliran event di Kafka. | I05 |
 | trace (distributed tracing) | Rekaman perjalanan satu request melewati banyak service. | B12 |
 | transaksi | Sekumpulan perubahan yang di-COMMIT utuh atau dibatalkan (ROLLBACK) semua. | B05 |
 | TTFB (time to first byte) | Waktu sejak request dikirim sampai byte pertama jawaban diterima. | B02 |
