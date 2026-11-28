@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    image: sd-b04-lab:1
+    environment:
+      PUTUS_PERSEN: ${PUTUS_PERSEN:-0}
+    ports:
+      - "127.0.0.1:8000:8000"   # hanya lokal (BL-20)
+    mem_limit: 192m
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  alat:
+    image: sd-b04-lab:1
+    profiles: ["tools"]
+    entrypoint: ["python"]
+    environment:
+      TARGET_URL: http://api:8000
