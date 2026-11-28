@@ -1,0 +1,4 @@
+[
+  {"name": "http_lambat",  "listen": "0.0.0.0:9080", "upstream": "server:8080", "enabled": true},
+  {"name": "https_lambat", "listen": "0.0.0.0:9443", "upstream": "server:8443", "enabled": true}
+]
