@@ -1,0 +1,30 @@
+# Lab A01: tiga node, lalu lintas antar-node lewat Toxiproxy.
+x-node: &node
+  build: .
+  command: ["node"]
+  depends_on: [toxiproxy]
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/ping"]
+    interval: 2s
+    retries: 15
+
+services:
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.11.0
+    ports:
+      - "127.0.0.1:8474:8474"   # API Toxiproxy, hanya dari mesin sendiri
+
+  a:
+    <<: *node
+    environment: { NAMA: a, MODE: "${MODE:-naif}", PEER: "b=toxiproxy:20001,c=toxiproxy:20002" }
+  b:
+    <<: *node
+    environment: { NAMA: b, MODE: "${MODE:-naif}", PEER: "a=toxiproxy:20003,c=toxiproxy:20004" }
+  c:
+    <<: *node
+    environment: { NAMA: c, MODE: "${MODE:-naif}", PEER: "a=toxiproxy:20005,b=toxiproxy:20006" }
+
+  alat:
+    build: .
+    entrypoint: ["alat"]
+    profiles: ["tools"]

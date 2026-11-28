@@ -25,6 +25,7 @@
 | breaking change | Perubahan API yang merusak klien lama, mis. menghapus field atau mengubah tipenya. | B04 |
 | bucket | Wadah objek di object storage. | I10 |
 | bulkhead | Kolam sumber daya terpisah per dependensi atau jenis request. | I08 |
+| Byzantine failure | node mengirim data salah atau berbohong, sengaja atau karena bug | A01 |
 | cache | Penyimpanan cepat berisi salinan data dari sumber yang lebih lambat. | B07 |
 | cache hit / miss | Data ditemukan di cache (hit) atau harus diambil dari sumber (miss). | B07 |
 | cache stampede (thundering herd) | Banyak request serentak mengisi ulang kunci yang sama setelah miss, membanjiri sumber. | B07 |
@@ -50,6 +51,7 @@
 | deadline (gRPC) | Batas waktu yang ikut diteruskan ke panggilan-panggilan berikutnya. | I07 |
 | Deployment (Kubernetes) | Objek yang menjaga jumlah replika pod dan mengatur rolling update. | I12 |
 | desired state / reconciliation loop | Keadaan yang diinginkan ditulis di YAML; controller terus menyamakan kenyataan dengannya. | I12 |
+| Detektor kegagalan (failure detector) | mekanisme heartbeat dan timeout untuk menebak apakah node mati | A01 |
 | distributed monolith | Service terpisah yang tetap harus di-deploy bersama atau berbagi database. | I06 |
 | DNS (Domain Name System) | Sistem yang menerjemahkan nama domain (mis. `toko.id`) menjadi alamat IP. Jawabannya di-cache selama TTL. | B02 |
 | document database | Database yang menyimpan objek JSON/BSON bersarang (mis. MongoDB). | B06 |
@@ -70,6 +72,7 @@
 | fallback | Jawaban pengganti saat dependensi gagal (mis. data dari cache). | I08 |
 | faset (facet) | Jumlah hasil per kategori yang ditampilkan sebagai filter pencarian. | I11 |
 | fencing (pemagaran) | Memastikan node lama tidak bisa lagi bertindak (dimatikan atau diisolasi) sebelum penggantinya aktif. | I01 |
+| Fencing token | nomor yang terus naik untuk setiap leader; penyimpanan menolak tulisan bernomor lama | A01 |
 | file storage | Folder dan berkas bersama lewat protokol jaringan (NFS, SMB). | I10 |
 | fixed window | Penghitung per jendela kalender; bisa lolos 2× batas di pergantian jendela. | I09 |
 | fsync | Perintah memaksa data benar-benar tertulis ke disk; dasar durability. | B10 |
@@ -124,6 +127,7 @@
 | message queue (antrean pesan) | Perantara yang menyimpan pesan dari producer sampai diproses consumer. | B11 |
 | metrik | Angka agregat dari waktu ke waktu (counter, gauge, histogram). | B12 |
 | microservices | Fungsi dijalankan sebagai service terpisah yang di-deploy sendiri dan berkomunikasi lewat jaringan. | I06 |
+| Model kegagalan | asumsi tentang cara komponen boleh gagal: crash-stop, crash-recovery, omission, timing, Byzantine | A01 |
 | modular monolith | Monolit dengan modul berbatas jelas yang ditegakkan; satu deploy, satu transaksi. | I06 |
 | monolit | Aplikasi yang di-deploy sebagai satu unit. | I06 |
 | mTLS | TLS dua arah: klien dan server sama-sama membuktikan identitas dengan sertifikat. | I07 |
@@ -149,6 +153,7 @@
 | PACELC | Saat Partisi: A atau C; Else (normal): Latency atau Consistency. | I04 |
 | pagination (offset / kursor) | Membagi daftar panjang menjadi halaman. Kursor memakai posisi item terakhir; offset melompati N item. | B04 |
 | paradoks ulang tahun | Peluang tabrakan ID acak tumbuh dengan kuadrat jumlah ID: ±n² / (2 × ruang). | B10 |
+| Partial failure | sebagian sistem gagal sementara bagian lain tetap berjalan tanpa tahu pasti apa yang terjadi | A01 |
 | partisi jaringan | Sebagian node tidak bisa berkomunikasi dengan sebagian lain. | I04 |
 | partisi vertikal / federation | Memecah tabel atau fungsi ke database berbeda. | I02 |
 | partition (Kafka) | Potongan topik; log terurut tersendiri. Event berkunci sama masuk partisi yang sama. | I05 |
@@ -221,6 +226,7 @@
 | token bucket | Ember token yang diisi ulang dengan laju tetap; setiap request mengambil satu token. | I09 |
 | tokenisasi / stemming | Memecah teks menjadi kata / memotong kata ke bentuk dasarnya. | I11 |
 | topic | Nama aliran event di Kafka. | I05 |
+| Toxiproxy | proxy TCP untuk menyuntikkan gangguan jaringan (putus, lambat) dalam pengujian | A01 |
 | trace (distributed tracing) | Rekaman perjalanan satu request melewati banyak service. | B12 |
 | transaksi | Sekumpulan perubahan yang di-COMMIT utuh atau dibatalkan (ROLLBACK) semua. | B05 |
 | TTFB (time to first byte) | Waktu sejak request dikirim sampai byte pertama jawaban diterima. | B02 |
