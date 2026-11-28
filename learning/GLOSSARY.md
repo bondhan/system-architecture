@@ -11,6 +11,8 @@
 | active-passive / active-active | Satu melayani dan satu siaga vs semua melayani bersamaan. | B09 |
 | Anti-entropy | sinkronisasi latar belakang antar-replika untuk data yang tidak dibaca | A06 |
 | API gateway | Satu pintu masuk untuk klien: routing, autentikasi, rate limit, request ID. | I06 |
+| Arsitektur kappa | satu jalur stream; hitung ulang dengan replay log | A07 |
+| Arsitektur lambda | jalur stream cepat + jalur batch yang menghitung ulang | A07 |
 | asinkron | Pekerjaan yang dikerjakan belakangan tanpa ditunggu oleh pengirimnya. | B11 |
 | at-least-once / at-most-once | Jaminan pesan diproses paling tidak sekali (bisa ganda) / paling banyak sekali (bisa hilang). | B11 |
 | Autentikasi (AuthN) | membuktikan identitas pemanggil | I13 |
@@ -20,6 +22,7 @@
 | B-Tree / B+Tree | pohon halaman berukuran tetap; data diubah di tempat; baca cepat | A05 |
 | backoff | Jeda yang makin panjang di antara percobaan ulang. | B11 |
 | BASE | Basically Available, Soft state, Eventual consistency. | I04 |
+| Batch processing | pemrosesan kumpulan data terbatas sekaligus | A07 |
 | block storage | Disk mentah berisi blok bernomor yang diformat OS; untuk database dan disk sistem. | I10 |
 | Bloom filter | struktur probabilistik yang menjawab 'pasti tidak ada' atau 'mungkin ada' | A05 |
 | BM25 | Algoritma relevansi bawaan Lucene/Elasticsearch/OpenSearch; perbaikan TF-IDF. | I11 |
@@ -77,6 +80,7 @@
 | eviction (LRU, LFU) | Pengusiran entri saat cache penuh: yang paling lama tak dipakai (LRU) atau paling jarang (LFU). | B07 |
 | evolusi skema | Mengubah kontrak data tanpa merusak pengirim/penerima versi lama. | I07 |
 | exactly-once (Kafka) | Pemrosesan tepat sekali untuk baca-proses-tulis di dalam Kafka dengan transaksi; bukan untuk efek samping eksternal. | I05 |
+| Exactly-once efektif | efek setiap event terjadi tepat sekali meski pesan diproses ulang | A07 |
 | EXPLAIN ANALYZE | Perintah yang menjalankan query dan menampilkan rencana eksekusi serta waktunya. | B05 |
 | exponential backoff | Jeda retry yang memanjang eksponensial (50, 100, 200 ms, …). | I08 |
 | fail open / fail closed | Saat pengaman tidak tersedia: izinkan semua / tolak semua. | I09 |
@@ -119,6 +123,7 @@
 | inverted index | Peta dari setiap kata ke daftar dokumen yang mengandungnya. | I11 |
 | isolation level | Tingkat perlindungan antar-transaksi serentak (READ COMMITTED, REPEATABLE READ, SERIALIZABLE). | I04 |
 | Jam monotonik | jam yang selalu maju; dipakai untuk mengukur durasi di satu mesin | A02 |
+| Jendela (window) | potongan waktu untuk agregasi: tumbling, sliding, session | A07 |
 | jitter | Sedikit nilai acak yang ditambahkan (mis. pada TTL atau jeda retry) agar kejadian tidak serempak. | B07 |
 | JSONB | Tipe kolom PostgreSQL untuk menyimpan dan meng-index dokumen JSON. | B06 |
 | JWT (JSON Web Token) | token berisi klaim yang ditandatangani; isinya bisa dibaca siapa pun | I13 |
@@ -256,6 +261,7 @@
 | stateful / stateless | Server stateful menyimpan state di dirinya sendiri; server stateless tidak, sehingga request boleh dilayani instance mana pun. | B03 |
 | status code | Angka tiga digit di jawaban HTTP: 2xx berhasil, 4xx kesalahan klien, 5xx kesalahan server. | B04 |
 | sticky session (session affinity) | Load balancer selalu mengirim pengguna yang sama ke server yang sama. | B03 |
+| Stream processing | pemrosesan data yang terus mengalir dengan hasil yang terus diperbarui | A07 |
 | TCP | Protokol transport yang andal: data tiba berurutan, yang hilang dikirim ulang. Butuh jabat tangan 1 RTT. | B02 |
 | Term | nomor periode kepemimpinan di Raft yang terus naik | A03 |
 | TF-IDF | Skor relevansi: sering muncul di dokumen (TF) dan jarang di koleksi (IDF). | I11 |
@@ -281,8 +287,11 @@
 | Vector clock | vektor penghitung per node yang bisa mendeteksi kejadian bersamaan | A02 |
 | vertical scaling (scale up) | Menambah kapasitas dengan membuat satu mesin lebih besar. | B09 |
 | virtual node (vnode) | Satu node fisik ditempatkan di banyak titik ring agar beban rata. | I03 |
+| Waktu event | kapan kejadian terjadi di perangkat asal | A07 |
 | waktu layanan (service time, S) | Lama satu worker mengerjakan satu request. Kapasitas ≈ 1 / S. | B01 |
+| Waktu proses | jam mesin saat event diproses | A07 |
 | WAL (write-ahead log) | Log perubahan yang ditulis ke disk sebelum diterapkan; dasar durability dan replikasi PostgreSQL. | I01 |
+| Watermark | pernyataan bahwa waktu event aliran sudah mencapai t; event lebih tua dianggap terlambat | A07 |
 | WebSocket | koneksi dua arah yang panjang, dibuka lewat upgrade dari HTTP | I13 |
 | wide-column | Database dengan kunci partisi dan kolom terurut; cocok untuk tulis masif dan baca rentang (mis. Cassandra). | B06 |
 | worker | Satu jalur kerja yang memproses request (thread, proses, atau kasir dalam analogi). | B01 |
