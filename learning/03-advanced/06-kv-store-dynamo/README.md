@@ -3,7 +3,7 @@
 > **Level:** Advanced · **Estimasi:** Jalur Ringan ±4 jam, Jalur Dalam ±7 jam · **Prasyarat:** [I03](../../02-intermediate/03-consistent-hashing/README.md), [I04](../../02-intermediate/04-konsistensi-cap-pacelc/README.md), [A02](../02-waktu-urutan-kejadian/README.md), [A05](../05-storage-engine/README.md)
 > **Status:** 🟠 DRAF. Lab sudah dijalankan penulis di container Linux (Docker 29.9) pada 28-11-2026, tetapi belum diuji di mesin bersih 8 GB dan belum melewati pilot pembaca (BL-21).
 
-> 🛤️ **Dua jalur (BL-22).** **Jalur Ringan:** teori, lalu jalankan KV store yang sudah jadi dan ubah R/W, matikan node, dan buat konflik. Tidak perlu menulis kode. **Jalur Dalam:** read repair, lalu tambahkan anti-entropy dengan Merkle tree atau CRDT ke kodenya (±420 baris Go, hanya pustaka standar). Bagian khusus Jalur Dalam ditandai 🔬.
+> 🛤️ **Dua jalur (BL-22).** **Jalur Ringan:** teori, lalu jalankan KV store yang sudah jadi dan ubah R/W, matikan node, dan buat konflik. Tidak perlu menulis kode. **Jalur Dalam:** read repair, lalu tambahkan anti-entropy dengan Merkle tree atau CRDT ke kodenya (±390 baris Go, hanya pustaka standar). Bagian khusus Jalur Dalam ditandai 🔬.
 
 **Checklist progres** (centang saat selesai):
 - [ ] Tebak dulu
