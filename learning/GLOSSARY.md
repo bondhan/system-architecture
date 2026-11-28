@@ -36,6 +36,8 @@
 | CDC (change data capture) | Membaca perubahan dari log database untuk diteruskan ke sistem lain. | I11 |
 | CDN (content delivery network) | Jaringan server cache di dekat pengguna yang menyajikan salinan konten. | I10 |
 | circuit breaker | Mekanisme yang berhenti memanggil dependensi yang gagal untuk sementara (tertutup/terbuka/setengah terbuka). | I08 |
+| Clock drift | laju jam yang menyimpang sehingga selisihnya terus bertambah | A02 |
+| Clock skew | selisih jam antara dua mesin | A02 |
 | connection draining | Mengeluarkan server dari giliran dan menunggu request berjalan selesai sebelum dimatikan. | B08 |
 | consistency | Seberapa akurat/sama data yang dilihat pengguna berbeda. | B01 |
 | consistent hashing | Pemetaan kunci ke node di mana menambah/menghapus satu node hanya memindahkan ±1/N kunci. | I03 |
@@ -85,6 +87,7 @@
 | GraphQL | Bahasa query API di mana klien menyebut field yang dibutuhkan dalam satu request. | I07 |
 | gRPC | Kerangka RPC di atas HTTP/2 dengan kontrak .proto dan pesan Protocol Buffers. | I07 |
 | handshake (jabat tangan) | Pertukaran pesan awal untuk membuka koneksi atau menyepakati enkripsi sebelum data dikirim. | B02 |
+| Happened-before | relasi sebab-akibat antar-kejadian (Lamport 1978) | A02 |
 | hash ring | Lingkaran nilai hash; kunci milik node pertama searah jarum jam. | I03 |
 | health check | Pemeriksaan berkala (aktif) atau dari request sungguhan (pasif) untuk menentukan server sehat. | B08 |
 | high cardinality | Label metrik dengan nilai sangat banyak sehingga jumlah deret waktu meledak. | B12 |
@@ -96,6 +99,7 @@
 | HPA (HorizontalPodAutoscaler) | Mengubah jumlah replika berdasarkan metrik seperti CPU. | I12 |
 | HTTP/2, HTTP/3 | Versi HTTP yang menjalankan banyak request di satu koneksi (HTTP/2) dan berjalan di atas QUIC/UDP dengan jabat tangan gabungan (HTTP/3). | B02 |
 | hukum Amdahl | Percepatan = 1 / ((1 − p) + p / n); bagian yang tidak bisa dibagi menentukan batas. | B09 |
+| Hybrid logical clock (HLC) | jam yang menggabungkan jam fisik dan penghitung logis | A02 |
 | Idempotency-Key | Header berisi nilai unik per niat, agar server mengenali dan tidak menggandakan request yang diulang. | B04 |
 | idempotent | Mengirim request yang sama berkali-kali menghasilkan keadaan akhir yang sama dengan sekali. | B04 |
 | index B-tree | Struktur pohon terurut yang membuat pencarian =, rentang, dan awalan jauh lebih cepat. | B05 |
@@ -103,6 +107,7 @@
 | invalidasi cache | Menghapus atau memperbarui salinan di cache saat data asli berubah. | B07 |
 | inverted index | Peta dari setiap kata ke daftar dokumen yang mengandungnya. | I11 |
 | isolation level | Tingkat perlindungan antar-transaksi serentak (READ COMMITTED, REPEATABLE READ, SERIALIZABLE). | I04 |
+| Jam monotonik | jam yang selalu maju; dipakai untuk mengukur durasi di satu mesin | A02 |
 | jitter | Sedikit nilai acak yang ditambahkan (mis. pada TTL atau jeda retry) agar kejadian tidak serempak. | B07 |
 | JSONB | Tipe kolom PostgreSQL untuk menyimpan dan meng-index dokumen JSON. | B06 |
 | JWT (JSON Web Token) | token berisi klaim yang ditandatangani; isinya bisa dibaca siapa pun | I13 |
@@ -112,6 +117,8 @@
 | kind | Alat untuk menjalankan cluster Kubernetes lokal di dalam container Docker. | I12 |
 | Kubernetes | Sistem orkestrasi container open source berbasis desired state. | I12 |
 | L4 / L7 | Lapisan transport (IP, port, per koneksi) vs lapisan aplikasi (HTTP, per request). | B08 |
+| Lamport clock | penghitung logis yang menjaga urutan sebab-akibat | A02 |
+| Last-write-wins (LWW) | aturan konflik: versi dengan cap waktu terbesar menang, yang lain dibuang | A02 |
 | latency | Waktu dari request dikirim sampai jawaban diterima. | B01 |
 | leader-follower (primary-replica) | Semua tulis ke primary; replika menerima perubahan dan melayani baca. | I01 |
 | leaky bucket | Antrean yang dikeluarkan dengan laju tetap untuk meratakan lonjakan. | I09 |
@@ -206,6 +213,7 @@
 | shard key (kunci partisi) | Kolom yang menentukan baris disimpan di shard mana. | I02 |
 | shard logis | Banyak partisi tetap yang dipetakan ke server fisik agar resharding cukup memindahkan partisi utuh. | I02 |
 | sharding (partisi horizontal) | Memecah baris satu tabel ke beberapa server; setiap server memegang sebagian data. | I02 |
+| Sibling | versi-versi bersamaan yang disimpan berdampingan menunggu digabung | A02 |
 | single point of failure (SPOF) | Komponen tunggal yang, jika mati, mematikan seluruh sistem. | B08 |
 | sliding window | Menghitung request dalam N detik terakhir yang bergeser terus; tanpa celah pergantian jendela. | I09 |
 | snapshot isolation | Setiap transaksi melihat potret database saat ia mulai (REPEATABLE READ di PostgreSQL). | I04 |
@@ -229,10 +237,12 @@
 | Toxiproxy | proxy TCP untuk menyuntikkan gangguan jaringan (putus, lambat) dalam pengujian | A01 |
 | trace (distributed tracing) | Rekaman perjalanan satu request melewati banyak service. | B12 |
 | transaksi | Sekumpulan perubahan yang di-COMMIT utuh atau dibatalkan (ROLLBACK) semua. | B05 |
+| TrueTime | API waktu Spanner yang menyatakan ketidakpastian jam sebagai rentang | A02 |
 | TTFB (time to first byte) | Waktu sejak request dikirim sampai byte pertama jawaban diterima. | B02 |
 | TTL (time to live) | Batas waktu sebuah data boleh disimpan di cache sebelum harus diambil ulang. | B02 |
 | URL berversi | Konten baru diberi URL baru agar salinan lama di cache tidak dipakai. | I10 |
 | UUID (v4, v7) | ID 128-bit; v4 acak, v7 diawali stempel waktu sehingga terurut. | B10 |
+| Vector clock | vektor penghitung per node yang bisa mendeteksi kejadian bersamaan | A02 |
 | vertical scaling (scale up) | Menambah kapasitas dengan membuat satu mesin lebih besar. | B09 |
 | virtual node (vnode) | Satu node fisik ditempatkan di banyak titik ring agar beban rata. | I03 |
 | waktu layanan (service time, S) | Lama satu worker mengerjakan satu request. Kapasitas ≈ 1 / S. | B01 |

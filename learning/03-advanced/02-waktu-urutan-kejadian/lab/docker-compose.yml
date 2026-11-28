@@ -1,0 +1,24 @@
+# Lab A02: tiga replika dengan jam yang bisa digeser.
+x-node: &node
+  build: .
+  command: ["node"]
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/ping"]
+    interval: 2s
+    retries: 15
+
+services:
+  a:
+    <<: *node
+    environment: { NAMA: a, MODE: "${MODE:-jam}", GESER_MS: "${GESER_A:--500}", PEER: "b,c" }
+  b:
+    <<: *node
+    environment: { NAMA: b, MODE: "${MODE:-jam}", GESER_MS: "0", PEER: "a,c" }
+  c:
+    <<: *node
+    environment: { NAMA: c, MODE: "${MODE:-jam}", GESER_MS: "0", PEER: "a,b" }
+
+  alat:
+    build: .
+    entrypoint: ["alat"]
+    profiles: ["tools"]
