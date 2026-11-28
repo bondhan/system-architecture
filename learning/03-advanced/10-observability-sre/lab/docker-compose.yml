@@ -1,0 +1,33 @@
+# Lab A10: tiga service dengan OpenTelemetry → Jaeger. UI Jaeger hanya di 127.0.0.1:16686.
+x-svc: &svc
+  build: .
+  command: ["svc"]
+  depends_on: [jaeger]
+  healthcheck:
+    test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/ping"]
+    interval: 2s
+    retries: 15
+
+services:
+  jaeger:
+    image: jaegertracing/all-in-one:1.64.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "127.0.0.1:16686:16686"     # UI untuk melihat trace di browser
+    mem_limit: 512m
+
+  gateway:
+    <<: *svc
+    environment: { PERAN: gateway }
+  katalog:
+    <<: *svc
+    environment: { PERAN: katalog }
+  stok:
+    <<: *svc
+    environment: { PERAN: stok }
+
+  alat:
+    build: .
+    entrypoint: ["alat"]
+    profiles: ["tools"]

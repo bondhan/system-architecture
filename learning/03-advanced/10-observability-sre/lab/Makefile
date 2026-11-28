@@ -1,0 +1,15 @@
+# Opsional (Linux/Mac/WSL). Pengguna Windows: jalankan perintah docker compose di README.
+.PHONY: up test down
+
+up:
+	docker compose up -d --build --wait
+	docker compose build alat
+
+test:
+	docker compose up -d --build --wait
+	docker compose build alat
+	docker compose run --rm --no-deps alat smoke
+	docker compose down -v
+
+down:
+	docker compose down -v

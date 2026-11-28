@@ -10,6 +10,7 @@
 | ack (acknowledgement) | Tanda dari consumer bahwa pesan selesai diproses sehingga boleh dihapus. | B11 |
 | active-passive / active-active | Satu melayani dan satu siaga vs semua melayani bersamaan. | B09 |
 | Active/active (multi-site) | semua region melayani lalu lintas penuh | A08 |
+| Alert multi-jendela | alert yang butuh burn rate tinggi di jendela panjang dan pendek sekaligus | A10 |
 | Anti-entropy | sinkronisasi latar belakang antar-replika untuk data yang tidak dibaca | A06 |
 | API gateway | Satu pintu masuk untuk klien: routing, autentikasi, rate limit, request ID. | I06 |
 | Arsitektur kappa | satu jalur stream; hitung ulang dengan replay log | A07 |
@@ -33,6 +34,7 @@
 | breaking change | Perubahan API yang merusak klien lama, mis. menghapus field atau mengubah tipenya. | B04 |
 | bucket | Wadah objek di object storage. | I10 |
 | bulkhead | Kolam sumber daya terpisah per dependensi atau jenis request. | I08 |
+| Burn rate | seberapa cepat error budget habis relatif terhadap SLO | A10 |
 | Byzantine failure | node mengirim data salah atau berbohong, sengaja atau karena bug | A01 |
 | cache | Penyimpanan cepat berisi salinan data dari sumber yang lebih lambat. | B07 |
 | cache hit / miss | Data ditemukan di cache (hit) atau harus diambil dari sumber (miss). | B07 |
@@ -43,6 +45,7 @@
 | cascading failure | Kegagalan atau kelambatan satu komponen merambat menjatuhkan pemanggilnya. | I08 |
 | CDC (change data capture) | Membaca perubahan dari log database untuk diteruskan ke sistem lain. | I11 |
 | CDN (content delivery network) | Jaringan server cache di dekat pengguna yang menyajikan salinan konten. | I10 |
+| Chaos engineering | eksperimen kegagalan terkendali dengan hipotesis dan blast radius kecil | A10 |
 | circuit breaker | Mekanisme yang berhenti memanggil dependensi yang gagal untuk sementara (tertutup/terbuka/setengah terbuka). | I08 |
 | Clock drift | laju jam yang menyimpang sehingga selisihnya terus bertambah | A02 |
 | Clock skew | selisih jam antara dua mesin | A02 |
@@ -53,6 +56,7 @@
 | consumer group | Kumpulan konsumen yang membagi partisi; setiap grup membaca semua event secara mandiri. | I05 |
 | consumer idempotent | Consumer yang menghasilkan akibat sama walau pesan yang sama diproses berkali-kali. | B11 |
 | consumer lag | Offset akhir partisi dikurangi offset yang sudah di-commit grup. | I05 |
+| Context propagation | meneruskan trace ID antar-service (header traceparent) | A10 |
 | cookie | Data kecil (±4 KB) yang disimpan browser dan dikirim ulang di setiap request ke domain yang sama. | B03 |
 | Coordinated omission | kesalahan ukur load test closed-loop yang menyembunyikan lonjakan latency | A09 |
 | CQRS | Memisahkan model tulis (perintah) dari model baca (dioptimalkan untuk query). | I05 |
@@ -77,6 +81,7 @@
 | effectively once | At-least-once ditambah pemrosesan idempotent. | I05 |
 | egress | Data yang keluar dari jaringan penyedia cloud; sering dikenai biaya. | I10 |
 | Election timeout | batas waktu tanpa heartbeat sebelum follower mencalonkan diri | A03 |
+| Error budget | 100% dikurangi SLO: ketidakandalan yang boleh terjadi | A10 |
 | estimasi back-of-the-envelope | Perhitungan kasar dengan asumsi tertulis untuk mendapatkan orde besaran kebutuhan sistem. | B10 |
 | etcd | penyimpanan kunci-nilai berbasis Raft; menyimpan data API server Kubernetes | A03 |
 | event sourcing | Menyimpan semua event sebagai sumber kebenaran; keadaan dihitung dengan memutar ulang. | I05 |
@@ -209,6 +214,7 @@
 | Pilot light | strategi DR: data direplikasi, server minimal atau mati | A08 |
 | PKCE | pelengkap alur Authorization Code agar kode yang dicegat tidak bisa ditukar penyerang | I13 |
 | Pod | Unit terkecil Kubernetes: satu/lebih container yang berbagi jaringan; bisa diganti kapan saja. | I12 |
+| Post-mortem tanpa menyalahkan | analisis insiden yang fokus pada sistem dan tindakan, bukan pelaku | A10 |
 | presigned URL | URL bertanda tangan untuk satu objek, satu operasi, dan waktu terbatas. | I10 |
 | PreVote | tahap sebelum pemilihan Raft agar node yang kembali tidak memaksa leader sehat mundur | A03 |
 | producer / consumer | Pengirim pesan ke antrean / pemroses pesan dari antrean (worker). | B11 |
@@ -253,6 +259,7 @@
 | scalability | Kemampuan sistem menangani beban lebih besar dengan menambah sumber daya. | B01 |
 | scatter-gather | Query dikirim ke semua shard lalu hasilnya digabung. | I02 |
 | schema validation | Aturan bentuk data yang ditegakkan database, mis. $jsonSchema di MongoDB. | B06 |
+| Self time | durasi span dikurangi durasi anak-anaknya | A10 |
 | semi-sinkron | COMMIT menunggu paling tidak satu dari beberapa replika, biasanya dengan batas waktu. | I01 |
 | Seq Scan / Index Scan | Membaca seluruh tabel vs melompat lewat index ke baris yang dicari. | B05 |
 | Server-Sent Events (SSE) | aliran event satu arah dari server ke klien lewat satu koneksi HTTP | I13 |
@@ -264,6 +271,7 @@
 | sharding (partisi horizontal) | Memecah baris satu tabel ke beberapa server; setiap server memegang sebagian data. | I02 |
 | Sibling | versi-versi bersamaan yang disimpan berdampingan menunggu digabung | A02 |
 | single point of failure (SPOF) | Komponen tunggal yang, jika mati, mematikan seluruh sistem. | B08 |
+| SLA | janji kontraktual tentang keandalan dengan konsekuensi | A10 |
 | sliding window | Menghitung request dalam N detik terakhir yang bergeser terus; tanpa celah pergantian jendela. | I09 |
 | Sloppy quorum | menghitung node sehat di luar daftar preferensi saat replika asli mati | A06 |
 | snapshot isolation | Setiap transaksi melihat potret database saat ia mulai (REPEATABLE READ di PostgreSQL). | I04 |
@@ -291,6 +299,7 @@
 | Tombstone | penanda hapus di LSM | A05 |
 | topic | Nama aliran event di Kafka. | I05 |
 | Toxiproxy | proxy TCP untuk menyuntikkan gangguan jaringan (putus, lambat) dalam pengujian | A01 |
+| Trace | kumpulan span dengan trace ID yang sama | A10 |
 | trace (distributed tracing) | Rekaman perjalanan satu request melewati banyak service. | B12 |
 | Transactional outbox | event ditulis ke tabel outbox dalam transaksi yang sama dengan datanya, lalu dikirim relay | A04 |
 | transaksi | Sekumpulan perubahan yang di-COMMIT utuh atau dibatalkan (ROLLBACK) semua. | B05 |
