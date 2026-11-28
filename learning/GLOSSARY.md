@@ -8,6 +8,7 @@
 | ACID | Empat jaminan transaksi: Atomicity, Consistency, Isolation, Durability. | B05 |
 | ack (acknowledgement) | Tanda dari consumer bahwa pesan selesai diproses sehingga boleh dihapus. | B11 |
 | active-passive / active-active | Satu melayani dan satu siaga vs semua melayani bersamaan. | B09 |
+| API gateway | Satu pintu masuk untuk klien: routing, autentikasi, rate limit, request ID. | I06 |
 | asinkron | Pekerjaan yang dikerjakan belakangan tanpa ditunggu oleh pengirimnya. | B11 |
 | at-least-once / at-most-once | Jaminan pesan diproses paling tidak sekali (bisa ganda) / paling banyak sekali (bisa hilang). | B11 |
 | autoscaling | Menambah/mengurangi instance otomatis berdasarkan beban. | B09 |
@@ -31,7 +32,9 @@
 | consumer lag | Offset akhir partisi dikurangi offset yang sudah di-commit grup. | I05 |
 | cookie | Data kecil (±4 KB) yang disimpan browser dan dikirim ulang di setiap request ke domain yang sama. | B03 |
 | CQRS | Memisahkan model tulis (perintah) dari model baca (dioptimalkan untuk query). | I05 |
+| database-per-service | Setiap service memiliki dan menjadi satu-satunya pengakses datanya. | I06 |
 | dead-letter queue (DLQ) | Antrean penampung pesan yang menyerah setelah batas percobaan. | B11 |
+| distributed monolith | Service terpisah yang tetap harus di-deploy bersama atau berbagi database. | I06 |
 | DNS (Domain Name System) | Sistem yang menerjemahkan nama domain (mis. `toko.id`) menjadi alamat IP. Jawabannya di-cache selama TTL. | B02 |
 | document database | Database yang menyimpan objek JSON/BSON bersarang (mis. MongoDB). | B06 |
 | durability | Jaminan data yang sudah disimpan tidak hilang. | B01 |
@@ -80,6 +83,9 @@
 | lost update | Dua transaksi baca-ubah-tulis; tulisan salah satunya hilang. | I04 |
 | message queue (antrean pesan) | Perantara yang menyimpan pesan dari producer sampai diproses consumer. | B11 |
 | metrik | Angka agregat dari waktu ke waktu (counter, gauge, histogram). | B12 |
+| microservices | Fungsi dijalankan sebagai service terpisah yang di-deploy sendiri dan berkomunikasi lewat jaringan. | I06 |
+| modular monolith | Monolit dengan modul berbatas jelas yang ditegakkan; satu deploy, satu transaksi. | I06 |
+| monolit | Aplikasi yang di-deploy sebagai satu unit. | I06 |
 | N+1 | Kapasitas cukup walaupun satu komponen mati. | B09 |
 | nines | Cara menyebut availability: 99,9% = tiga nines (±8,8 jam downtime/tahun). | B09 |
 | normalisasi / denormalisasi | Menyimpan setiap fakta di satu tempat vs sengaja menyalin data demi kecepatan baca atau catatan historis. | B05 |
@@ -89,6 +95,7 @@
 | OpenAPI | Format standar untuk menuliskan kontrak API (endpoint, parameter, bentuk data). | B04 |
 | optimistic concurrency | Ubah hanya jika versi baris belum berubah; jika berubah, baca ulang dan coba lagi. | I04 |
 | orde besaran | Tingkat besarnya angka dalam pangkat sepuluh (puluhan, ribuan, jutaan). | B10 |
+| orkestrasi / koreografi | Satu pengatur memanggil langkah berurutan / setiap service bereaksi terhadap event. | I06 |
 | p50 / p95 / p99 | Persentil latency: 95% request lebih cepat dari p95. Lebih jujur daripada rata-rata. | B01 |
 | PACELC | Saat Partisi: A atau C; Else (normal): Latency atau Consistency. | I04 |
 | pagination (offset / kursor) | Membagi daftar panjang menjadi halaman. Kursor memakai posisi item terakhir; offset melompati N item. | B04 |
@@ -125,6 +132,7 @@
 | schema validation | Aturan bentuk data yang ditegakkan database, mis. $jsonSchema di MongoDB. | B06 |
 | semi-sinkron | COMMIT menunggu paling tidak satu dari beberapa replika, biasanya dengan batas waktu. | I01 |
 | Seq Scan / Index Scan | Membaca seluruh tabel vs melompat lewat index ke baris yang dicari. | B05 |
+| service boundary | Batas tanggung jawab dan data sebuah service, idealnya mengikuti kemampuan bisnis. | I06 |
 | session ID (ID sesi) | Penanda acak di cookie yang merujuk ke data sesi pengguna. Siapa pun yang memegangnya bisa menyamar sebagai pengguna itu. | B03 |
 | shard key (kunci partisi) | Kolom yang menentukan baris disimpan di shard mana. | I02 |
 | shard logis | Banyak partisi tetap yang dipetakan ke server fisik agar resharding cukup memindahkan partisi utuh. | I02 |

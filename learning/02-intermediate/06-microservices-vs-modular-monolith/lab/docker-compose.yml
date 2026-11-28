@@ -1,0 +1,50 @@
+x-app: &app
+  build: .
+  image: sd-i06-lab:1
+  mem_limit: 128m
+  depends_on:
+    db: {condition: service_healthy}
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=2)"]
+    interval: 2s
+    timeout: 3s
+    retries: 30
+
+services:
+  db:
+    image: postgres:16.6-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lab}   # hanya untuk lab lokal (BL-20)
+    volumes: [./init.sql:/docker-entrypoint-initdb.d/init.sql:ro]
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  monolit:
+    <<: *app
+    environment: {PERAN: monolit, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-lab}"}
+  pesanan:
+    <<: *app
+    environment: {PERAN: pesanan, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-lab}"}
+  stok:
+    <<: *app
+    environment: {PERAN: stok, STOK_LAMBAT_MS: "${STOK_LAMBAT_MS:-0}", POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-lab}"}
+
+  gateway:
+    image: nginx:1.27.3-alpine
+    volumes: [./nginx.conf:/etc/nginx/nginx.conf:ro]
+    ports: ["127.0.0.1:8080:80"]
+    mem_limit: 32m
+    depends_on:
+      monolit: {condition: service_healthy}
+      pesanan: {condition: service_healthy}
+      stok: {condition: service_healthy}
+
+  alat:
+    build: .
+    image: sd-i06-lab:1
+    profiles: ["tools"]
