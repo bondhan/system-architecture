@@ -43,6 +43,7 @@
 | histogram (metrik) | Hitungan kejadian per ember nilai; dasar perkiraan persentil di Prometheus. | B12 |
 | hit ratio | Persentase hit dari semua permintaan. Beban sumber = Q × (1 − h). | B07 |
 | horizontal scaling (scale out) | Menambah kapasitas dengan menambah mesin dan membagi beban. | B09 |
+| hot shard | Shard yang menanggung beban jauh di atas rata-rata. | I02 |
 | HTTP/2, HTTP/3 | Versi HTTP yang menjalankan banyak request di satu koneksi (HTTP/2) dan berjalan di atas QUIC/UDP dengan jabat tangan gabungan (HTTP/3). | B02 |
 | hukum Amdahl | Percepatan = 1 / ((1 − p) + p / n); bagian yang tidak bisa dibagi menentukan batas. | B09 |
 | Idempotency-Key | Header berisi nilai unik per niat, agar server mengenali dan tidak menggandakan request yang diulang. | B04 |
@@ -73,10 +74,12 @@
 | p50 / p95 / p99 | Persentil latency: 95% request lebih cepat dari p95. Lebih jujur daripada rata-rata. | B01 |
 | pagination (offset / kursor) | Membagi daftar panjang menjadi halaman. Kursor memakai posisi item terakhir; offset melompati N item. | B04 |
 | paradoks ulang tahun | Peluang tabrakan ID acak tumbuh dengan kuadrat jumlah ID: ±n² / (2 × ruang). | B10 |
+| partisi vertikal / federation | Memecah tabel atau fungsi ke database berbeda. | I02 |
 | pengguna aktif harian (DAU) | Jumlah pengguna unik yang memakai sistem dalam sehari. | B10 |
 | producer / consumer | Pengirim pesan ke antrean / pemroses pesan dari antrean (worker). | B11 |
 | publish/subscribe (pub/sub) | Pola di mana setiap subscriber menerima salinan pesan. | B11 |
 | publisher confirms | Konfirmasi dari broker bahwa pesan dari producer sudah diterima. | B11 |
+| range sharding / hash sharding | Shard ditentukan rentang nilai kunci / hash kunci. | I02 |
 | rasio baca:tulis | Perbandingan jumlah operasi baca dan tulis; sangat menentukan desain. | B10 |
 | read-your-writes | Jaminan pengguna selalu melihat tulisannya sendiri. | I01 |
 | replication lag | Jarak waktu/posisi antara primary dan replika. | I01 |
@@ -85,6 +88,7 @@
 | request ID | Penanda unik satu request yang dibawa ke semua log agar bisa dicocokkan. | B12 |
 | requirement fungsional | *Apa* yang dilakukan sistem (fitur). | B01 |
 | requirement non-fungsional | *Seberapa baik* sistem melakukannya (latency, availability, dsb.). | B01 |
+| resharding | Mengubah jumlah atau tata letak shard dan memindahkan data. | I02 |
 | REST | Gaya merancang API di atas HTTP: data sebagai resource ber-URL, method HTTP sebagai kata kerja. | B04 |
 | reverse proxy | Server di depan server aplikasi yang menerima request atas nama mereka (TLS, cache, routing). | B08 |
 | round-robin | Algoritma bergiliran: 1, 2, 3, 1, 2, 3. | B08 |
@@ -93,10 +97,14 @@
 | safe method | Method HTTP yang tidak mengubah apa pun di server (GET, HEAD). | B04 |
 | saturation | Seberapa penuh sumber daya yang paling terbatas; biasanya naik paling awal. | B12 |
 | scalability | Kemampuan sistem menangani beban lebih besar dengan menambah sumber daya. | B01 |
+| scatter-gather | Query dikirim ke semua shard lalu hasilnya digabung. | I02 |
 | schema validation | Aturan bentuk data yang ditegakkan database, mis. $jsonSchema di MongoDB. | B06 |
 | semi-sinkron | COMMIT menunggu paling tidak satu dari beberapa replika, biasanya dengan batas waktu. | I01 |
 | Seq Scan / Index Scan | Membaca seluruh tabel vs melompat lewat index ke baris yang dicari. | B05 |
 | session ID (ID sesi) | Penanda acak di cookie yang merujuk ke data sesi pengguna. Siapa pun yang memegangnya bisa menyamar sebagai pengguna itu. | B03 |
+| shard key (kunci partisi) | Kolom yang menentukan baris disimpan di shard mana. | I02 |
+| shard logis | Banyak partisi tetap yang dipetakan ke server fisik agar resharding cukup memindahkan partisi utuh. | I02 |
+| sharding (partisi horizontal) | Memecah baris satu tabel ke beberapa server; setiap server memegang sebagian data. | I02 |
 | single point of failure (SPOF) | Komponen tunggal yang, jika mati, mematikan seluruh sistem. | B08 |
 | Snowflake ID | ID 64-bit terurut waktu: stempel waktu + nomor mesin + urutan, dibuat tanpa koordinasi. | B10 |
 | split-brain | Dua server sama-sama bertindak sebagai primary dan menerima tulisan. | I01 |
